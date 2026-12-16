@@ -1,0 +1,3446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OmniTool FPS &amp; PVEPVP — Editor, Migrador y Exportador .PVAR / .BVAR</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --bg-elev: #121826;
+    --bg-card: #161e2e;
+    --bg-sub: #0f1522;
+    --border: #253047;
+    --border-strong: #364769;
+    --text: #e6edf7;
+    --text-muted: #8ea0bd;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.16);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 15, 23, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  .brand small { display: block; color: var(--text-muted); font-size: 11.5px; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12.5px;
+  }
+
+  .ctrl label { color: var(--text-muted); font-size: 11.5px; user-select: none; }
+
+  select, input[type="search"], input[type="text"], input[type="number"], button {
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  select, input[type="search"], input[type="text"], input[type="number"] {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 7px;
+    outline: none;
+  }
+
+  select:focus, input:focus { border-color: var(--accent); }
+  input[type="search"] { min-width: 185px; }
+  input[type="number"] { font-family: var(--mono); width: 82px; text-align: right; }
+  input[type="number"].narrow { width: 66px; }
+  input[type="text"].mono { font-family: var(--mono); }
+
+  button.btn {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button.btn:hover:not(:disabled) { background: #1d273b; border-color: var(--border-strong); }
+  button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.btn-primary:hover:not(:disabled) { background: #2563eb; border-color: #2563eb; }
+  button.btn-success { background: #16a34a; border-color: #16a34a; color: #fff; }
+  button.btn-success:hover:not(:disabled) { background: #15803d; border-color: #15803d; }
+  button.btn-warn { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+  button.btn-sm { padding: 4px 8px; font-size: 12px; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 56px; }
+
+  .drop-zone {
+    border: 2px dashed var(--border-strong);
+    background: var(--bg-elev);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 14px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .drop-zone.dragover { border-color: var(--accent); background: rgba(59, 130, 246, 0.08); }
+  .drop-zone.compact {
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .drop-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .file-status { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; font-size: 12px; color: var(--text-muted); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+  }
+  .pill.ok { background: var(--green-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+  .pill.warn { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+  .pill.err { background: var(--red-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+  .pill.info { background: var(--accent-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+  .pill.mod { background: var(--purple-soft); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.35); }
+  .pill.muted { color: var(--text-muted); }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+  }
+
+  .panel-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title h2 { margin: 0; font-size: 14.5px; }
+
+  .export-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .field input, .field select { width: 100%; text-align: left; }
+
+  .export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .slot-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .slot-tab {
+    text-align: left;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 13px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .slot-tab:hover { border-color: var(--border-strong); }
+  .slot-tab.active {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+  }
+  .slot-tab-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .slot-tab-name { font-size: 14.5px; font-weight: 700; font-family: var(--mono); }
+  .slot-tab-sub { font-size: 11.5px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .cards { display: flex; flex-direction: column; gap: 11px; }
+
+  details.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  details.card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.015);
+    user-select: none;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary:hover { background: rgba(255, 255, 255, 0.035); }
+  .card-title { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14.5px; }
+  .card-title .chevron { display: inline-block; transition: transform 0.15s; color: var(--text-muted); }
+  details.card[open] > summary .chevron { transform: rotate(90deg); }
+  .card-body { padding: 14px 15px 15px; border-top: 1px solid var(--border); }
+
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 8px;
+  }
+  .kv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  .kv.modified { border-color: rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.08); }
+  .kv-k { font-size: 12.5px; color: var(--text-muted); flex: 1; min-width: 0; }
+  .kv-k strong { color: var(--text); font-weight: 600; }
+  .kv-k small { display: block; font-size: 10.5px; opacity: 0.85; }
+  .kv-editor { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .kv-unit { font-size: 11px; color: var(--text-muted); min-width: 22px; }
+
+  .sub-section { margin-top: 14px; }
+  .sub-section:first-child { margin-top: 0; }
+  .sub-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px;
+  }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-sub); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.modified-row { background: rgba(168, 85, 247, 0.07); }
+  td.mono, th.mono { font-family: var(--mono); }
+
+  .weapon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px; }
+  .weapon-box { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .weapon-box.modified { border-color: rgba(168, 85, 247, 0.5); }
+  .weapon-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+
+  .raw-pre {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    overflow-x: auto;
+    white-space: pre;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 36px 20px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .hidden { display: none !important; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6, 9, 15, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-head h3 { margin: 0; font-size: 15.5px; }
+
+  .import-drop {
+    border: 2px dashed var(--border-strong);
+    background: var(--bg-sub);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .import-drop.dragover {
+    border-color: var(--accent);
+    background: rgba(59, 130, 246, 0.08);
+  }
+
+  .import-slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 10px 0 12px;
+  }
+
+  .import-slot-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .import-slot-opt:hover { border-color: var(--border-strong); }
+  .import-slot-opt.selected {
+    border-color: var(--accent);
+    background: rgba(59, 130, 246, 0.12);
+  }
+
+  .import-notice {
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: var(--accent-soft);
+    color: #bfdbfe;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .modal-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">OMNITOOL STUDIO</span>
+      <div>
+        <h1 id="hdrTitle">Editor y Migrador .PVAR / .BVAR (FPS &amp; PVEPVP)</h1>
+        <small id="hdrSub">Decodifica, edita valores, convierte entre versiones/variantes y exporta binarios listos para Zen Studio</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="ctrl">
+        <label id="lblLang" for="langSelect">Idioma</label>
+        <select id="langSelect">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label id="lblBtnPlat" for="btnPlatform">Botones</label>
+        <select id="btnPlatform">
+          <option id="optPlatAuto" value="auto">Auto (UI)</option>
+          <option value="xb">Xbox</option>
+          <option value="ps">PlayStation</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <input id="searchInput" type="search" placeholder="Buscar ajuste, botón, arma..." />
+      </div>
+      <label class="ctrl" style="cursor:pointer;">
+        <input id="onlyModified" type="checkbox" />
+        <span id="lblOnlyMod">Solo modificados</span>
+      </label>
+      <button id="newFpsBtn" class="btn btn-sm" type="button">Nuevo FPS</button>
+      <button id="newPveBtn" class="btn btn-sm" type="button">Nuevo PVEPVP</button>
+      <button id="exportTxtBtn" class="btn btn-sm" type="button" disabled>TXT</button>
+      <button id="exportJsonBtn" class="btn btn-sm" type="button" disabled>JSON</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="dropZone" class="drop-zone">
+    <div id="dropPrompt">
+      <p id="dropTitle" style="margin:0 0 6px;font-size:15px;font-weight:600;">
+        Arrastra y suelta tus archivos <code>.pvar</code> y <code>.bvar</code> juntos (FPS o PVEPVP)
+      </p>
+      <p id="dropSub" style="margin:0 0 12px;color:var(--text-muted);font-size:13px;">
+        Detección automática de variante y versión. También puedes iniciar un perfil limpio con "Nuevo FPS" o "Nuevo PVEPVP".
+      </p>
+    </div>
+    <div class="drop-actions">
+      <input id="fileInput" type="file" accept=".pvar,.bvar" multiple style="display:none;" />
+      <button id="pickFilesBtn" class="btn btn-primary" type="button">Cargar .pvar y .bvar</button>
+      <div id="fileStatus" class="file-status">
+        <span class="pill muted">PVAR: sin cargar</span>
+        <span class="pill muted">BVAR: sin cargar</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="appContent" class="hidden">
+    <div id="exportPanel" class="panel"></div>
+    <div id="slotTabs" class="slot-tabs"></div>
+    <div class="controls-bar">
+      <div id="slotToolbar" class="file-status"></div>
+      <div style="display:flex;gap:8px;">
+        <button id="expandAllBtn" class="btn btn-sm" type="button">Expandir todo</button>
+        <button id="collapseAllBtn" class="btn btn-sm" type="button">Contraer todo</button>
+      </div>
+    </div>
+    <div id="cardsContainer" class="cards"></div>
+  </div>
+
+  <div id="emptyState" class="empty-state">
+    Carga un par <code>.pvar</code> + <code>.bvar</code> (de <code>pvar-bvar/fps</code> o <code>pvar-bvar/pvepvp</code>) o crea uno nuevo desde fábrica arriba.
+  </div>
+</main>
+
+<div id="importSlotModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="importModalTitle">Importar 1 slot desde otro respaldo</h3>
+      <button id="importCloseBtn" class="btn btn-sm" type="button">Cerrar</button>
+    </div>
+    <div id="importDropZone" class="import-drop">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input id="importFileInput" type="file" accept=".pvar,.bvar" multiple style="display:none;" />
+        <button id="importPickBtn" class="btn btn-primary btn-sm" type="button">Seleccionar .pvar y .bvar origen</button>
+        <span id="importDropHint" style="font-size:12px;color:var(--text-muted);">o arrástralos aquí</span>
+      </div>
+      <div id="importFileStatus" class="file-status">
+        <span class="pill muted">PVAR: sin cargar</span>
+        <span class="pill muted">BVAR: sin cargar</span>
+      </div>
+    </div>
+    <div id="importPreview"></div>
+    <div class="modal-foot">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
+        <input id="importKeepName" type="checkbox" checked />
+        <span id="importKeepNameLbl">Copiar también el nombre del slot</span>
+      </label>
+      <div style="display:flex;gap:8px;">
+        <button id="importCancelBtn" class="btn btn-sm" type="button">Cancelar</button>
+        <button id="importConfirmBtn" class="btn btn-success btn-sm" type="button" disabled>Importar al Slot</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="omnitool-engine">
+(() => {
+  "use strict";
+
+  const NUM_CUSTOM_WEAPONS = 10;
+  const NUM_CC_MODS = 4;
+  const NUM_FS = 4;
+  const NUM_TURBO_BUTTONS = 14;
+  const RADIAL_UNSET = 24;
+  const ADS_ALT_TIME_INF = 5001;
+  const CHAR_SET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_- ";
+  const NAME_SPVARS_0BASED = [58, 60, 52, 56]; // SPVAR_59, SPVAR_61, SPVAR_53, SPVAR_57
+  const TURBO_TO_REMAP_IDX = [9, 10, 7, 8, 3, 4, 2, 1, 11, 12, 13, 14, 5, 6];
+
+  const REMAP_BUTTON_NAMES_XB = [
+    "N/A", "LT", "RT", "LB", "RB", "LS", "RS", "X", "Y", "A", "B", "UP", "DOWN", "LEFT", "RIGHT", "VIEW", "MENU"
+  ];
+  const REMAP_BUTTON_NAMES_PS = [
+    "N/A", "L2", "R2", "L1", "R1", "L3", "R3", "SQR", "TRI", "CROSS", "CIR", "UP", "DOWN", "LEFT", "RIGHT", "SHARE", "OPT"
+  ];
+
+  const SCHEMAS = [
+    // FPS schemas (NUM_CFG = 126, CFG_EDIT_MAX = 53, 16-bit SPVAR spill)
+    { id: "fps_375", label: "FPS v375 (sig 172 — v6.4 TEST3)", variant: "fps", ver: 375, header: 15, spvar32: false, cfgCount: 117, sig: 172, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: false, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_376", label: "FPS v376 (sig 173)", variant: "fps", ver: 376, header: 15, spvar32: false, cfgCount: 121, sig: 173, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_377", label: "FPS v377 (sig 174)", variant: "fps", ver: 377, header: 15, spvar32: false, cfgCount: 122, sig: 174, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_378", label: "FPS v378 (sig 175)", variant: "fps", ver: 378, header: 15, spvar32: false, cfgCount: 123, sig: 175, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_379", label: "FPS v379 (sig 176 — RADIAL TEST7/8)", variant: "fps", ver: 379, header: 15, spvar32: false, cfgCount: 124, sig: 176, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_380", label: "FPS v380 (sig 177 — v6.5 Estable)", variant: "fps", ver: 380, header: 15, spvar32: false, cfgCount: 126, sig: 177, hair1Bit: false, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_381", label: "FPS v381 (sig 178)", variant: "fps", ver: 381, header: 15, spvar32: false, cfgCount: 126, sig: 178, hair1Bit: false, sr1Bit: true, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_382", label: "FPS v382 (sig 179 — test v6.5)", variant: "fps", ver: 382, header: 15, spvar32: false, cfgCount: 126, sig: 179, hair1Bit: false, sr1Bit: false, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+
+    // PVEPVP schemas (NUM_CFG = 160, CFG_EDIT_MAX = 76)
+    { id: "pve_379", label: "PVEPVP v379 (hdr 15, sig 180 — v6.3 CW_AR_RELEASE)", variant: "pvepvp", ver: 379, header: 15, spvar32: false, cfgCount: 146, sig: 180, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: false, hasCwRel: false, fsCount: 3, fsBitsMax: 63, legacy15: true },
+    { id: "pve_381", label: "PVEPVP v381 (hdr 16, sig 182 — v6.4 TEST3/4)", variant: "pvepvp", ver: 381, header: 16, spvar32: true, cfgCount: 151, sig: 182, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: false, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_382", label: "PVEPVP v382 (hdr 16, sig 183 — RADIAL TEST2)", variant: "pvepvp", ver: 382, header: 16, spvar32: true, cfgCount: 155, sig: 183, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_383", label: "PVEPVP v383 (hdr 16, sig 184 — RADIAL TEST2 (1))", variant: "pvepvp", ver: 383, header: 16, spvar32: true, cfgCount: 156, sig: 184, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_384", label: "PVEPVP v384 (hdr 16, sig 185)", variant: "pvepvp", ver: 384, header: 16, spvar32: true, cfgCount: 157, sig: 185, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_385", label: "PVEPVP v385 (hdr 16, sig 186 — RADIAL TEST7/8)", variant: "pvepvp", ver: 385, header: 16, spvar32: true, cfgCount: 158, sig: 186, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_386", label: "PVEPVP v386 (hdr 16, sig 187 — v6.5 Estable)", variant: "pvepvp", ver: 386, header: 16, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_387", label: "PVEPVP v387 (hdr 17, sig 187)", variant: "pvepvp", ver: 387, header: 17, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: true, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_388", label: "PVEPVP v388 (hdr 18, sig 187 — test v6.5)", variant: "pvepvp", ver: 388, header: 18, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: false, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false }
+  ];
+
+  // FPS CFG_META (54 entradas, indices 0..53): [min, max, def, key, label, unit]
+  const FPS_CFG_META = [
+    [0, 1, 1, "progressive_ar_mode", "Progressive AR Mode", "bool"],
+    [10, 200, 40, "rapid_fire_speed", "Rapid Fire Hold", "ms"],
+    [10, 200, 40, "rapid_fire_rest", "Rapid Fire Rest", "ms"],
+    [0, 100, 0, "ar_hip_mult", "Hipfire AR %", "%"],
+    [100, 500, 240, "ar_release", "AR Release", "ms"],
+    [1, 100, 100, "ar_yguard_radius", "Omni-Guard Radius", "%"],
+    [1, 100, 100, "ar_yguard_power", "Omni-Guard Power", "%"],
+    [0, 1000, 300, "s_weapon_view_time", "Weapon Sync View Time", "ms"],
+    [100, 500, 170, "ads_abuse_hold_time", "ADS Abuse Hold Time", "ms"],
+    [10, 50, 30, "ads_abuse_activation_zone", "ADS Abuse Activation Zone", "%"],
+    [50, 95, 95, "ads_abuse_maintenance_zone", "ADS Abuse Maintenance Zone", "%"],
+    [100, 1000, 150, "ads_abuse_activation_time_ms", "ADS Abuse Activation Time", "ms"],
+    [0, 500, 250, "ads_abuse_sprint_pause", "ADS Abuse Sprint Pause", "ms"],
+    [0, 500, 250, "ads_abuse_initial_delay", "ADS Abuse Initial Delay", "ms"],
+    [0, 40, 10, "pa_stick_deadzone", "Precision Aim Deadzone", "%"],
+    [1, 40, 10, "pa_physical_dz", "Precision Aim Deadzone P.", "%"],
+    [0, 40, 0, "pa_left_dz", "Precision Aim Deadzone L.", "%"],
+    [0, 1500, 0, "autorun_delay", "Autorun Delay", "ms"],
+    [10, 1000, 100, "autorun_hold", "Autorun Spam Hold", "ms"],
+    [10, 1000, 80, "autorun_rest", "Autorun Spam Rest", "ms"],
+    [0, 100, 100, "pa_zone1_end", "Curve Tension R", "%"],
+    [0, 100, 80, "rumble_reduce_intensity", "Rumble Reducer Intensity", "%"],
+    [1, 100, 100, "stick_reducer_ads_x", "Stick Reducer ADS X-Axis Limit", "%"],
+    [1, 100, 100, "stick_reducer_ads_y", "Stick Reducer ADS Y-Axis Limit", "%"],
+    [1, 100, 100, "stick_reducer_hip_x", "Stick Reducer HIP X-Axis Limit", "%"],
+    [1, 100, 100, "stick_reducer_hip_y", "Stick Reducer HIP Y-Axis Limit", "%"],
+    [10, 100, 100, "stick_reducer_diag_ads", "Stick Reducer ADS Diag Scale", "%"],
+    [0, 100, 5, "aa_hip_radius", "AA Hipfire Radius", ""],
+    [0, 100, 5, "aa_ads_radius", "AA ADS Radius", ""],
+    [0, 100, 5, "aa_ads_fire_radius", "AA ADS+Fire Radius", ""],
+    [0, 100, 5, "aa_trk_hip_radius", "Tracking Hip Radius", ""],
+    [0, 100, 5, "aa_trk_ads_radius", "Tracking ADS Radius", ""],
+    [0, 100, 5, "aa_trk_ads_fire_radius", "Tracking ADS+Fire Radius", ""],
+    [5, 100, 20, "aa_track_threshold", "Tracking Threshold", "%"],
+    [0, 100, 40, "aim_assist_rs_speed", "AA Polar Rate", ""],
+    [0, 100, 1, "aim_assist_vortex_wait", "AA Vortex Wait", ""],
+    [0, 100, 53, "aim_assist_vortex_speed", "AA Vortex Rate", ""],
+    [0, 100, 85, "aa_morphing", "AA Morphing", "%"],
+    [0, 100, 10, "aim_assist_ls_size", "AA LS Size", ""],
+    [0, 250, 188, "aim_assist_ls_speed", "AA LS Rate", ""],
+    [0, 2000, 0, "aa_ads_snap", "AA ADS Snap", "ms"],
+    [30, 95, 72, "bs_threshold", "Tracking Boost Start", "%"],
+    [0, 100, 0, "bs_power", "Tracking Boost Power", ""],
+    [0, 100, 70, "of_friction", "OF Friction", "%"],
+    [0, 500, 160, "of_timer", "OF Timer", "ms"],
+    [0, 2000, 140, "parry_hold_time", "Parry Helper Hold Time", "ms"],
+    [0, 2000, 0, "eu_hold_time", "Easy Ulti Hold Time", "ms"],
+    [-9, 30, 24, "global_heavy_vm", "Heavy Mods VM", ""],
+    [1000, 20000, 5000, "autoping_cooldown", "Auto Ping Cooldown", "ms"],
+    [0, 5000, 400, "antistun_hold_time", "Anti-Stun Hold Time", "ms"],
+    [0, 5000, 30, "sc_hold_sl", "Slide Cancel Hold SL", "ms"],
+    [0, 5000, 300, "sm_hold_time", "Mod Pause Act Hold", "ms"],
+    [0, 5000, 250, "es_hold", "Exit States Hold Time", "ms"],
+    [60, 100, 100, "pa_outer_dz", "Precision Aim Outer Deadzone", "%"]
+  ];
+
+  // FPS CFG_META_B (72 entradas, indices 54..125): [max, def, key, label, kind]
+  const FPS_CFG_META_B = [
+    [3, 0, "ads_abuse_mode", "ADS Abuse Mode", "enum:ADS_ABUSE_MODE"],
+    [3, 2, "precision_aim_enabled", "Precision Aim Mode", "enum:PA_MODE"],
+    [1, 1, "rumble_reducer_enabled", "Rumble Reducer", "bool"],
+    [2, 1, "stick_reducer_enabled", "Stick Reducer Mode", "enum:SR_MODE"],
+    [3, 0, "autorun_mode", "Autorun Mode", "enum:AUTORUN_MODE"],
+    [10, 10, "hair_triggers_enabled", "Hair Triggers", "hair"],
+    [2, 1, "aim_assist_mode", "Aim Assist Mode", "enum:AA_MODE"],
+    [1, 0, "quick_loot_mode", "Quick-Loot", "bool"],
+    [2, 0, "master_aim_mode", "Master Aim Mode", "enum:MASTER_AIM_MODE"],
+    [15, 11, "master_aim_button_idx", "Master Aim Button", "btn15"],
+    [1, 1, "master_aim_consume_input", "Master Aim Consume Input", "bool"],
+    [1, 1, "profile_ar_engine", "AR Profile Engine", "enum:AR_ENGINE"],
+    [1, 0, "ar_yguard_on", "Omni-Guard", "bool"],
+    [3, 2, "aa_ls_activation", "AA LS Activation", "enum:LS_ACT"],
+    [1, 0, "aa_ls_shape", "AA LS Shape", "enum:AA_SHAPE"],
+    [2, 0, "autoping_mode", "Auto Ping Mode", "enum:AUTOPING_MODE"],
+    [16, 11, "autoping_btn", "Auto Ping Button", "btn16"],
+    [3, 0, "antistun_mode", "Anti-Stun Mode", "enum:ANTISTUN_MODE"],
+    [16, 0, "antistun_btn_1", "Anti-Stun Act Btn 1", "btn16"],
+    [16, 0, "antistun_btn_2", "Anti-Stun Act Btn 2", "btn16"],
+    [1, 0, "sc_mode", "Slide Cancel", "bool"],
+    [1, 0, "sc_trigger_mode", "Slide Cancel Trigger", "enum:SC_TRIGGER"],
+    [16, 10, "sc_slide_btn", "Slide Cancel Button", "btn16"],
+    [1, 1, "sc_anti_stuck", "Slide Cancel Anti-Stuck", "bool"],
+    [1, 0, "sc_omni", "Slide Cancel Omni", "bool"],
+    [2, 0, "sm_mode", "Mod Pause Mode", "enum:SM_MODE"],
+    [16, 0, "sm_act_btn_1", "Mod Pause Act Btn 1", "btn16"],
+    [16, 0, "sm_act_btn_2", "Mod Pause Act Btn 2", "btn16"],
+    [4, 0, "sm_target", "Mod Pause Target", "enum:SM_TARGET"],
+    [1, 1, "es_mode", "Exit States", "bool"],
+    [16, 1, "es_btn_1", "Exit States Act Btn 1", "btn16"],
+    [16, 13, "es_btn_2", "Exit States Act Btn 2", "btn16"],
+    [2, 0, "s_weapon_mode", "Weapon Sync Profile Mode", "enum:SWEAPON_MODE"],
+    [5, 0, "s_heavy_return_policy", "Heavy Return Policy", "enum:HEAVY_RET"],
+    [1, 0, "s_lethal_shield", "Lethal Swap Shield", "bool"],
+    [1, 0, "s_swap_hold_safe", "Swap Hold Safe", "bool"],
+    [16, 0, "grenade_btn_idx", "Define: Grenade Button", "btn16"],
+    [1, 0, "swap_btn_disabled", "Swap Button Disabled", "bool"],
+    [16, 8, "heavy_btn_idx", "Define: Heavy Weapon", "btn16"],
+    [15, 0, "ads_btn_idx", "Define: ADS Button", "btn15"],
+    [15, 1, "fire_btn_idx", "Define: Fire Button", "btn15"],
+    [15, 4, "run_btn_idx", "Define: Run Button", "btn15"],
+    [15, 6, "loot_btn_idx", "Define: Loot Button", "btn15"],
+    [15, 7, "swap_btn_idx", "Define: Swap Button", "btn15"],
+    [2, 0, "parries_universal_mode", "Parry Helper Mode", "enum:CC_MODE"],
+    [16, 0, "parry_act_btn_1", "Parry Helper Act Btn 1", "btn16"],
+    [16, 0, "parry_act_btn_2", "Parry Helper Act Btn 2", "btn16"],
+    [1, 0, "easy_ulti_mode", "Easy Ulti", "bool"],
+    [16, 0, "eu_act_btn_1", "Easy Ulti Act Btn 1", "btn16"],
+    [16, 0, "eu_act_btn_2", "Easy Ulti Act Btn 2", "btn16"],
+    [16, 0, "eu_ulti_btn_1", "Easy Ulti Btn 1", "btn16"],
+    [16, 0, "eu_ulti_btn_2", "Easy Ulti Btn 2", "btn16"],
+    [1, 0, "cc_global_override", "CC Global Override", "bool"],
+    [1, 0, "pa_curve_type", "Curve Type", "enum:PA_CURVE"],
+    [40, 0, "pa_axial_dz", "DZ Axial", "axial_dz"],
+    [1, 0, "aa_trk_mode", "Tracking Fadeout Mode", "enum:TRK_MODE"],
+    [100, 100, "pa_left_tension", "Curve Tension L", "num:%"],
+    [3, 0, "pa_left_curve_mode", "Curve L Mode", "enum:PA_LEFT_MODE"],
+    [100, 100, "veh_gas_max", "Vehicle Gas Max", "num:%"],
+    [100, 100, "veh_brk_max", "Vehicle Brake Max", "num:%"],
+    [15, 1, "gas_btn_idx", "Define: Gas Button", "btn15"],
+    [15, 0, "brk_btn_idx", "Define: Brake Button", "btn15"],
+    [16, 0, "veh_cruise_btn", "Vehicle Cruise Button", "btn16"],
+    [2, 0, "s_radial_mode", "Radial Wheel Mode", "enum:RADIAL_MODE"],
+    [16, 3, "s_radial_btn", "Radial Button", "btn16"],
+    [4, 0, "s_radial_count", "Radial Weapons Count", "radial_count"],
+    [2, 1, "s_radial_tol", "Radial Tolerance", "enum:RADIAL_TOL"],
+    [16, 4, "s_radial_safe_btn", "Radial Safe Button", "btn16"],
+    [9, 0, "s_radial_slots", "Radial Wheel Slots", "enum:RADIAL_SLOTS"],
+    [1, 0, "s_heavy_mode", "Heavy Mode", "enum:HEAVY_MODE"],
+    [30, 15, "antistun_speed", "Anti-Stun Spin Speed", "num:deg/frame"],
+    [2, 0, "antistun_consume", "Anti-Stun Consume Input", "enum:ANTISTUN_CONSUME"]
+  ];
+
+  // PVEPVP CFG_META (77 entradas, indices 0..76)
+  const PVE_CFG_META = [
+    [0, 4, 0, "rapid_fire_mode", "Rapid Fire Mode", "enum:RF_MODE"],
+    [10, 200, 40, "rapid_fire_speed", "Rapid Fire Hold", "ms"],
+    [10, 200, 40, "rapid_fire_rest", "Rapid Fire Rest", "ms"],
+    [1, 100, 35, "smart_rf_rumble_threshold", "Smart RF Shot Threshold", ""],
+    [150, 1000, 400, "smart_rf_detection_window", "Smart RF Auto Window", "ms"],
+    [0, 100, 0, "rf_charge_threshold", "Smart RF Charge Threshold", "%"],
+    [50, 1000, 150, "charge_weapon_time_threshold", "Smart RF Charge Time", "ms"],
+    [1, 100, 20, "rf_rumble_filter_value", "Smart RF Rumble Filter Value", ""],
+    [0, 30, 3, "rf_noise_floor", "Smart RF Noise Floor", ""],
+    [100, 500, 300, "rf_reset_hold_time", "Smart RF Reset Hold Time", "ms"],
+    [8, 350, 120, "rf_silence_time", "Smart RF Silence Time", "ms"],
+    [0, 80, 0, "rf_early_drop_pct", "Smart RF Early Drop %", "%"],
+    [2, 10, 3, "rf_taps_to_semi", "Smart RF Taps to Semi", ""],
+    [0, 100, 32, "progar_normal_v_ini", "Smart RF Normal Init V", ""],
+    [-100, 100, 0, "progar_normal_h_ini", "Smart RF Normal Init H", ""],
+    [50, 500, 350, "progar_normal_kick", "Smart RF Normal Kick", "ms"],
+    [50, 2000, 500, "progar_normal_decay", "Smart RF Normal Decay", "ms"],
+    [0, 100, 24, "progar_normal_v_sus", "Smart RF Normal Sus V", ""],
+    [-100, 100, 0, "progar_normal_h_sus", "Smart RF Normal Sus H", ""],
+    [0, 100, 32, "progar_semi_v_ini", "Smart RF Semi Init V", ""],
+    [-100, 100, 0, "progar_semi_h_ini", "Smart RF Semi Init H", ""],
+    [50, 500, 300, "progar_semi_kick", "Smart RF Semi Kick", "ms"],
+    [50, 2000, 500, "progar_semi_decay", "Smart RF Semi Decay", "ms"],
+    [0, 100, 24, "progar_semi_v_sus", "Smart RF Semi Sus V", ""],
+    [-100, 100, 0, "progar_semi_h_sus", "Smart RF Semi Sus H", ""],
+    [0, 100, 30, "ar_smart_threshold", "ProgAR Smart Threshold", ""],
+    ...FPS_CFG_META.slice(3)
+  ];
+
+  // PVEPVP CFG_META_B (83 entradas, indices 77..159)
+  const PVE_CFG_META_B = [
+    [1, 1, "progressive_ar_mode", "Progressive AR Mode", "bool"],
+    ...FPS_CFG_META_B.slice(0, 44), // ads_abuse_mode (78) .. swap_btn_idx (121)
+    [16, 0, "swap_btn_2_idx", "Define: Swap Button 2", "btn16"],
+    ...FPS_CFG_META_B.slice(44, 53), // parries_universal_mode (123) .. cc_global_override (131)
+    [1, 0, "rf_advanced_unlocked", "Smart RF Advanced Unlocked", "bool"],
+    [2, 2, "rf_reset_mode", "Smart RF Reset Mode", "enum:RF_RESET_MODE"],
+    [16, 1, "rf_reset_btn_1", "Smart RF Reset Hold Btn", "btn16"],
+    [16, 5, "rf_reset_btn_2", "Smart RF Reset Tap Btn", "btn16"],
+    [10, 0, "rf_rumble_source", "Smart RF Rumble Source", "enum:RF_SOURCE"],
+    [1, 0, "rf_auto_baseline", "Smart RF Auto Baseline", "bool"],
+    [1, 0, "rf_rumble_filter_enabled", "Smart RF Rumble Filter", "bool"],
+    [1, 0, "hipfire_rf_enabled", "Smart RF Hipfire RF", "bool"],
+    [1, 1, "weapon_storage_enabled", "Smart RF Weapon Storage", "bool"],
+    ...FPS_CFG_META_B.slice(53) // pa_curve_type (141) .. antistun_consume (159)
+  ];
+
+  const ENUMS = {
+    PA_MODE: ["OFF", "ADS", "ON", "CLASSIC"],
+    SWEAPON_MODE: ["OFF", "ADS", "ON"],
+    PA_CURVE: ["EXP", "LINEAR"],
+    PA_LEFT_MODE: ["PARTIAL", "FULL", "VEH PART", "VEH FULL"],
+    RF_MODE: ["OFF", "ADS SMART", "SMART", "MANUAL", "ON"],
+    RF_RESET_MODE: ["OFF", "HOLD", "SECURE"],
+    RF_SOURCE: ["MOT A", "MOT B", "TRIG RT", "TRIGGERS", "A + RT", "A + T", "B + T", "ALL", "A & B", "A = B", "A + B"],
+    ADS_ABUSE_MODE: ["OFF", "ON", "DYNAMIC", "ALTERNATE"],
+    AUTORUN_MODE: ["OFF", "TOGGLE", "HOLD", "SPAM"],
+    AUTORUN_DIR: ["FRONT", "360"],
+    AA_MODE: ["OFF", "POLAR", "VORTEX"],
+    MASTER_AIM_MODE: ["OFF", "NORMAL", "STRONG"],
+    SR_MODE: ["OFF", "SCALE", "CAP"],
+    AR_ENGINE: ["BASIC", "ADVANCED"],
+    LS_ACT: ["ANY", "ADS", "ADS+FIRE", "FIRE"],
+    AA_SHAPE: ["STRAFE", "WAVE"],
+    TRK_MODE: ["1 STEP", "2 STEP"],
+    AUTOPING_MODE: ["OFF", "ON", "SECURE"],
+    ANTISTUN_MODE: ["OFF", "LEFT", "RIGHT", "BOTH"],
+    ANTISTUN_CONSUME: ["OFF", "ACT 2", "ALL"],
+    SC_TRIGGER: ["ONCE", "LOOP"],
+    SM_MODE: ["OFF", "ON", "HOLD"],
+    SM_TARGET: ["ALL", "AR", "RF", "ADS", "AA"],
+    HEAVY_RET: ["PREVIOUS", "TO W1", "NEXT", "TO W2", "TO W3", "TO W4"],
+    HEAVY_MODE: ["HOLD", "DBL TAP"],
+    RADIAL_MODE: ["OFF", "RS", "LS"],
+    RADIAL_SLOTS: ["FREE", "4", "4X", "5", "6", "6X", "7", "8", "10", "12"],
+    RADIAL_TOL: ["WIDE (30°)", "MEDIUM (22°)", "NARROW (12°)"],
+    CC_MODE: ["OFF", "ON", "TOGGLE", "ONCE"],
+    CC_CONS_FPS: ["OFF", "ACT1", "ACT2", "ALL"],
+    CC_CONS_PVE: ["OFF", "ALL", "ACT1", "ACT2"],
+    CC_RND_MODE: ["OFF", "HOLD", "REST", "ALL"],
+    CC_REL: ["OFF", "REL 1", "REL 2", "REL 3", "REL 4", "REL 1+2", "REL 1+3", "REL 1+4", "REL 2+3", "REL 2+4", "REL 3+4", "1+2+3", "1+2+4", "1+3+4", "2+3+4", "ALL"],
+    FS_MODE: ["OFF", "1 ACT", "2 ACT"],
+    TURBO_MODE: ["OFF", "1 TAP", "2 TAP"],
+    SEMI_MODE: ["OFF", "ON", "ADS+FIRE"],
+    UI_MODE: ["AUTO", "XBOX", "PS"]
+  };
+
+  const EAR_META = [[0, 100, 32], [-100, 100, 0], [50, 500, 350], [50, 2000, 500], [0, 100, 24], [-100, 100, 0]];
+  const EAR_PROFILE_NAMES = ["DEFAULT", "WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "HEAVY W."];
+  const CW_ASSIGN_LABELS = ["DEFAULT", "WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "HEAVY W.", "WEAPON 6"];
+  const FAILSAFE_NAMES = ["CUSTOM 1", "CUSTOM 2", "CUSTOM 3", "VEHICLE MODE"];
+
+  function getTables(variant) {
+    if (variant === "pvepvp") {
+      return {
+        numCfg: 160,
+        editMax: 76,
+        meta: PVE_CFG_META,
+        metaB: PVE_CFG_META_B,
+        ccConsList: ENUMS.CC_CONS_PVE,
+        maxBits: 4496
+      };
+    }
+    return {
+      numCfg: 126,
+      editMax: 53,
+      meta: FPS_CFG_META,
+      metaB: FPS_CFG_META_B,
+      ccConsList: ENUMS.CC_CONS_FPS,
+      maxBits: 4288
+    };
+  }
+
+  function getCfgKey(variant, idx) {
+    const t = getTables(variant);
+    return idx <= t.editMax ? t.meta[idx][3] : t.metaB[idx - (t.editMax + 1)][2];
+  }
+  function getCfgDefault(variant, idx) {
+    const t = getTables(variant);
+    return idx <= t.editMax ? t.meta[idx][2] : t.metaB[idx - (t.editMax + 1)][1];
+  }
+  function getCfgRange(variant, idx) {
+    const t = getTables(variant);
+    return idx <= t.editMax ? [t.meta[idx][0], t.meta[idx][1]] : [0, t.metaB[idx - (t.editMax + 1)][0]];
+  }
+  function getCfgLabel(variant, idx) {
+    const t = getTables(variant);
+    return idx <= t.editMax ? t.meta[idx][4] : t.metaB[idx - (t.editMax + 1)][3];
+  }
+  function getCfgKind(variant, idx) {
+    const t = getTables(variant);
+    if (idx <= t.editMax) {
+      const u = t.meta[idx][5];
+      if (u === "bool") return "bool";
+      if (u.startsWith("enum:")) return u;
+      return u ? `num:${u}` : "num:";
+    }
+    return t.metaB[idx - (t.editMax + 1)][4];
+  }
+  function findCfgIdxByKey(variant, key) {
+    const t = getTables(variant);
+    for (let i = 0; i < t.numCfg; i++) {
+      if (getCfgKey(variant, i) === key) return i;
+    }
+    return -1;
+  }
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function spanBits(span) {
+    let b = 1;
+    while ((1 << b) <= span) b++;
+    return b;
+  }
+
+  function createDefaultSlot(variant, slotIndex) {
+    const t = getTables(variant);
+    const cfg = new Array(t.numCfg);
+    for (let i = 0; i < t.numCfg; i++) cfg[i] = getCfgDefault(variant, i);
+
+    const customWeapons = [];
+    for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) {
+      const pts = [];
+      for (let p = 0; p < 5; p++) pts.push({ angle: 180, mag: p === 0 ? 20 : 24, time: 220 });
+      customWeapons.push({
+        index: i,
+        name: `WEAPON ${String.fromCharCode(65 + i)}`,
+        semi: 0,
+        pointsCount: 2,
+        arRelease: 240,
+        points: pts
+      });
+    }
+
+    const ccMods = [];
+    for (let i = 0; i < NUM_CC_MODS; i++) {
+      const steps = [];
+      for (let j = 0; j < 4; j++) steps.push({ action: 0, rel: j + 1, rep: 0, hold: 0, rest: 0 });
+      ccMods.push({ b1: 0, b2: 0, mode: 1, cons: 3, vm: 24, rndMode: 0, rndVal: 30, actHold: 0, forceRun: 0, vmSync: 0, visible: true, steps });
+    }
+
+    const slideCancelSteps = [];
+    for (let i = 0; i < 4; i++) slideCancelSteps.push({ btn: 0, hold: 0, rest: 0 });
+
+    const failsafes = [];
+    for (let i = 0; i < NUM_FS; i++) failsafes.push({ name: FAILSAFE_NAMES[i], mode: 0, b1: 0, b2: 0, exitBtn: 0, h1: 40, h2: 40, exitHold: 0, holdMode: 0, pausePartial: 0 });
+
+    const parries = [];
+    for (let i = 0; i < 3; i++) parries.push({ btn: 0, hold: 40, rest: 1 });
+
+    const basicAr = [];
+    for (let i = 0; i < 6; i++) basicAr.push({ profile: EAR_PROFILE_NAMES[i], vIni: 32, hIni: 0, kick: 350, decay: 500, vSus: 24, hSus: 0 });
+
+    const turboModes = [];
+    for (let i = 0; i < NUM_TURBO_BUTTONS; i++) turboModes.push({ remapIdx: TURBO_TO_REMAP_IDX[i], mode: 0 });
+
+    const buttonMap = [];
+    for (let i = 0; i < 17; i++) buttonMap.push(i);
+
+    return {
+      slotIndex,
+      slotName: `SLOT ${slotIndex}`,
+      valid: true,
+      header: variant === "pvepvp" ? 16 : 15,
+      actualSig: null,
+      expectedSig: null,
+      cfgStored: new Array(t.numCfg).fill(true),
+      cfg,
+      buttonMap,
+      weaponBtn: [0, 0, 0, 0],
+      ccMods,
+      ccVisibleCount: 4,
+      slideCancelSteps,
+      failsafes,
+      parries,
+      customWeapons,
+      cwAssign: [0, 1, 2, 3, 4, 5, 6],
+      basicAr,
+      sSemi: [0, 0, 0, 0, 0],
+      turboModes,
+      autorunDir: 0,
+      autorunBtn: 0,
+      adsAltTime: ADS_ALT_TIME_INF,
+      radialAngles: [24, 24, 24, 24, 24, 24]
+    };
+  }
+
+  function createDefaultDocument(variant) {
+    const schema = SCHEMAS.find((s) => s.id === (variant === "pvepvp" ? "pve_388" : "fps_380"));
+    return {
+      variant,
+      scriptVersion: schema.ver,
+      activeSlot: 1,
+      uiMode: 0,
+      targetSchemaId: schema.id,
+      targetVer: schema.ver,
+      targetSig: schema.sig,
+      targetHeader: schema.header,
+      slots: [1, 2, 3, 4].map((idx) => createDefaultSlot(variant, idx)),
+      rawSpvars: new Int32Array(64),
+      rawBvars: new Int16Array(1024)
+    };
+  }
+
+  function cloneSlotData(srcSlot, targetSlotIdx) {
+    const copy = JSON.parse(JSON.stringify(srcSlot));
+    copy.slotIndex = targetSlotIdx;
+    return copy;
+  }
+
+  function convertSlotVariant(srcSlot, srcVariant, dstVariant, targetSlotIdx) {
+    const dst = cloneSlotData(srcSlot, targetSlotIdx);
+    dst.valid = true;
+    if (srcVariant === dstVariant) return dst;
+
+    const dstTables = getTables(dstVariant);
+    const newCfg = new Array(dstTables.numCfg);
+    const newStored = new Array(dstTables.numCfg).fill(true);
+    for (let i = 0; i < dstTables.numCfg; i++) {
+      const key = getCfgKey(dstVariant, i);
+      const srcIdx = findCfgIdxByKey(srcVariant, key);
+      if (srcIdx >= 0) {
+        const [lo, hi] = getCfgRange(dstVariant, i);
+        newCfg[i] = clamp(srcSlot.cfg[srcIdx], lo, hi);
+        newStored[i] = srcSlot.cfgStored[srcIdx];
+      } else {
+        newCfg[i] = getCfgDefault(dstVariant, i);
+      }
+    }
+    dst.cfg = newCfg;
+    dst.cfgStored = newStored;
+    // Remap cc_cons entre FPS (0=OFF,1=ACT1,2=ACT2,3=ALL) y PVEPVP (0=OFF,1=ALL,2=ACT1,3=ACT2)
+    const fpsToPveCons = [0, 2, 3, 1];
+    const pveToFpsCons = [0, 3, 1, 2];
+    for (const cc of dst.ccMods) {
+      cc.cons = dstVariant === "pvepvp" ? (fpsToPveCons[cc.cons] ?? 1) : (pveToFpsCons[cc.cons] ?? 3);
+    }
+    return dst;
+  }
+
+  function convertDocumentVariant(doc, targetVariant) {
+    if (doc.variant === targetVariant) return doc;
+    const srcVariant = doc.variant;
+    const dstSlots = doc.slots.map((src) => convertSlotVariant(src, srcVariant, targetVariant, src.slotIndex));
+    const schema = SCHEMAS.find((s) => s.id === (targetVariant === "pvepvp" ? "pve_388" : "fps_380"));
+    return {
+      variant: targetVariant,
+      scriptVersion: schema.ver,
+      activeSlot: doc.activeSlot,
+      uiMode: doc.uiMode,
+      targetSchemaId: schema.id,
+      targetVer: schema.ver,
+      targetSig: schema.sig,
+      targetHeader: schema.header,
+      slots: dstSlots,
+      rawSpvars: doc.rawSpvars,
+      rawBvars: doc.rawBvars
+    };
+  }
+
+  // --- Binary Parsers & Readers ---
+  function parsePvarBytes(buf) {
+    const u8 = new Uint8Array(buf);
+    if (u8.length < 261) throw new Error(`El archivo .pvar es muy corto (${u8.length} bytes, esperado 261).`);
+    const magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+    if (magic !== "CMPV") throw new Error(`Cabecera .pvar inválida ("${magic}", esperado "CMPV").`);
+    const dv = new DataView(buf, u8.byteOffset, u8.byteLength);
+    const spvars = new Int32Array(64);
+    for (let i = 0; i < 64; i++) spvars[i] = dv.getInt32(5 + i * 4, true);
+    return spvars;
+  }
+
+  function parseBvarBytes(buf) {
+    const u8 = new Uint8Array(buf);
+    if (u8.length < 2053) throw new Error(`El archivo .bvar es muy corto (${u8.length} bytes, esperado 2053).`);
+    const magic = String.fromCharCode(u8[0], u8[1], u8[2], u8[3]);
+    if (magic !== "CMBV") throw new Error(`Cabecera .bvar inválida ("${magic}", esperado "CMBV").`);
+    const dv = new DataView(buf, u8.byteOffset, u8.byteLength);
+    const bvars = new Int16Array(1024);
+    for (let i = 0; i < 1024; i++) bvars[i] = dv.getInt16(5 + i * 2, true);
+    return bvars;
+  }
+
+  function decodeSlotName(spvars, slotIdx) {
+    const base = NAME_SPVARS_0BASED[slotIdx];
+    const w1 = spvars[base];
+    const w2 = spvars[base + 1];
+    const bytes = [
+      (w1 >>> 24) & 255, (w1 >>> 16) & 255, (w1 >>> 8) & 255, w1 & 255,
+      (w2 >>> 24) & 255, (w2 >>> 16) & 255, (w2 >>> 8) & 255, w2 & 255
+    ];
+    let str = "";
+    for (const b of bytes) if (b !== 0) str += String.fromCharCode(b);
+    str = str.replace(/\s+$/g, "");
+    return str || `SLOT ${slotIdx + 1}`;
+  }
+
+  function slotSpvarIdx(slotIdx, wIdx) {
+    return wIdx < 12 ? (slotIdx * 12 + wIdx) : (48 + slotIdx);
+  }
+
+  class SlotBitReader {
+    constructor(spvars, bvars, slotIdx, schema) {
+      this.spvars = spvars;
+      this.bvars = bvars;
+      this.slotIdx = slotIdx;
+      this.schema = schema;
+      this.bvarBase = slotIdx * 256;
+      this.pos = 0;
+      this.packWord = 0;
+      this.packBits = 0;
+      this.spCache = 0;
+    }
+
+    ldRaw() {
+      const p = this.pos++;
+      if (p < 256) return this.bvars[this.bvarBase + p];
+      const x = p - 256;
+      if (!this.schema.spvar32) {
+        const maxWords = this.schema.legacy15 ? 12 : 13;
+        if (x < maxWords) return clamp(this.spvars[slotSpvarIdx(this.slotIdx, x)], -32768, 32767);
+        return 0;
+      }
+      const spWord = x >> 1;
+      if (spWord < 13) {
+        if ((x & 1) === 0) this.spCache = this.spvars[slotSpvarIdx(this.slotIdx, spWord)];
+        return (x & 1) ? ((this.spCache >>> 16) & 0xFFFF) : (this.spCache & 0xFFFF);
+      }
+      return 0;
+    }
+
+    polarPackRead(bits) {
+      let res = 0;
+      let shift = 0;
+      let rem = bits;
+      while (rem > 0) {
+        if (this.packBits === 0) {
+          let w = this.ldRaw();
+          if (w < 0) w += 65536;
+          this.packWord = w & 0xFFFF;
+          this.packBits = 16;
+        }
+        const take = rem < this.packBits ? rem : this.packBits;
+        const chunk = this.packWord & ((1 << take) - 1);
+        res += chunk * (2 ** shift);
+        this.packWord = this.packWord >>> take;
+        this.packBits -= take;
+        rem -= take;
+        shift += take;
+      }
+      return res;
+    }
+
+    bpR(minV, maxV) {
+      return clamp(this.polarPackRead(spanBits(maxV - minV)) + minV, minV, maxV);
+    }
+
+    bpR4_17() {
+      let v = this.polarPackRead(17);
+      const out = [];
+      for (let i = 0; i < 4; i++) { out.push(clamp(v % 17, 0, 16)); v = Math.floor(v / 17); }
+      return out;
+    }
+
+    bpR4_22() {
+      let v = this.polarPackRead(18);
+      const out = [];
+      for (let i = 0; i < 4; i++) { out.push(clamp(v % 22, 0, 21)); v = Math.floor(v / 22); }
+      return out;
+    }
+
+    bpR2_5k() {
+      const v = this.polarPackRead(25);
+      return [clamp(v % 5001, 0, 5000), clamp(Math.floor(v / 5001), 0, 5000)];
+    }
+  }
+
+  function decodeSlotWithSchema(spvars, bvars, slotIdx, schema) {
+    const t = getTables(schema.variant);
+    const r = new SlotBitReader(spvars, bvars, slotIdx, schema);
+    const header = r.ldRaw();
+    const expectedHdrOk = schema.legacy15 ? (header === 15) : (header >= 15 && header <= 18);
+    if (!expectedHdrOk) {
+      const fallback = createDefaultSlot(schema.variant, slotIdx + 1);
+      fallback.slotName = decodeSlotName(spvars, slotIdx);
+      fallback.valid = false;
+      fallback.header = header;
+      fallback.expectedSig = schema.sig;
+      fallback.reason = `Cabecera BVAR[${slotIdx * 256}] = ${header} (no coincide con formato v15..v18)`;
+      return fallback;
+    }
+
+    const hairIdx = findCfgIdxByKey(schema.variant, "hair_triggers_enabled");
+    const srIdx = findCfgIdxByKey(schema.variant, "stick_reducer_enabled");
+    const antiStunIdx = findCfgIdxByKey(schema.variant, "antistun_mode");
+    const leftCurveIdx = findCfgIdxByKey(schema.variant, "pa_left_curve_mode");
+    const arRelIdx = findCfgIdxByKey(schema.variant, "ar_release");
+
+    const cfg = new Array(t.numCfg);
+    const cfgStored = new Array(t.numCfg).fill(false);
+
+    for (let i = 0; i < schema.cfgCount; i++) {
+      cfgStored[i] = true;
+      if (i === hairIdx && schema.hair1Bit) {
+        cfg[i] = r.bpR(0, 1) * 10;
+      } else if (i === srIdx && schema.sr1Bit) {
+        cfg[i] = r.bpR(0, 1);
+      } else if (schema.legacy15 && (i === antiStunIdx || i === leftCurveIdx)) {
+        cfg[i] = r.bpR(0, 1);
+      } else {
+        const [lo, hi] = getCfgRange(schema.variant, i);
+        cfg[i] = r.bpR(lo, hi);
+      }
+    }
+    for (let i = schema.cfgCount; i < t.numCfg; i++) {
+      cfg[i] = getCfgDefault(schema.variant, i);
+    }
+
+    const buttonMap = [0];
+    for (let i = 1; i <= 13; i += 4) buttonMap.push(...r.bpR4_17());
+    const weaponBtn = r.bpR4_17();
+
+    const ccStepAction = [];
+    for (let i = 0; i < 16; i += 4) {
+      ccStepAction.push(...(schema.cc22 ? r.bpR4_22() : r.bpR4_17()));
+    }
+    const ccSteps = [];
+    for (let i = 0; i < 16; i++) {
+      let act = ccStepAction[i];
+      if (act === 17 + (i >> 2)) act = 0;
+      const rel = r.bpR(0, 15);
+      const rep = r.bpR(0, 15);
+      const [hold, rest] = r.bpR2_5k();
+      ccSteps.push({ action: act, rel, rep, hold, rest });
+    }
+    const ccMods = [];
+    for (let i = 0; i < NUM_CC_MODS; i++) {
+      ccMods.push({
+        b1: r.bpR(0, 16),
+        b2: r.bpR(0, 16),
+        mode: r.bpR(0, 3),
+        cons: r.bpR(0, 3),
+        vm: r.bpR(-9, 30),
+        rndMode: r.bpR(0, 3),
+        rndVal: r.bpR(0, 300),
+        actHold: r.bpR(0, 5000),
+        steps: ccSteps.slice(i * 4, i * 4 + 4)
+      });
+    }
+    const ccFlagsByte = r.bpR(0, 255);
+    let ccVisibleMaxIdx = 0;
+    if (schema.cc22) {
+      ccVisibleMaxIdx = r.bpR(0, 3);
+    } else {
+      for (let i = 1; i < NUM_CC_MODS; i++) {
+        let used = ccMods[i].b1 > 0 || ccMods[i].b2 > 0;
+        for (let j = 0; j < 4; j++) {
+          const st = ccMods[i].steps[j];
+          if (st.action > 0 || st.hold !== 0 || st.rest !== 0) used = true;
+        }
+        if (used) ccVisibleMaxIdx = i;
+      }
+    }
+    for (let i = 0; i < NUM_CC_MODS; i++) {
+      ccMods[i].forceRun = (ccFlagsByte >> i) & 1;
+      ccMods[i].vmSync = (ccFlagsByte >> (i + 4)) & 1;
+      ccMods[i].visible = i <= ccVisibleMaxIdx;
+      if (i > ccVisibleMaxIdx) ccMods[i].mode = 0;
+    }
+
+    const slideCancelSteps = [];
+    for (let i = 0; i < 4; i++) {
+      const btn = r.bpR(0, 16);
+      const [hold, rest] = r.bpR2_5k();
+      slideCancelSteps.push({ btn, hold, rest });
+    }
+
+    const failsafes = [];
+    for (let i = 0; i < schema.fsCount; i++) {
+      const mode = r.bpR(0, 2);
+      const b1 = r.bpR(0, 16);
+      const b2 = r.bpR(0, 16);
+      const exitBtn = r.bpR(0, 16);
+      const [h1, h2] = r.bpR2_5k();
+      const exitHold = r.bpR(0, 5000);
+      failsafes.push({ name: FAILSAFE_NAMES[i], mode, b1, b2, exitBtn, h1, h2, exitHold, holdMode: 0, pausePartial: 0 });
+    }
+    for (let i = schema.fsCount; i < NUM_FS; i++) {
+      failsafes.push({ name: FAILSAFE_NAMES[i], mode: 0, b1: 0, b2: 0, exitBtn: 0, h1: 40, h2: 40, exitHold: 0, holdMode: 0, pausePartial: 0 });
+    }
+    const fsBits = r.bpR(0, schema.fsBitsMax);
+    if (schema.legacy15) {
+      for (let i = 0; i < 3; i++) {
+        failsafes[i].holdMode = (fsBits >> i) & 1;
+        failsafes[i].pausePartial = (fsBits >> (i + 3)) & 1;
+      }
+    } else {
+      for (let i = 0; i < NUM_FS; i++) {
+        failsafes[i].holdMode = (fsBits >> i) & 1;
+        failsafes[i].pausePartial = i < 3 ? ((fsBits >> (i + 4)) & 1) : 0;
+      }
+    }
+
+    const parries = [];
+    for (let i = 0; i < 3; i++) {
+      const btn = r.bpR(0, 16);
+      const v = r.bpR(0, 262143);
+      parries.push({ btn, hold: v & 511, rest: ((v >>> 9) & 511) + 1 });
+    }
+
+    const cwNames = [];
+    for (let j = 0; j < NUM_CUSTOM_WEAPONS; j++) {
+      let name = "";
+      let val = 0;
+      for (let i = 0; i < 8; i++) {
+        if (i === 0 || i === 3) {
+          val = r.polarPackRead(16);
+          if (val >= 59319) val = 59318;
+        } else if (i === 6) {
+          val = r.polarPackRead(11);
+          if (val >= 1521) val = 1520;
+        }
+        name += CHAR_SET[val % 39];
+        val = Math.floor(val / 39);
+      }
+      cwNames.push(name.replace(/\s+$/g, ""));
+    }
+
+    let cwAssignRaw = r.polarPackRead(20);
+    const cwAssign = new Array(7).fill(0);
+    for (let i = 0; i < 6; i++) {
+      cwAssign[i] = clamp(cwAssignRaw % 10, 0, NUM_CUSTOM_WEAPONS - 1);
+      cwAssignRaw = Math.floor(cwAssignRaw / 10);
+    }
+
+    const polarPoints = [];
+    for (let i = 0; i < 50; i++) {
+      let v = r.polarPackRead(27);
+      const angle = v % 360;
+      v = Math.floor(v / 360);
+      const mag = clamp(v % 101, 0, 100);
+      v = Math.floor(v / 101);
+      const time = clamp(v + 50, 50, 3000);
+      polarPoints.push({ angle, mag, time });
+    }
+
+    let cwSemiRaw = r.polarPackRead(16);
+    const cwSemi = [];
+    for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) {
+      cwSemi.push(cwSemiRaw % 3);
+      cwSemiRaw = Math.floor(cwSemiRaw / 3);
+    }
+    const cwPointsCount = [];
+    for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) cwPointsCount.push(r.bpR(2, 5));
+
+    const basicAr = [];
+    for (let i = 0; i < 6; i++) {
+      let v = r.polarPackRead(29);
+      const vIni = clamp(v % 101, 0, 100); v = Math.floor(v / 101);
+      const hIni = clamp(v % 201, 0, 200) - 100; v = Math.floor(v / 201);
+      const vSus = clamp(v % 101, 0, 100); v = Math.floor(v / 101);
+      const hSus = clamp(v % 201, 0, 200) - 100;
+      const kick = r.bpR(0, 500);
+      const decay = r.bpR(0, 2000);
+      basicAr.push({ profile: EAR_PROFILE_NAMES[i], vIni, hIni, vSus, hSus, kick, decay });
+    }
+
+    const sSemiMask = r.bpR(0, 1023);
+    const sSemi = [];
+    for (let i = 0; i < 5; i++) sSemi.push((sSemiMask >>> (i * 2)) & 3);
+
+    const turboLo = r.bpR(0, 16383);
+    const turboHi = r.bpR(0, 16383);
+    const turboBits = turboLo | (turboHi << 14);
+    const turboModes = [];
+    for (let i = 0; i < NUM_TURBO_BUTTONS; i++) {
+      const m = ((turboBits >>> (i + 14)) & 1) ? 2 : (((turboBits >>> i) & 1) ? 1 : 0);
+      turboModes.push({ remapIdx: TURBO_TO_REMAP_IDX[i], mode: m });
+    }
+
+    const autorunPacked = r.bpR(0, 63);
+    const autorunDir = autorunPacked & 1;
+    const autorunBtn = (autorunPacked >>> 1) & 31;
+    const adsAltTime = r.bpR(100, ADS_ALT_TIME_INF);
+
+    const cwArRelease = [];
+    for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) {
+      cwArRelease.push(schema.hasCwRel ? r.bpR(100, 500) : cfg[arRelIdx]);
+    }
+
+    const radialAngles = [];
+    if (schema.hasRadial) {
+      for (let i = 0; i < 6; i++) radialAngles.push(clamp(r.polarPackRead(5), 0, RADIAL_UNSET));
+      cwAssign[6] = r.bpR(0, NUM_CUSTOM_WEAPONS - 1);
+    } else {
+      for (let i = 0; i < 6; i++) radialAngles.push(RADIAL_UNSET);
+      cwAssign[6] = 6;
+    }
+
+    const actualSig = r.bpR(0, 255);
+    const customWeapons = [];
+    for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) {
+      customWeapons.push({
+        index: i,
+        name: cwNames[i],
+        semi: cwSemi[i],
+        pointsCount: cwPointsCount[i],
+        arRelease: cwArRelease[i],
+        points: polarPoints.slice(i * 5, i * 5 + 5)
+      });
+    }
+
+    const gasIdx = findCfgIdxByKey(schema.variant, "veh_gas_max");
+    const brkIdx = findCfgIdxByKey(schema.variant, "veh_brk_max");
+    const spinIdx = findCfgIdxByKey(schema.variant, "antistun_speed");
+    cfg[gasIdx] = clamp(cfg[gasIdx], 10, 100);
+    cfg[brkIdx] = clamp(cfg[brkIdx], 10, 100);
+    cfg[spinIdx] = clamp(cfg[spinIdx], 5, 30);
+
+    return {
+      slotIndex: slotIdx + 1,
+      slotName: decodeSlotName(spvars, slotIdx),
+      valid: actualSig === schema.sig,
+      header,
+      actualSig,
+      expectedSig: schema.sig,
+      schemaId: schema.id,
+      wordsUsed: r.pos,
+      cfgStored,
+      cfg,
+      buttonMap,
+      weaponBtn,
+      ccMods,
+      ccVisibleCount: ccVisibleMaxIdx + 1,
+      slideCancelSteps,
+      failsafes,
+      parries,
+      customWeapons,
+      cwAssign,
+      basicAr,
+      sSemi,
+      turboModes,
+      autorunDir,
+      autorunBtn,
+      adsAltTime,
+      radialAngles
+    };
+  }
+
+  function detectBestSchema(spvars, bvars, forceSchemaId = "auto") {
+    if (forceSchemaId !== "auto") {
+      return SCHEMAS.find((s) => s.id === forceSchemaId) || SCHEMAS[0];
+    }
+    const scriptVer = spvars[63] >> 3;
+    const hdr0 = bvars[0];
+    const ranked = [...SCHEMAS].sort((a, b) => {
+      const aScore = (a.ver === scriptVer ? 100 : 0) + (a.header === hdr0 ? 20 : 0) - Math.abs(a.ver - scriptVer);
+      const bScore = (b.ver === scriptVer ? 100 : 0) + (b.header === hdr0 ? 20 : 0) - Math.abs(b.ver - scriptVer);
+      return bScore - aScore;
+    });
+    for (const sc of ranked) {
+      const res = decodeSlotWithSchema(spvars, bvars, 0, sc);
+      if (res.valid) return sc;
+    }
+    return ranked[0];
+  }
+
+  function decodeDocument(pvarBuf, bvarBuf, forceSchemaId = "auto") {
+    const spvars = parsePvarBytes(pvarBuf);
+    const bvars = parseBvarBytes(bvarBuf);
+    const sp64 = spvars[63];
+    const scriptVersion = sp64 >> 3;
+    const activeSlot = clamp(sp64 & 7, 1, 4);
+    const uiMode = clamp(spvars[62], 0, 2);
+
+    const schema = detectBestSchema(spvars, bvars, forceSchemaId);
+    const slots = [0, 1, 2, 3].map((i) => decodeSlotWithSchema(spvars, bvars, i, schema));
+
+    return {
+      variant: schema.variant,
+      detectedSchemaId: schema.id,
+      scriptVersion,
+      activeSlot,
+      uiMode,
+      targetSchemaId: schema.id,
+      targetVer: scriptVersion > 0 ? scriptVersion : schema.ver,
+      targetSig: schema.sig,
+      targetHeader: slots[0]?.header >= 15 && slots[0]?.header <= 18 ? slots[0].header : schema.header,
+      slots,
+      rawSpvars: spvars,
+      rawBvars: bvars
+    };
+  }
+
+  // --- Binary Writer (Exact mirror of Save()) ---
+  class SlotBitWriter {
+    constructor(spvars, bvars, slotIdx, schema, targetHeader) {
+      this.spvars = spvars;
+      this.bvars = bvars;
+      this.slotIdx = slotIdx;
+      this.schema = schema;
+      this.targetHeader = targetHeader;
+      this.bvarBase = slotIdx * 256;
+      this.pos = 1;
+      this.packWord = 0;
+      this.packBits = 0;
+      this.lowHalf = 0;
+      this.totalBits = 0;
+      this.bvars[this.bvarBase] = targetHeader;
+    }
+
+    sv(val) {
+      const s16 = ((val & 0xFFFF) << 16) >> 16;
+      if (this.pos < 256) {
+        this.bvars[this.bvarBase + this.pos] = s16;
+      } else {
+        const x = this.pos - 256;
+        if (!this.schema.spvar32) {
+          const maxWords = this.schema.legacy15 ? 12 : 13;
+          if (x < maxWords) this.spvars[slotSpvarIdx(this.slotIdx, x)] = s16;
+        } else {
+          const spWord = x >> 1;
+          if (spWord < 13) {
+            if (x & 1) {
+              this.spvars[slotSpvarIdx(this.slotIdx, spWord)] = (this.lowHalf | (s16 << 16)) | 0;
+            } else {
+              this.lowHalf = s16 & 0xFFFF;
+            }
+          }
+        }
+      }
+      this.pos++;
+    }
+
+    polarPackWrite(val, bits) {
+      this.totalBits += bits;
+      let v = val >>> 0;
+      let rem = bits;
+      while (rem > 0) {
+        const space = 16 - this.packBits;
+        const take = rem < space ? rem : space;
+        this.packWord |= ((v & ((1 << take) - 1)) << this.packBits);
+        v = v >>> take;
+        rem -= take;
+        this.packBits += take;
+        if (this.packBits === 16) {
+          this.sv(this.packWord >= 32768 ? this.packWord - 65536 : this.packWord);
+          this.packWord = 0;
+          this.packBits = 0;
+        }
+      }
+    }
+
+    bpW(val, minV, maxV) {
+      this.polarPackWrite(clamp(val, minV, maxV) - minV, spanBits(maxV - minV));
+    }
+
+    bpW4_17(a, b, c, d) {
+      const packed = clamp(a, 0, 16) + (clamp(b, 0, 16) * 17) + (clamp(c, 0, 16) * 289) + (clamp(d, 0, 16) * 4913);
+      this.polarPackWrite(packed, 17);
+    }
+
+    bpW4_22(a, b, c, d) {
+      const packed = clamp(a, 0, 21) + (clamp(b, 0, 21) * 22) + (clamp(c, 0, 21) * 484) + (clamp(d, 0, 21) * 10648);
+      this.polarPackWrite(packed, 18);
+    }
+
+    bpW2_5k(a, b) {
+      this.polarPackWrite(clamp(a, 0, 5000) + (clamp(b, 0, 5000) * 5001), 25);
+    }
+
+    flush() {
+      if (this.packBits > 0) {
+        this.sv(this.packWord >= 32768 ? this.packWord - 65536 : this.packWord);
+        this.packWord = 0;
+        this.packBits = 0;
+      }
+      if (this.schema.spvar32) {
+        const spill = this.pos - 256;
+        if (spill > 0 && (spill & 1) && ((spill >> 1) < 13)) {
+          this.spvars[slotSpvarIdx(this.slotIdx, spill >> 1)] = this.lowHalf | 0;
+        }
+      }
+    }
+  }
+
+  function encodeDocument(doc, overrides = {}) {
+    const baseSchema = SCHEMAS.find((s) => s.id === (overrides.schemaId || doc.targetSchemaId)) || SCHEMAS[0];
+    const targetVer = overrides.ver !== undefined ? Number(overrides.ver) : Number(doc.targetVer);
+    const targetSig = overrides.sig !== undefined ? Number(overrides.sig) : Number(doc.targetSig);
+    const targetHeader = overrides.header !== undefined ? Number(overrides.header) : Number(doc.targetHeader);
+
+    const schema = { ...baseSchema, sig: clamp(targetSig, 0, 255), header: clamp(targetHeader, 15, 18) };
+    const spvars = new Int32Array(64);
+    const bvars = new Int16Array(1024);
+
+    // Globals
+    spvars[63] = ((clamp(targetVer, 0, 4095) << 3) | (clamp(doc.activeSlot, 1, 4) & 7)) | 0;
+    spvars[62] = clamp(doc.uiMode, 0, 2);
+
+    for (let s = 0; s < 4; s++) {
+      const slot = doc.slots[s];
+      let rawName = (slot.slotName || `SLOT ${s + 1}`).toUpperCase().slice(0, 8);
+      if (!rawName.trim()) rawName = `SLOT ${s + 1}`;
+      const padded = rawName.padEnd(8, " ");
+      const codes = [...padded].map((ch) => {
+        const c = ch.charCodeAt(0);
+        return (c >= 32 && c <= 126) ? c : 32;
+      });
+      const base = NAME_SPVARS_0BASED[s];
+      spvars[base] = ((codes[0] << 24) | (codes[1] << 16) | (codes[2] << 8) | codes[3]) | 0;
+      spvars[base + 1] = ((codes[4] << 24) | (codes[5] << 16) | (codes[6] << 8) | codes[7]) | 0;
+    }
+
+    const hairIdx = findCfgIdxByKey(schema.variant, "hair_triggers_enabled");
+    const srIdx = findCfgIdxByKey(schema.variant, "stick_reducer_enabled");
+    const antiStunIdx = findCfgIdxByKey(schema.variant, "antistun_mode");
+    const leftCurveIdx = findCfgIdxByKey(schema.variant, "pa_left_curve_mode");
+
+    const slotStats = [];
+    for (let s = 0; s < 4; s++) {
+      const slot = doc.slots[s];
+      const w = new SlotBitWriter(spvars, bvars, s, schema, schema.header);
+
+      for (let i = 0; i < schema.cfgCount; i++) {
+        if (i === hairIdx && schema.hair1Bit) {
+          w.bpW(slot.cfg[i] > 0 ? 1 : 0, 0, 1);
+        } else if (i === srIdx && schema.sr1Bit) {
+          w.bpW(clamp(slot.cfg[i], 0, 1), 0, 1);
+        } else if (schema.legacy15 && (i === antiStunIdx || i === leftCurveIdx)) {
+          w.bpW(clamp(slot.cfg[i], 0, 1), 0, 1);
+        } else {
+          const [lo, hi] = getCfgRange(schema.variant, i);
+          w.bpW(slot.cfg[i], lo, hi);
+        }
+      }
+
+      for (let i = 1; i <= 13; i += 4) {
+        w.bpW4_17(slot.buttonMap[i], slot.buttonMap[i + 1], slot.buttonMap[i + 2], slot.buttonMap[i + 3]);
+      }
+      w.bpW4_17(slot.weaponBtn[0], slot.weaponBtn[1], slot.weaponBtn[2], slot.weaponBtn[3]);
+
+      const flatSteps = [];
+      for (let i = 0; i < 4; i++) flatSteps.push(...slot.ccMods[i].steps);
+      for (let i = 0; i < 16; i += 4) {
+        if (schema.cc22) w.bpW4_22(flatSteps[i].action, flatSteps[i + 1].action, flatSteps[i + 2].action, flatSteps[i + 3].action);
+        else w.bpW4_17(flatSteps[i].action, flatSteps[i + 1].action, flatSteps[i + 2].action, flatSteps[i + 3].action);
+      }
+      for (let i = 0; i < 16; i++) {
+        w.bpW(flatSteps[i].rel, 0, 15);
+        w.bpW(flatSteps[i].rep, 0, 15);
+        w.bpW2_5k(flatSteps[i].hold, flatSteps[i].rest);
+      }
+      let ccFlagsByte = 0;
+      for (let i = 0; i < 4; i++) {
+        const cc = slot.ccMods[i];
+        w.bpW(cc.b1, 0, 16);
+        w.bpW(cc.b2, 0, 16);
+        w.bpW(cc.mode, 0, 3);
+        w.bpW(cc.cons, 0, 3);
+        w.bpW(cc.vm, -9, 30);
+        w.bpW(cc.rndMode, 0, 3);
+        w.bpW(cc.rndVal, 0, 300);
+        w.bpW(cc.actHold, 0, 5000);
+        if (cc.forceRun) ccFlagsByte |= (1 << i);
+        if (cc.vmSync) ccFlagsByte |= (1 << (i + 4));
+      }
+      w.bpW(ccFlagsByte, 0, 255);
+      if (schema.cc22) w.bpW(clamp((slot.ccVisibleCount ?? 4) - 1, 0, 3), 0, 3);
+
+      for (let i = 0; i < 4; i++) {
+        const sc = slot.slideCancelSteps[i];
+        w.bpW(sc.btn, 0, 16);
+        w.bpW2_5k(sc.hold, sc.rest);
+      }
+
+      for (let i = 0; i < schema.fsCount; i++) {
+        const fs = slot.failsafes[i];
+        w.bpW(fs.mode, 0, 2);
+        w.bpW(fs.b1, 0, 16);
+        w.bpW(fs.b2, 0, 16);
+        w.bpW(fs.exitBtn, 0, 16);
+        w.bpW2_5k(fs.h1, fs.h2);
+        w.bpW(fs.exitHold, 0, 5000);
+      }
+      let fsBits = 0;
+      if (schema.legacy15) {
+        for (let i = 0; i < 3; i++) {
+          if (slot.failsafes[i].holdMode) fsBits |= (1 << i);
+          if (slot.failsafes[i].pausePartial) fsBits |= (1 << (i + 3));
+        }
+      } else {
+        for (let i = 0; i < NUM_FS; i++) {
+          if (slot.failsafes[i].holdMode) fsBits |= (1 << i);
+          if (i < 3 && slot.failsafes[i].pausePartial) fsBits |= (1 << (i + 4));
+        }
+      }
+      w.bpW(fsBits, 0, schema.fsBitsMax);
+
+      for (let i = 0; i < 3; i++) {
+        const p = slot.parries[i];
+        w.bpW(p.btn, 0, 16);
+        w.bpW((clamp(p.hold, 0, 511)) | ((clamp(p.rest, 1, 512) - 1) << 9), 0, 262143);
+      }
+
+      for (let j = 0; j < NUM_CUSTOM_WEAPONS; j++) {
+        const nm = (slot.customWeapons[j].name || "").toUpperCase().padEnd(8, " ").slice(0, 8);
+        const idx = [...nm].map((ch) => {
+          const k = CHAR_SET.indexOf(ch);
+          return k >= 0 ? k : 38;
+        });
+        w.polarPackWrite(idx[0] + (idx[1] * 39) + (idx[2] * 1521), 16);
+        w.polarPackWrite(idx[3] + (idx[4] * 39) + (idx[5] * 1521), 16);
+        w.polarPackWrite(idx[6] + (idx[7] * 39), 11);
+      }
+
+      let assignVal = 0;
+      for (let i = 5; i >= 0; i--) assignVal = (assignVal * 10) + clamp(slot.cwAssign[i], 0, 9);
+      w.polarPackWrite(assignVal, 20);
+
+      for (let j = 0; j < NUM_CUSTOM_WEAPONS; j++) {
+        for (let p = 0; p < 5; p++) {
+          const pt = slot.customWeapons[j].points[p];
+          const ang = ((Math.round(pt.angle) % 360) + 360) % 360;
+          const packed = ((clamp(pt.time, 50, 3000) - 50) * 36360) + (clamp(pt.mag, 0, 100) * 360) + ang;
+          w.polarPackWrite(packed, 27);
+        }
+      }
+
+      let semiVal = 0;
+      for (let i = 9; i >= 0; i--) semiVal = (semiVal * 3) + clamp(slot.customWeapons[i].semi, 0, 2);
+      w.polarPackWrite(semiVal, 16);
+      for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) w.bpW(slot.customWeapons[i].pointsCount, 2, 5);
+
+      for (let i = 0; i < 6; i++) {
+        const b = slot.basicAr[i];
+        const packed = clamp(b.vIni, 0, 100) + (clamp(b.hIni + 100, 0, 200) * 101) + (clamp(b.vSus, 0, 100) * 20301) + (clamp(b.hSus + 100, 0, 200) * 2050401);
+        w.polarPackWrite(packed, 29);
+        w.bpW(b.kick, 0, 500);
+        w.bpW(b.decay, 0, 2000);
+      }
+
+      let sSemiMask = 0;
+      for (let i = 0; i < 5; i++) sSemiMask |= (clamp(slot.sSemi[i], 0, 3) << (i * 2));
+      w.bpW(sSemiMask, 0, 1023);
+
+      let turboLo = 0, turboHi = 0;
+      for (let i = 0; i < NUM_TURBO_BUTTONS; i++) {
+        const m = slot.turboModes[i].mode;
+        if (m === 1) turboLo |= (1 << i);
+        else if (m === 2) turboHi |= (1 << i);
+      }
+      w.bpW(turboLo, 0, 16383);
+      w.bpW(turboHi, 0, 16383);
+      w.bpW((slot.autorunDir & 1) | ((clamp(slot.autorunBtn, 0, 16) & 31) << 1), 0, 63);
+      w.bpW(slot.adsAltTime, 100, ADS_ALT_TIME_INF);
+
+      if (schema.hasCwRel) {
+        for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) w.bpW(slot.customWeapons[i].arRelease, 100, 500);
+      }
+      if (schema.hasRadial) {
+        for (let i = 0; i < 6; i++) w.polarPackWrite(clamp(slot.radialAngles[i], 0, RADIAL_UNSET), 5);
+        w.bpW(slot.cwAssign[6], 0, NUM_CUSTOM_WEAPONS - 1);
+      }
+
+      w.bpW(schema.sig, 0, 255);
+      w.flush();
+      slotStats.push({ slotIndex: s + 1, totalBits: w.totalBits, wordsUsed: w.pos });
+    }
+
+    // Serialize binary buffers
+    const pvarBytes = new Uint8Array(261);
+    pvarBytes.set([0x43, 0x4D, 0x50, 0x56, 0x00], 0);
+    const pDv = new DataView(pvarBytes.buffer);
+    for (let i = 0; i < 64; i++) pDv.setInt32(5 + i * 4, spvars[i], true);
+
+    const bvarBytes = new Uint8Array(2053);
+    bvarBytes.set([0x43, 0x4D, 0x42, 0x56, 0x00], 0);
+    const bDv = new DataView(bvarBytes.buffer);
+    for (let i = 0; i < 1024; i++) bDv.setInt16(5 + i * 2, bvars[i], true);
+
+    // Round-trip self check
+    const verifySlots = [0, 1, 2, 3].map((s) => decodeSlotWithSchema(spvars, bvars, s, schema));
+    const roundTripOk = verifySlots.every((vs) => vs.valid && vs.actualSig === schema.sig);
+
+    return {
+      pvarBytes,
+      bvarBytes,
+      spvars,
+      bvars,
+      schema,
+      targetVer,
+      slotStats,
+      roundTripOk
+    };
+  }
+
+  if (typeof window !== "undefined") {
+    window.OmniToolStudio = {
+      SCHEMAS,
+      FPS_CFG_META,
+      FPS_CFG_META_B,
+      PVE_CFG_META,
+      PVE_CFG_META_B,
+      createDefaultDocument,
+      convertSlotVariant,
+      convertDocumentVariant,
+      decodeDocument,
+      encodeDocument,
+      parsePvarBytes,
+      parseBvarBytes
+    };
+  }
+
+  // --- UI ---
+  if (typeof document === "undefined") return;
+
+  const I18N = {
+    es: {
+      docTitle: "OmniTool FPS & PVEPVP — Editor, Migrador y Exportador .PVAR / .BVAR",
+      hdrTitle: "Editor y Migrador .PVAR / .BVAR (FPS & PVEPVP)",
+      hdrSub: "Decodifica, edita valores, convierte entre versiones/variantes y exporta binarios listos para Zen Studio",
+      lblLang: "Idioma",
+      lblBtnPlat: "Botones",
+      optPlatAuto: "Auto (UI)",
+      searchPh: "Buscar ajuste, botón, arma...",
+      lblOnlyMod: "Solo modificados",
+      newFps: "Nuevo FPS",
+      newPve: "Nuevo PVEPVP",
+      dropTitleHtml: "Arrastra y suelta tus archivos <code>.pvar</code> y <code>.bvar</code> juntos (FPS o PVEPVP)",
+      dropSub: "Detección automática de variante y versión. También puedes iniciar un perfil limpio con \"Nuevo FPS\" o \"Nuevo PVEPVP\".",
+      pickFiles: "Cargar .pvar y .bvar",
+      notLoaded: "sin cargar",
+      newTemplate: "Plantilla nueva",
+      emptyStateHtml: "Carga un par <code>.pvar</code> + <code>.bvar</code> (de <code>pvar-bvar/fps</code> o <code>pvar-bvar/pvepvp</code>) o crea uno nuevo desde fábrica arriba.",
+      expandAll: "Expandir todo",
+      collapseAll: "Contraer todo",
+      readError: "Error al leer archivos",
+      rtOk: "Round-trip binario OK",
+      rtErr: "Error round-trip",
+      maxBits: "Máx. bits/slot",
+      exportPanelTitle: "Configuración Global, Migración y Exportación Binaria",
+      lblTargetVariant: "Variante destino (convierte ajustes)",
+      lblTargetSchema: "Esquema destino (layout de bits)",
+      lblTargetVer: "SCRIPT_VERSION destino (SPVAR_64)",
+      lblTargetSig: "Firma BVAR_V15_SIG (0..255)",
+      lblTargetHeader: "Header BVAR (t8: 15..18)",
+      lblActiveSlot: "Slot Activo (1..4)",
+      lblUiMode: "UI Layout (SPVAR_63)",
+      lblBaseName: "Nombre base de archivo",
+      pickFolder: "Elegir carpeta...",
+      folderSelected: "Carpeta: {name}",
+      clearFolderTitle: "Usar descarga normal",
+      dlPvar: "Guardar .PVAR",
+      dlBvar: "Guardar .BVAR",
+      dlBoth: "Guardar .PVAR + .BVAR",
+      savedInFolder: "Guardado en {folder}: {files}",
+      downloadedFiles: "Descargado en carpeta de descargas: {files}",
+      folderPicked: "Carpeta seleccionada: {folder}",
+      folderUnsupported: "El navegador bloqueó el selector de carpetas (en archivos file:// locales suele requerir HTTPS/localhost). Se usará descarga normal; puedes activar \"Preguntar dónde guardar cada archivo\" en tu navegador.",
+      folderWriteFallback: "No se pudo escribir directo en carpeta; se usó descarga normal: {files}",
+      activeBadge: "ACTIVO",
+      newBadge: "NUEVA",
+      slotNameLbl: "Nombre Slot {n}",
+      cloneFromLbl: "Clonar desde",
+      chooseSlotOpt: "Elegir slot...",
+      importSlotBtn: "Importar 1 slot...",
+      resetSlotBtn: "Restaurar Slot {n} a fábrica",
+      modCfgCount: "{n} cfg modificados",
+      factoryLabel: "Fábrica: {val}",
+      schemaDefaultNote: " • default esquema",
+      weaponsCountFmt: "{n} armas",
+      modulesCountFmt: "{n} módulo(s)",
+      sectorFmt: "Sector {n}",
+      ptsSuffix: "pts",
+      secAssignRadial: "Asignación de perfiles y Radial Wheel",
+      thGameProfile: "Perfil en juego",
+      thCustomWeapon: "Custom Weapon",
+      thRadial: "Radial",
+      secCustomWeapons: "Custom Weapons (Polar AR)",
+      thPoint: "Punto",
+      thAngle: "Ángulo",
+      thMag: "Mag",
+      thTime: "Tiempo",
+      cardArAdv: "Anti-Recoil Avanzado (Custom Weapons & Radial)",
+      secBasicAr: "Anti-Recoil Básico (6 perfiles) y Force Semi",
+      thProfile: "Perfil",
+      cardArBasic: "Anti-Recoil Básico, Rapid Fire y Omni-Guard",
+      cardSmartRf: "Smart Rapid Fire y Perfiles ProgAR (PVEPVP)",
+      cardAa: "Aim Assist & Tracking",
+      cardPa: "Precision Aim & Master Aim",
+      cardAdsAuto: "ADS Abuse, Autorun, Hair Triggers y Quick-Loot",
+      syncWeaponBtnFmt: "Sync Weapon {n} Button",
+      physicalBtnArrow: "Físico {btn} →",
+      noRemap: "Sin remap",
+      resetRemap: "Reset Remapper",
+      cardSyncDef: "Weapon Sync, Define Buttons y Remapper",
+      ccVisibleTitle: "Módulos CC visibles (v381+/v387+)",
+      ccVisibleSub: "1..4 módulos activos",
+      thStep: "Paso",
+      thAction: "Acción",
+      stepFmt: "Paso {n}",
+      cardCc: "Cancel Combos (CC 1–4)",
+      secSlideCancel: "Slide Cancel — Secuencia",
+      thButton: "Botón",
+      secParryBtns: "Parry Helper — Botones",
+      cardUtils: "Movimiento, Defensa y Utilidades",
+      secTurbo: "Turbo (14 botones)",
+      secVehicle: "Vehicle Mode",
+      secFailsafes: "Failsafes",
+      cardTurboFs: "Turbo & Failsafes",
+      cardRaw: "Inspector Crudo (SPVAR & BVAR en tiempo real)",
+      noMatch: "Ningún parámetro coincide con el filtro actual.",
+      impClose: "Cerrar",
+      impPick: "Seleccionar .pvar y .bvar origen",
+      impDropHint: "o arrástralos aquí",
+      impKeepName: "Copiar también el nombre del slot",
+      impCancel: "Cancelar",
+      impModalTitle: "Importar 1 slot hacia Slot {n} ({name})",
+      impConfirmBtn: "Importar al Slot {n}",
+      impInitialHint: "Selecciona el par <code>.pvar</code> y <code>.bvar</code> origen para elegir uno de sus 4 slots.",
+      impCrossPveToFps: "Conversión cruzada <strong>PVEPVP → FPS</strong>: se copiarán todos los ajustes compartidos (armas, combos, remapper, failsafes, turbo, etc.) y se omitirán Smart RF y Swap Button 2.",
+      impCrossFpsToPve: "Conversión cruzada <strong>FPS → PVEPVP</strong>: se copiarán todos los ajustes compartidos y los campos exclusivos de Smart RF y Swap Button 2 quedarán en valores de fábrica.",
+      impWeaponsPreview: "Armas",
+      impOriginLabel: "Origen: {variant} ({schema})",
+      impChoosePrompt: "Elige el slot origen que deseas copiar al <strong>Slot {n} ({name})</strong>:",
+      impReadError: "Error al leer respaldo origen: {msg}"
+    },
+    en: {
+      docTitle: "OmniTool FPS & PVEPVP — .PVAR / .BVAR Editor, Migrator & Exporter",
+      hdrTitle: ".PVAR / .BVAR Editor & Migrator (FPS & PVEPVP)",
+      hdrSub: "Decode, edit values, convert across versions/variants, and export binaries ready for Zen Studio",
+      lblLang: "Language",
+      lblBtnPlat: "Buttons",
+      optPlatAuto: "Auto (UI)",
+      searchPh: "Search setting, button, weapon...",
+      lblOnlyMod: "Modified only",
+      newFps: "New FPS",
+      newPve: "New PVEPVP",
+      dropTitleHtml: "Drag & drop your <code>.pvar</code> and <code>.bvar</code> files together (FPS or PVEPVP)",
+      dropSub: "Auto-detects variant and version. You can also start a clean profile with \"New FPS\" or \"New PVEPVP\".",
+      pickFiles: "Load .pvar & .bvar",
+      notLoaded: "not loaded",
+      newTemplate: "New template",
+      emptyStateHtml: "Load a <code>.pvar</code> + <code>.bvar</code> pair (from <code>pvar-bvar/fps</code> or <code>pvar-bvar/pvepvp</code>) or create a new factory profile above.",
+      expandAll: "Expand all",
+      collapseAll: "Collapse all",
+      readError: "Error reading files",
+      rtOk: "Binary round-trip OK",
+      rtErr: "Round-trip error",
+      maxBits: "Max bits/slot",
+      exportPanelTitle: "Global Settings, Migration & Binary Export",
+      lblTargetVariant: "Target variant (converts settings)",
+      lblTargetSchema: "Target schema (bit layout)",
+      lblTargetVer: "Target SCRIPT_VERSION (SPVAR_64)",
+      lblTargetSig: "Signature BVAR_V15_SIG (0..255)",
+      lblTargetHeader: "BVAR Header (t8: 15..18)",
+      lblActiveSlot: "Active Slot (1..4)",
+      lblUiMode: "UI Layout (SPVAR_63)",
+      lblBaseName: "Output base filename",
+      pickFolder: "Choose folder...",
+      folderSelected: "Folder: {name}",
+      clearFolderTitle: "Use standard download",
+      dlPvar: "Save .PVAR",
+      dlBvar: "Save .BVAR",
+      dlBoth: "Save .PVAR + .BVAR",
+      savedInFolder: "Saved to {folder}: {files}",
+      downloadedFiles: "Downloaded to browser downloads: {files}",
+      folderPicked: "Selected folder: {folder}",
+      folderUnsupported: "Folder picker was blocked by the browser (local file:// pages often require HTTPS/localhost). Standard download will be used; you can enable \"Ask where to save each file\" in browser settings.",
+      folderWriteFallback: "Could not write directly to folder; used standard download: {files}",
+      activeBadge: "ACTIVE",
+      newBadge: "NEW",
+      slotNameLbl: "Slot {n} Name",
+      cloneFromLbl: "Clone from",
+      chooseSlotOpt: "Choose slot...",
+      importSlotBtn: "Import 1 slot...",
+      resetSlotBtn: "Reset Slot {n} to factory",
+      modCfgCount: "{n} modified cfg",
+      factoryLabel: "Factory: {val}",
+      schemaDefaultNote: " • schema default",
+      weaponsCountFmt: "{n} weapons",
+      modulesCountFmt: "{n} module(s)",
+      sectorFmt: "Sector {n}",
+      ptsSuffix: "pts",
+      secAssignRadial: "Profile Assignments & Radial Wheel",
+      thGameProfile: "In-Game Profile",
+      thCustomWeapon: "Custom Weapon",
+      thRadial: "Radial",
+      secCustomWeapons: "Custom Weapons (Polar AR)",
+      thPoint: "Point",
+      thAngle: "Angle",
+      thMag: "Mag",
+      thTime: "Time",
+      cardArAdv: "Advanced Anti-Recoil (Custom Weapons & Radial)",
+      secBasicAr: "Basic Anti-Recoil (6 profiles) & Force Semi",
+      thProfile: "Profile",
+      cardArBasic: "Basic Anti-Recoil, Rapid Fire & Omni-Guard",
+      cardSmartRf: "Smart Rapid Fire & ProgAR Profiles (PVEPVP)",
+      cardAa: "Aim Assist & Tracking",
+      cardPa: "Precision Aim & Master Aim",
+      cardAdsAuto: "ADS Abuse, Autorun, Hair Triggers & Quick-Loot",
+      syncWeaponBtnFmt: "Sync Weapon {n} Button",
+      physicalBtnArrow: "Physical {btn} →",
+      noRemap: "Unmapped",
+      resetRemap: "Reset Remapper",
+      cardSyncDef: "Weapon Sync, Define Buttons & Remapper",
+      ccVisibleTitle: "Visible CC Modules (v381+/v387+)",
+      ccVisibleSub: "1..4 active modules",
+      thStep: "Step",
+      thAction: "Action",
+      stepFmt: "Step {n}",
+      cardCc: "Cancel Combos (CC 1–4)",
+      secSlideCancel: "Slide Cancel — Sequence",
+      thButton: "Button",
+      secParryBtns: "Parry Helper — Buttons",
+      cardUtils: "Movement, Defense & Utilities",
+      secTurbo: "Turbo (14 buttons)",
+      secVehicle: "Vehicle Mode",
+      secFailsafes: "Failsafes",
+      cardTurboFs: "Turbo & Failsafes",
+      cardRaw: "Raw Inspector (Live SPVAR & BVAR)",
+      noMatch: "No parameters match the current filter.",
+      impClose: "Close",
+      impPick: "Select source .pvar & .bvar",
+      impDropHint: "or drag & drop here",
+      impKeepName: "Also copy slot name",
+      impCancel: "Cancel",
+      impModalTitle: "Import 1 slot into Slot {n} ({name})",
+      impConfirmBtn: "Import to Slot {n}",
+      impInitialHint: "Select the source <code>.pvar</code> and <code>.bvar</code> pair to pick one of its 4 slots.",
+      impCrossPveToFps: "Cross-variant conversion <strong>PVEPVP → FPS</strong>: all shared settings (weapons, combos, remapper, failsafes, turbo, etc.) will be copied; Smart RF and Swap Button 2 will be omitted.",
+      impCrossFpsToPve: "Cross-variant conversion <strong>FPS → PVEPVP</strong>: all shared settings will be copied; Smart RF and Swap Button 2 fields will stay at factory defaults.",
+      impWeaponsPreview: "Weapons",
+      impOriginLabel: "Source: {variant} ({schema})",
+      impChoosePrompt: "Choose the source slot to copy into <strong>Slot {n} ({name})</strong>:",
+      impReadError: "Error reading source backup: {msg}"
+    }
+  };
+
+  function loadInitialLang() {
+    try {
+      const saved = localStorage.getItem("omnitool_editor_lang");
+      if (saved === "es" || saved === "en") return saved;
+    } catch (_) {}
+    return (typeof navigator !== "undefined" && String(navigator.language || "").toLowerCase().startsWith("en")) ? "en" : "es";
+  }
+
+  const state = {
+    lang: loadInitialLang(),
+    pvarBuf: null,
+    bvarBuf: null,
+    pvarName: "",
+    bvarName: "",
+    doc: null,
+    selectedSlot: 0,
+    saveDirHandle: null,
+    saveFeedback: null
+  };
+
+  function tr(key, vars = {}) {
+    const dict = I18N[state.lang] || I18N.es;
+    let s = dict[key] ?? I18N.es[key] ?? key;
+    for (const [k, v] of Object.entries(vars)) {
+      s = s.replaceAll(`{${k}}`, String(v));
+    }
+    return s;
+  }
+
+  const els = {
+    dropZone: document.getElementById("dropZone"),
+    dropPrompt: document.getElementById("dropPrompt"),
+    fileInput: document.getElementById("fileInput"),
+    pickFilesBtn: document.getElementById("pickFilesBtn"),
+    fileStatus: document.getElementById("fileStatus"),
+    langSelect: document.getElementById("langSelect"),
+    btnPlatform: document.getElementById("btnPlatform"),
+    searchInput: document.getElementById("searchInput"),
+    onlyModified: document.getElementById("onlyModified"),
+    newFpsBtn: document.getElementById("newFpsBtn"),
+    newPveBtn: document.getElementById("newPveBtn"),
+    exportTxtBtn: document.getElementById("exportTxtBtn"),
+    exportJsonBtn: document.getElementById("exportJsonBtn"),
+    appContent: document.getElementById("appContent"),
+    emptyState: document.getElementById("emptyState"),
+    exportPanel: document.getElementById("exportPanel"),
+    slotTabs: document.getElementById("slotTabs"),
+    slotToolbar: document.getElementById("slotToolbar"),
+    cardsContainer: document.getElementById("cardsContainer"),
+    expandAllBtn: document.getElementById("expandAllBtn"),
+    collapseAllBtn: document.getElementById("collapseAllBtn")
+  };
+
+  function applyStaticI18n() {
+    document.documentElement.lang = state.lang;
+    document.title = tr("docTitle");
+    els.langSelect.value = state.lang;
+    document.getElementById("hdrTitle").textContent = tr("hdrTitle");
+    document.getElementById("hdrSub").textContent = tr("hdrSub");
+    document.getElementById("lblLang").textContent = tr("lblLang");
+    document.getElementById("lblBtnPlat").textContent = tr("lblBtnPlat");
+    document.getElementById("optPlatAuto").textContent = tr("optPlatAuto");
+    els.searchInput.placeholder = tr("searchPh");
+    document.getElementById("lblOnlyMod").textContent = tr("lblOnlyMod");
+    els.newFpsBtn.textContent = tr("newFps");
+    els.newPveBtn.textContent = tr("newPve");
+    document.getElementById("dropTitle").innerHTML = tr("dropTitleHtml");
+    document.getElementById("dropSub").textContent = tr("dropSub");
+    els.pickFilesBtn.textContent = tr("pickFiles");
+    els.expandAllBtn.textContent = tr("expandAll");
+    els.collapseAllBtn.textContent = tr("collapseAll");
+    if (!state.doc) els.emptyState.innerHTML = tr("emptyStateHtml");
+    document.getElementById("importCloseBtn").textContent = tr("impClose");
+    document.getElementById("importPickBtn").textContent = tr("impPick");
+    document.getElementById("importDropHint").textContent = tr("impDropHint");
+    document.getElementById("importKeepNameLbl").textContent = tr("impKeepName");
+    document.getElementById("importCancelBtn").textContent = tr("impCancel");
+  }
+
+  function getBtnNames() {
+    let mode = els.btnPlatform.value;
+    if (mode === "auto" && state.doc) mode = state.doc.uiMode === 2 ? "ps" : "xb";
+    return mode === "ps" ? REMAP_BUTTON_NAMES_PS : REMAP_BUTTON_NAMES_XB;
+  }
+  function btn16(idx) { return getBtnNames()[idx] ?? `BTN_${idx}`; }
+  function btn15(idx) { return getBtnNames()[idx + 1] ?? `BTN_${idx}`; }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+  function ccStepActName(act) {
+    if (act === 0) return "N/A";
+    if (act >= 1 && act <= 16) return btn16(act);
+    if (act >= 17 && act <= 20) return `CC ${act - 16}`;
+    if (act === 21) return "ANTI-STUN";
+    return `ACT_${act}`;
+  }
+
+  function refreshExportCheck() {
+    if (!state.doc) return null;
+    const enc = encodeDocument(state.doc);
+    state.doc.rawSpvars = enc.spvars;
+    state.doc.rawBvars = enc.bvars;
+    const statusEl = document.getElementById("exportStatusPills");
+    const rawPre = document.getElementById("rawPreBox");
+    if (statusEl) {
+      const t = getTables(state.doc.variant);
+      const maxUsed = Math.max(...enc.slotStats.map((x) => x.totalBits));
+      const overflow = maxUsed > t.maxBits;
+      const fbHtml = state.saveFeedback
+        ? `<span id="saveFeedbackPill" class="pill ${state.saveFeedback.tone}">${escHtml(state.saveFeedback.text)}</span>`
+        : "";
+      statusEl.innerHTML = `
+        <span class="pill ${enc.roundTripOk ? "ok" : "err"}">${enc.roundTripOk ? tr("rtOk") : tr("rtErr")}</span>
+        <span class="pill ${overflow ? "err" : "info"}">${tr("maxBits")}: ${maxUsed} / ${t.maxBits}</span>
+        <span class="pill muted">SPVAR_64 = ${(enc.targetVer << 3) | (state.doc.activeSlot & 7)}</span>
+        ${fbHtml}
+      `;
+    }
+    if (rawPre) {
+      rawPre.textContent = buildRawText(state.doc.slots[state.selectedSlot]);
+    }
+    return enc;
+  }
+
+  function buildRawText(slot) {
+    const base = (slot.slotIndex - 1) * 256;
+    let rawText = `=== BVAR[${base}..${base + 255}] (Slot ${slot.slotIndex}) ===\n`;
+    for (let i = 0; i < 256; i += 16) {
+      const slice = [];
+      for (let j = 0; j < 16; j++) slice.push(String(state.doc.rawBvars[base + i + j]).padStart(7, " "));
+      rawText += `${String(base + i).padStart(4, "0")}: ${slice.join("")}\n`;
+    }
+    rawText += `\n=== SPVAR_1..64 (int32) ===\n`;
+    for (let i = 0; i < 64; i += 8) {
+      const slice = [];
+      for (let j = 0; j < 8; j++) slice.push(`S${String(i + j + 1).padStart(2, "0")}=${state.doc.rawSpvars[i + j]}`.padEnd(16, " "));
+      rawText += slice.join(" ") + "\n";
+    }
+    return rawText;
+  }
+
+  function renderExportPanel() {
+    const d = state.doc;
+    const schemasForVariant = SCHEMAS.filter((s) => s.variant === d.variant);
+    const defaultBase = (state.pvarName ? state.pvarName.replace(/\.pvar$/i, "") : `OmniTool_${d.variant.toUpperCase()}_v${d.targetVer}`);
+    const folderPillHtml = state.saveDirHandle
+      ? `<span class="pill ok">${escHtml(tr("folderSelected", { name: state.saveDirHandle.name }))} <button id="clearFolderBtn" type="button" title="${escHtml(tr("clearFolderTitle"))}" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;padding:0 2px;">×</button></span>`
+      : "";
+
+    els.exportPanel.innerHTML = `
+      <div class="panel-title">
+        <h2>${escHtml(tr("exportPanelTitle"))} (${d.variant === "pvepvp" ? "OmniTool PVEPVP" : "OmniTool FPS"})</h2>
+        <div class="file-status">
+          ${d.slots.map((s) => `<span class="pill ${s.valid ? "ok" : "warn"}">S${s.slotIndex}: ${escHtml(s.slotName)} (${s.valid ? "OK" : tr("newBadge")})</span>`).join("")}
+        </div>
+      </div>
+      <div class="export-grid">
+        <div class="field">
+          <label>${escHtml(tr("lblTargetVariant"))}</label>
+          <select id="expVariant">
+            <option value="fps"${d.variant === "fps" ? " selected" : ""}>OmniTool FPS</option>
+            <option value="pvepvp"${d.variant === "pvepvp" ? " selected" : ""}>OmniTool PVEPVP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblTargetSchema"))}</label>
+          <select id="expSchema">
+            ${schemasForVariant.map((s) => `<option value="${s.id}"${s.id === d.targetSchemaId ? " selected" : ""}>${escHtml(s.label)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblTargetVer"))}</label>
+          <input id="expVer" type="number" min="1" max="4095" value="${d.targetVer}" />
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblTargetSig"))}</label>
+          <input id="expSig" type="number" min="0" max="255" value="${d.targetSig}" />
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblTargetHeader"))}</label>
+          <select id="expHeader">
+            ${[15, 16, 17, 18].map((h) => `<option value="${h}"${h === d.targetHeader ? " selected" : ""}>${h}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblActiveSlot"))}</label>
+          <select id="expActiveSlot">
+            ${[1, 2, 3, 4].map((i) => `<option value="${i}"${i === d.activeSlot ? " selected" : ""}>Slot ${i}: ${escHtml(d.slots[i - 1].slotName)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblUiMode"))}</label>
+          <select id="expUiMode">
+            ${ENUMS.UI_MODE.map((lbl, idx) => `<option value="${idx}"${idx === d.uiMode ? " selected" : ""}>${lbl}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>${escHtml(tr("lblBaseName"))}</label>
+          <input id="expFileName" type="text" class="mono" value="${escHtml(defaultBase)}" />
+        </div>
+      </div>
+      <div class="export-actions">
+        <div id="exportStatusPills" class="file-status"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          ${folderPillHtml}
+          <button id="pickFolderBtn" class="btn btn-sm" type="button">${escHtml(tr("pickFolder"))}</button>
+          <button id="dlPvarBtn" class="btn btn-sm" type="button">${escHtml(tr("dlPvar"))}</button>
+          <button id="dlBvarBtn" class="btn btn-sm" type="button">${escHtml(tr("dlBvar"))}</button>
+          <button id="dlBothBtn" class="btn btn-success btn-sm" type="button">${escHtml(tr("dlBoth"))}</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("expVariant").addEventListener("change", (e) => {
+      state.doc = convertDocumentVariant(state.doc, e.target.value);
+      renderAll();
+    });
+    document.getElementById("expSchema").addEventListener("change", (e) => {
+      const sc = SCHEMAS.find((x) => x.id === e.target.value);
+      if (!sc) return;
+      d.targetSchemaId = sc.id;
+      d.targetVer = sc.ver;
+      d.targetSig = sc.sig;
+      d.targetHeader = sc.header;
+      renderExportPanel();
+      refreshExportCheck();
+    });
+    document.getElementById("expVer").addEventListener("input", (e) => {
+      d.targetVer = clamp(parseInt(e.target.value, 10) || 0, 0, 4095);
+      refreshExportCheck();
+    });
+    document.getElementById("expSig").addEventListener("input", (e) => {
+      d.targetSig = clamp(parseInt(e.target.value, 10) || 0, 0, 255);
+      refreshExportCheck();
+    });
+    document.getElementById("expHeader").addEventListener("change", (e) => {
+      d.targetHeader = Number(e.target.value);
+      refreshExportCheck();
+    });
+    document.getElementById("expActiveSlot").addEventListener("change", (e) => {
+      d.activeSlot = Number(e.target.value);
+      renderSlotTabs();
+      refreshExportCheck();
+    });
+    document.getElementById("expUiMode").addEventListener("change", (e) => {
+      d.uiMode = Number(e.target.value);
+      renderAll();
+    });
+
+    const clearFolderBtn = document.getElementById("clearFolderBtn");
+    if (clearFolderBtn) {
+      clearFolderBtn.addEventListener("click", () => {
+        state.saveDirHandle = null;
+        state.saveFeedback = null;
+        renderExportPanel();
+        refreshExportCheck();
+      });
+    }
+    document.getElementById("pickFolderBtn").addEventListener("click", pickSaveFolder);
+
+    const getOutBase = () => (document.getElementById("expFileName").value.trim() || `OmniTool_${d.variant}`).replace(/\.(pvar|bvar)$/i, "");
+    document.getElementById("dlPvarBtn").addEventListener("click", async () => {
+      const enc = refreshExportCheck();
+      await saveSingleFile(`${getOutBase()}.pvar`, enc.pvarBytes, true, ".pvar", "Cronus Zen PVAR");
+    });
+    document.getElementById("dlBvarBtn").addEventListener("click", async () => {
+      const enc = refreshExportCheck();
+      await saveSingleFile(`${getOutBase()}.bvar`, enc.bvarBytes, true, ".bvar", "Cronus Zen BVAR");
+    });
+    document.getElementById("dlBothBtn").addEventListener("click", async () => {
+      const enc = refreshExportCheck();
+      await saveBothBinaries(getOutBase(), enc.pvarBytes, enc.bvarBytes);
+    });
+  }
+
+  function renderSlotTabs() {
+    const d = state.doc;
+    els.slotTabs.innerHTML = d.slots.map((s, idx) => `
+      <button type="button" class="slot-tab${idx === state.selectedSlot ? " active" : ""}" data-slot="${idx}">
+        <div class="slot-tab-top">
+          <span class="slot-tab-name">${escHtml(s.slotName)}</span>
+          <span class="pill ${s.valid ? "ok" : "warn"}">${s.valid ? "OK" : "WARN"}</span>
+        </div>
+        <div class="slot-tab-sub">
+          <span>Slot ${s.slotIndex}${s.slotIndex === d.activeSlot ? ` • ${tr("activeBadge")}` : ""}</span>
+          <span>Sig ${s.actualSig ?? tr("newBadge")}/${s.expectedSig ?? d.targetSig}</span>
+        </div>
+      </button>
+    `).join("");
+
+    for (const btn of els.slotTabs.querySelectorAll(".slot-tab")) {
+      btn.addEventListener("click", () => {
+        state.selectedSlot = Number(btn.dataset.slot);
+        renderAll();
+      });
+    }
+  }
+
+  function renderSlotToolbar(slot) {
+    const d = state.doc;
+    const t = getTables(d.variant);
+    let modCount = 0;
+    for (let i = 0; i < t.numCfg; i++) if (slot.cfg[i] !== getCfgDefault(d.variant, i)) modCount++;
+
+    els.slotToolbar.innerHTML = `
+      <div class="ctrl">
+        <label for="slotNameEdit">${escHtml(tr("slotNameLbl", { n: slot.slotIndex }))}</label>
+        <input id="slotNameEdit" type="text" class="mono" maxlength="8" style="width:110px;" value="${escHtml(slot.slotName)}" />
+      </div>
+      <div class="ctrl">
+        <label for="cloneFromSel">${escHtml(tr("cloneFromLbl"))}</label>
+        <select id="cloneFromSel">
+          <option value="">${escHtml(tr("chooseSlotOpt"))}</option>
+          ${d.slots.filter((x) => x.slotIndex !== slot.slotIndex).map((x) => `<option value="${x.slotIndex - 1}">Slot ${x.slotIndex}: ${escHtml(x.slotName)}</option>`).join("")}
+        </select>
+      </div>
+      <button id="importSlotBtn" class="btn btn-primary btn-sm" type="button">${escHtml(tr("importSlotBtn"))}</button>
+      <button id="resetSlotBtn" class="btn btn-warn btn-sm" type="button">${escHtml(tr("resetSlotBtn", { n: slot.slotIndex }))}</button>
+      <span class="pill mod">${escHtml(tr("modCfgCount", { n: modCount }))}</span>
+    `;
+
+    document.getElementById("importSlotBtn").addEventListener("click", openImportModal);
+    document.getElementById("slotNameEdit").addEventListener("input", (e) => {
+      slot.slotName = e.target.value.toUpperCase().slice(0, 8);
+      renderSlotTabs();
+      refreshExportCheck();
+    });
+    document.getElementById("cloneFromSel").addEventListener("change", (e) => {
+      if (e.target.value === "") return;
+      const srcIdx = Number(e.target.value);
+      d.slots[state.selectedSlot] = cloneSlotData(d.slots[srcIdx], slot.slotIndex);
+      renderAll();
+    });
+    document.getElementById("resetSlotBtn").addEventListener("click", () => {
+      const keepName = slot.slotName;
+      const fresh = createDefaultSlot(d.variant, slot.slotIndex);
+      fresh.slotName = keepName;
+      d.slots[state.selectedSlot] = fresh;
+      renderAll();
+    });
+  }
+
+  // --- Editable controls builders ---
+  function selectHtml(idAttr, options, currentVal, cls = "") {
+    return `<select ${idAttr} class="${cls}">${options.map((lbl, idx) => `<option value="${idx}"${idx === currentVal ? " selected" : ""}>${escHtml(lbl)}</option>`).join("")}</select>`;
+  }
+
+  function btn16Select(attr, val) {
+    return selectHtml(attr, getBtnNames(), val);
+  }
+  function btn15Select(attr, val) {
+    return selectHtml(attr, getBtnNames().slice(1), val);
+  }
+
+  function cfgControlHtml(slot, idx) {
+    const v = state.doc.variant;
+    const val = slot.cfg[idx];
+    const def = getCfgDefault(v, idx);
+    const mod = val !== def;
+    const label = getCfgLabel(v, idx);
+    const kind = getCfgKind(v, idx);
+    const q = els.searchInput.value.trim().toLowerCase();
+    if (els.onlyModified.checked && !mod) return "";
+    if (q && !(`${label} ${getCfgKey(v, idx)} ${val}`.toLowerCase().includes(q))) return "";
+
+    let inputHtml = "";
+    let unit = "";
+    if (kind === "bool") {
+      inputHtml = selectHtml(`data-cfg="${idx}"`, ["OFF", "ON"], val ? 1 : 0);
+    } else if (kind === "btn15") {
+      inputHtml = btn15Select(`data-cfg="${idx}"`, val);
+    } else if (kind === "btn16") {
+      inputHtml = btn16Select(`data-cfg="${idx}"`, val);
+    } else if (kind === "hair") {
+      inputHtml = `<input type="number" data-cfg="${idx}" min="0" max="10" value="${val}" class="narrow" />`;
+      unit = val === 0 ? "OFF" : "thr";
+    } else if (kind === "radial_count") {
+      inputHtml = selectHtml(`data-cfg="${idx}"`, [2, 3, 4, 5, 6].map((n) => tr("weaponsCountFmt", { n })), val);
+    } else if (kind === "axial_dz") {
+      inputHtml = `<input type="number" data-cfg="${idx}" min="0" max="40" value="${val}" class="narrow" />`;
+      unit = val === 0 ? "OFF" : "%";
+    } else if (kind.startsWith("enum:")) {
+      const list = ENUMS[kind.slice(5)];
+      inputHtml = selectHtml(`data-cfg="${idx}"`, list, val);
+    } else {
+      const [lo, hi] = getCfgRange(v, idx);
+      unit = kind.startsWith("num:") ? kind.slice(4) : "";
+      inputHtml = `<input type="number" data-cfg="${idx}" min="${lo}" max="${hi}" value="${val}" />`;
+    }
+
+    const storedWarn = slot.cfgStored[idx] ? "" : tr("schemaDefaultNote");
+    return `<div class="kv${mod ? " modified" : ""}">
+      <div class="kv-k"><strong>${escHtml(label)}</strong><small>${mod ? escHtml(tr("factoryLabel", { val: def })) : `ID #${idx}`}${escHtml(storedWarn)}</small></div>
+      <div class="kv-editor">${inputHtml}${unit ? `<span class="kv-unit">${escHtml(unit)}</span>` : ""}</div>
+    </div>`;
+  }
+
+  function renderCard(id, title, bodyHtml, openDefault = true, badge = "") {
+    if (!bodyHtml.trim()) return "";
+    return `<details class="card" data-card="${id}" ${openDefault ? "open" : ""}>
+      <summary>
+        <div class="card-title"><span class="chevron">▶</span><span>${escHtml(title)}</span></div>
+        ${badge ? `<span class="pill info">${escHtml(badge)}</span>` : ""}
+      </summary>
+      <div class="card-body">${bodyHtml}</div>
+    </details>`;
+  }
+
+  function renderSlotEditor(slot) {
+    const v = state.doc.variant;
+    const t = getTables(v);
+    const k = (key) => findCfgIdxByKey(v, key);
+    const kvs = (keys) => keys.map((key) => {
+      const idx = k(key);
+      return idx >= 0 ? cfgControlHtml(slot, idx) : "";
+    }).join("");
+
+    const q = els.searchInput.value.trim().toLowerCase();
+    const onlyMod = els.onlyModified.checked;
+    const matchText = (txt) => !q || txt.toLowerCase().includes(q);
+    const cards = [];
+
+    // 1. Anti-Recoil Avanzado (Custom Weapons & Radial)
+    {
+      let html = "";
+      const top = kvs(["profile_ar_engine", "s_radial_mode", "s_radial_btn", "s_radial_safe_btn", "s_radial_slots", "s_radial_tol", "s_radial_count"]);
+      if (top) html += `<div class="sub-section"><div class="kv-grid">${top}</div></div>`;
+
+      // Asignaciones y Radial
+      const radialChoices = ["--- (24)"];
+      const slotsMode = slot.cfg[k("s_radial_slots")];
+      for (let r = 0; r < 24; r++) radialChoices.push(slotsMode > 0 ? tr("sectorFmt", { n: r + 1 }) : `${r * 15}°`);
+
+      let assignRows = "";
+      for (let i = 0; i < 7; i++) {
+        const cwIdx = slot.cwAssign[i];
+        const mod = cwIdx !== i || (i >= 1 && slot.radialAngles[i - 1] !== RADIAL_UNSET);
+        if ((onlyMod && !mod) || !matchText(`${CW_ASSIGN_LABELS[i]} ${slot.customWeapons[cwIdx].name}`)) continue;
+        const cwSel = `<select data-cwassign="${i}">${slot.customWeapons.map((cw, idx) => `<option value="${idx}"${idx === cwIdx ? " selected" : ""}>#${idx + 1} ${escHtml(cw.name)}</option>`).join("")}</select>`;
+        const radSel = i >= 1
+          ? `<select data-rad="${i - 1}">${[...Array(24).keys(), 24].map((val) => {
+              const lbl = val === 24 ? "---" : (slotsMode > 0 ? `S${val + 1}` : `${val * 15}°`);
+              return `<option value="${val}"${val === slot.radialAngles[i - 1] ? " selected" : ""}>${lbl}</option>`;
+            }).join("")}</select>`
+          : "—";
+        assignRows += `<tr class="${mod ? "modified-row" : ""}">
+          <td><strong>${CW_ASSIGN_LABELS[i]}</strong></td>
+          <td>${cwSel}</td>
+          <td>${radSel}</td>
+        </tr>`;
+      }
+      if (assignRows) {
+        html += `<div class="sub-section">
+          <div class="sub-title">${escHtml(tr("secAssignRadial"))}</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${escHtml(tr("thGameProfile"))}</th><th>${escHtml(tr("thCustomWeapon"))}</th><th>${escHtml(tr("thRadial"))}</th></tr></thead>
+            <tbody>${assignRows}</tbody>
+          </table></div>
+        </div>`;
+      }
+
+      // 10 Custom Weapons
+      let cwCards = "";
+      for (const cw of slot.customWeapons) {
+        const isDefPts = cw.points.every((p, idx) => p.angle === 180 && p.mag === (idx === 0 ? 20 : 24) && p.time === 220);
+        const isMod = cw.name !== `WEAPON ${String.fromCharCode(65 + cw.index)}` || cw.semi !== 0 || cw.pointsCount !== 2 || cw.arRelease !== 240 || !isDefPts;
+        if ((onlyMod && !isMod) || !matchText(`${cw.name} ${ENUMS.SEMI_MODE[cw.semi]}`)) continue;
+        let ptsRows = "";
+        for (let pIdx = 0; pIdx < 5; pIdx++) {
+          const pt = cw.points[pIdx];
+          const active = pIdx < cw.pointsCount;
+          ptsRows += `<tr style="${active ? "" : "opacity:0.55;"}">
+            <td class="mono">P${pIdx + 1}</td>
+            <td><input type="number" class="narrow" min="0" max="359" value="${pt.angle}" data-cwpt="${cw.index}:${pIdx}:angle" /> °</td>
+            <td><input type="number" class="narrow" min="0" max="100" value="${pt.mag}" data-cwpt="${cw.index}:${pIdx}:mag" /></td>
+            <td><input type="number" class="narrow" min="50" max="3000" value="${pt.time}" data-cwpt="${cw.index}:${pIdx}:time" /> ms</td>
+          </tr>`;
+        }
+        cwCards += `<div class="weapon-box${isMod ? " modified" : ""}">
+          <div class="weapon-head">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="mono" style="color:var(--text-muted);">#${cw.index + 1}</span>
+              <input type="text" class="mono" maxlength="8" style="width:108px;font-weight:700;" value="${escHtml(cw.name)}" data-cwname="${cw.index}" />
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              ${selectHtml(`data-cwsemi="${cw.index}"`, ENUMS.SEMI_MODE, cw.semi)}
+              <select data-cwpts="${cw.index}">${[2, 3, 4, 5].map((n) => `<option value="${n}"${n === cw.pointsCount ? " selected" : ""}>${n} ${escHtml(tr("ptsSuffix"))}</option>`).join("")}</select>
+              <input type="number" class="narrow" min="100" max="500" value="${cw.arRelease}" data-cwrel="${cw.index}" title="AR Release (ms)" />
+            </div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${escHtml(tr("thPoint"))}</th><th>${escHtml(tr("thAngle"))}</th><th>${escHtml(tr("thMag"))}</th><th>${escHtml(tr("thTime"))}</th></tr></thead>
+            <tbody>${ptsRows}</tbody>
+          </table></div>
+        </div>`;
+      }
+      if (cwCards) html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secCustomWeapons"))}</div><div class="weapon-grid">${cwCards}</div></div>`;
+      cards.push(renderCard("ar-adv", tr("cardArAdv"), html, true));
+    }
+
+    // 2. Anti-Recoil Básico, Rapid Fire, Omni-Guard
+    {
+      let html = "";
+      const top = kvs(["progressive_ar_mode", "ar_hip_mult", "ar_release", "rapid_fire_speed", "rapid_fire_rest", "ar_yguard_on", "ar_yguard_radius", "ar_yguard_power"]);
+      if (top) html += `<div class="sub-section"><div class="kv-grid">${top}</div></div>`;
+
+      let earRows = "";
+      for (let i = 0; i < 6; i++) {
+        const b = slot.basicAr[i];
+        const mod = b.vIni !== 32 || b.hIni !== 0 || b.kick !== 350 || b.decay !== 500 || b.vSus !== 24 || b.hSus !== 0 || (i < 5 && slot.sSemi[i] !== 0);
+        if ((onlyMod && !mod) || !matchText(b.profile)) continue;
+        earRows += `<tr class="${mod ? "modified-row" : ""}">
+          <td><strong>${b.profile}</strong></td>
+          <td><input type="number" class="narrow" min="0" max="100" value="${b.vIni}" data-ear="${i}:vIni" /></td>
+          <td><input type="number" class="narrow" min="-100" max="100" value="${b.hIni}" data-ear="${i}:hIni" /></td>
+          <td><input type="number" class="narrow" min="0" max="500" value="${b.kick}" data-ear="${i}:kick" /></td>
+          <td><input type="number" class="narrow" min="0" max="2000" value="${b.decay}" data-ear="${i}:decay" /></td>
+          <td><input type="number" class="narrow" min="0" max="100" value="${b.vSus}" data-ear="${i}:vSus" /></td>
+          <td><input type="number" class="narrow" min="-100" max="100" value="${b.hSus}" data-ear="${i}:hSus" /></td>
+          <td>${i < 5 ? selectHtml(`data-ssemi="${i}"`, ENUMS.SEMI_MODE, slot.sSemi[i]) : "—"}</td>
+        </tr>`;
+      }
+      if (earRows) {
+        html += `<div class="sub-section">
+          <div class="sub-title">${escHtml(tr("secBasicAr"))}</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${escHtml(tr("thProfile"))}</th><th>Init V</th><th>Init H</th><th>Kick ms</th><th>Decay ms</th><th>Sus V</th><th>Sus H</th><th>Force Semi</th></tr></thead>
+            <tbody>${earRows}</tbody>
+          </table></div>
+        </div>`;
+      }
+      cards.push(renderCard("ar-basic", tr("cardArBasic"), html, true));
+    }
+
+    // 3. Smart Rapid Fire (solo PVEPVP)
+    if (v === "pvepvp") {
+      const srf = kvs([
+        "rapid_fire_mode", "rf_advanced_unlocked", "smart_rf_rumble_threshold", "smart_rf_detection_window",
+        "rf_silence_time", "rf_early_drop_pct", "rf_noise_floor", "rf_auto_baseline", "rf_rumble_source",
+        "rf_charge_threshold", "charge_weapon_time_threshold", "rf_rumble_filter_enabled", "rf_rumble_filter_value",
+        "weapon_storage_enabled", "hipfire_rf_enabled", "rf_taps_to_semi", "rf_reset_mode",
+        "rf_reset_btn_1", "rf_reset_hold_time", "rf_reset_btn_2", "ar_smart_threshold",
+        "progar_normal_v_ini", "progar_normal_h_ini", "progar_normal_kick", "progar_normal_decay", "progar_normal_v_sus", "progar_normal_h_sus",
+        "progar_semi_v_ini", "progar_semi_h_ini", "progar_semi_kick", "progar_semi_decay", "progar_semi_v_sus", "progar_semi_h_sus"
+      ]);
+      cards.push(renderCard("smart-rf", tr("cardSmartRf"), srf ? `<div class="kv-grid">${srf}</div>` : "", false));
+    }
+
+    // 4. Aim Assist & Tracking
+    {
+      const aa = kvs([
+        "aim_assist_mode", "aa_hip_radius", "aa_ads_radius", "aa_ads_fire_radius",
+        "aim_assist_rs_speed", "aim_assist_vortex_wait", "aim_assist_vortex_speed", "aa_morphing",
+        "aim_assist_ls_size", "aim_assist_ls_speed", "aa_ls_shape", "aa_ls_activation", "aa_ads_snap",
+        "aa_trk_mode", "aa_trk_hip_radius", "aa_trk_ads_radius", "aa_trk_ads_fire_radius",
+        "aa_track_threshold", "bs_threshold", "bs_power", "of_friction", "of_timer"
+      ]);
+      cards.push(renderCard("aa", tr("cardAa"), aa ? `<div class="kv-grid">${aa}</div>` : "", false));
+    }
+
+    // 5. Precision Aim & Master Aim
+    {
+      const pa = kvs([
+        "precision_aim_enabled", "pa_stick_deadzone", "pa_axial_dz", "pa_physical_dz", "pa_left_dz", "pa_outer_dz",
+        "pa_curve_type", "pa_zone1_end", "pa_left_tension", "pa_left_curve_mode",
+        "master_aim_mode", "master_aim_button_idx", "master_aim_consume_input"
+      ]);
+      cards.push(renderCard("pa", tr("cardPa"), pa ? `<div class="kv-grid">${pa}</div>` : "", false));
+    }
+
+    // 6. ADS Abuse, Autorun, Hair Triggers, Quick-Loot
+    {
+      const altMod = slot.adsAltTime !== ADS_ALT_TIME_INF;
+      const arBtnMod = slot.autorunBtn !== 0;
+      const arDirMod = slot.autorunDir !== 0;
+      let extra = "";
+      if ((!onlyMod || altMod) && matchText("ADS Abuse Alt. Time")) {
+        extra += `<div class="kv${altMod ? " modified" : ""}">
+          <div class="kv-k"><strong>ADS Abuse Alt. Time</strong><small>${altMod ? escHtml(tr("factoryLabel", { val: "INFINITE" })) : "5001 = INFINITE"}</small></div>
+          <div class="kv-editor">
+            <input type="number" min="100" max="5001" value="${slot.adsAltTime}" data-adsalt="1" />
+            <label style="font-size:11px;cursor:pointer;"><input type="checkbox" data-adsalt-inf="1" ${slot.adsAltTime >= ADS_ALT_TIME_INF ? "checked" : ""} /> INF</label>
+          </div>
+        </div>`;
+      }
+      if ((!onlyMod || arDirMod) && matchText("Autorun Direction")) {
+        extra += `<div class="kv${arDirMod ? " modified" : ""}">
+          <div class="kv-k"><strong>Autorun Direction</strong><small>${arDirMod ? escHtml(tr("factoryLabel", { val: "FRONT" })) : ""}</small></div>
+          <div class="kv-editor">${selectHtml(`data-ardir="1"`, ENUMS.AUTORUN_DIR, slot.autorunDir)}</div>
+        </div>`;
+      }
+      if ((!onlyMod || arBtnMod) && matchText("Autorun Button")) {
+        extra += `<div class="kv${arBtnMod ? " modified" : ""}">
+          <div class="kv-k"><strong>Autorun Button</strong><small>${arBtnMod ? escHtml(tr("factoryLabel", { val: "N/A" })) : ""}</small></div>
+          <div class="kv-editor">${btn16Select(`data-arbtn="1"`, slot.autorunBtn)}</div>
+        </div>`;
+      }
+      const grp = kvs(["ads_abuse_mode", "ads_abuse_hold_time", "ads_abuse_activation_zone", "ads_abuse_maintenance_zone", "ads_abuse_activation_time_ms", "ads_abuse_sprint_pause", "ads_abuse_initial_delay"])
+        + extra
+        + kvs(["autorun_mode", "autorun_delay", "autorun_hold", "autorun_rest", "hair_triggers_enabled", "quick_loot_mode"]);
+      cards.push(renderCard("ads-auto", tr("cardAdsAuto"), grp ? `<div class="kv-grid">${grp}</div>` : "", false));
+    }
+
+    // 7. Weapon Sync, Define Buttons, Remapper
+    {
+      let html = "";
+      let wbHtml = "";
+      for (let i = 0; i < 4; i++) {
+        const mod = slot.weaponBtn[i] !== 0;
+        const lbl = tr("syncWeaponBtnFmt", { n: i + 1 });
+        if ((!onlyMod || mod) && matchText(lbl)) {
+          wbHtml += `<div class="kv${mod ? " modified" : ""}">
+            <div class="kv-k"><strong>${escHtml(lbl)}</strong><small>${mod ? escHtml(tr("factoryLabel", { val: "N/A" })) : ""}</small></div>
+            <div class="kv-editor">${btn16Select(`data-wbtn="${i}"`, slot.weaponBtn[i])}</div>
+          </div>`;
+        }
+      }
+      const def = kvs(["s_weapon_mode", "s_weapon_view_time", "s_heavy_return_policy", "s_heavy_mode", "s_lethal_shield", "s_swap_hold_safe", "swap_btn_disabled",
+        "ads_btn_idx", "fire_btn_idx", "run_btn_idx", "loot_btn_idx", "swap_btn_idx", "swap_btn_2_idx", "heavy_btn_idx", "grenade_btn_idx", "gas_btn_idx", "brk_btn_idx"]) + wbHtml;
+      if (def) html += `<div class="sub-section"><div class="kv-grid">${def}</div></div>`;
+
+      let remapHtml = "";
+      for (let i = 1; i <= 16; i++) {
+        const mod = slot.buttonMap[i] !== i;
+        if ((onlyMod && !mod) || !matchText(`Remapper ${btn16(i)} ${btn16(slot.buttonMap[i])}`)) continue;
+        remapHtml += `<div class="kv${mod ? " modified" : ""}">
+          <div class="kv-k"><strong>${escHtml(tr("physicalBtnArrow", { btn: btn16(i) }))}</strong><small>${mod ? escHtml(tr("factoryLabel", { val: btn16(i) })) : escHtml(tr("noRemap"))}</small></div>
+          <div class="kv-editor">${btn16Select(`data-remap="${i}"`, slot.buttonMap[i])}</div>
+        </div>`;
+      }
+      if (remapHtml) {
+        html += `<div class="sub-section">
+          <div class="sub-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Remapper</span>
+            <button id="resetRemapBtn" class="btn btn-sm" type="button">${escHtml(tr("resetRemap"))}</button>
+          </div>
+          <div class="kv-grid">${remapHtml}</div>
+        </div>`;
+      }
+      cards.push(renderCard("sync-def", tr("cardSyncDef"), html, false));
+    }
+
+    // 8. Cancel Combos
+    {
+      let html = "";
+      const top = kvs(["cc_global_override"]);
+      let visHtml = "";
+      if (!onlyMod && matchText("CC Visible Count")) {
+        visHtml = `<div class="kv">
+          <div class="kv-k"><strong>${escHtml(tr("ccVisibleTitle"))}</strong><small>${escHtml(tr("ccVisibleSub"))}</small></div>
+          <div class="kv-editor">${selectHtml(`data-ccvis="1"`, [1, 2, 3, 4].map((n) => tr("modulesCountFmt", { n })), clamp((slot.ccVisibleCount ?? 4) - 1, 0, 3))}</div>
+        </div>`;
+      }
+      if (top || visHtml) html += `<div class="sub-section"><div class="kv-grid">${top}${visHtml}</div></div>`;
+
+      const stepActions = [...getBtnNames(), "CC 1", "CC 2", "CC 3", "CC 4", "ANTI-STUN"];
+      for (let i = 0; i < NUM_CC_MODS; i++) {
+        const cc = slot.ccMods[i];
+        const isDefSteps = cc.steps.every((s, idx) => s.action === 0 && s.rel === idx + 1 && s.rep === 0 && s.hold === 0 && s.rest === 0);
+        const isMod = cc.b1 !== 0 || cc.b2 !== 0 || cc.mode !== 1 || cc.cons !== 3 || cc.vm !== 24 || cc.rndMode !== 0 || cc.rndVal !== 30 || cc.actHold !== 0 || cc.forceRun !== 0 || cc.vmSync !== 0 || !isDefSteps;
+        if ((onlyMod && !isMod) || !matchText(`CC ${i + 1} ${btn16(cc.b1)} ${btn16(cc.b2)}`)) continue;
+
+        let stepRows = "";
+        for (let sIdx = 0; sIdx < 4; sIdx++) {
+          const st = cc.steps[sIdx];
+          stepRows += `<tr>
+            <td class="mono">BTN ${sIdx + 1}</td>
+            <td>${selectHtml(`data-ccstep="${i}:${sIdx}:action"`, stepActions, st.action)}</td>
+            <td><input type="number" class="narrow" min="0" max="5000" value="${st.hold}" data-ccstep="${i}:${sIdx}:hold" /> ms</td>
+            <td><input type="number" class="narrow" min="0" max="5000" value="${st.rest}" data-ccstep="${i}:${sIdx}:rest" /> ms</td>
+            <td>${selectHtml(`data-ccstep="${i}:${sIdx}:rel"`, ENUMS.CC_REL, st.rel)}</td>
+            <td><input type="number" class="narrow" min="0" max="15" value="${st.rep}" data-ccstep="${i}:${sIdx}:rep" /></td>
+          </tr>`;
+        }
+        html += `<div class="weapon-box${isMod ? " modified" : ""}" style="margin-top:10px;">
+          <div class="weapon-head">
+            <strong class="mono">CC ${i + 1}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <label style="font-size:11.5px;">Mode ${selectHtml(`data-cc="${i}:mode"`, ENUMS.CC_MODE, cc.mode)}</label>
+              <label style="font-size:11.5px;">Act1 ${btn16Select(`data-cc="${i}:b1"`, cc.b1)}</label>
+              <label style="font-size:11.5px;">Act2 ${btn16Select(`data-cc="${i}:b2"`, cc.b2)}</label>
+              <label style="font-size:11.5px;">Hold <input type="number" class="narrow" min="0" max="5000" value="${cc.actHold}" data-cc="${i}:actHold" /></label>
+              <label style="font-size:11.5px;">Cons ${selectHtml(`data-cc="${i}:cons"`, t.ccConsList, cc.cons)}</label>
+              <label style="font-size:11.5px;">VM <input type="number" class="narrow" min="-9" max="30" value="${cc.vm}" data-cc="${i}:vm" /></label>
+              <label style="font-size:11.5px;"><input type="checkbox" data-ccchk="${i}:vmSync" ${cc.vmSync ? "checked" : ""} /> VM Sync</label>
+              <label style="font-size:11.5px;"><input type="checkbox" data-ccchk="${i}:forceRun" ${cc.forceRun ? "checked" : ""} /> ForceRun</label>
+              <label style="font-size:11.5px;">Rnd ${selectHtml(`data-cc="${i}:rndMode"`, ENUMS.CC_RND_MODE, cc.rndMode)}</label>
+              <label style="font-size:11.5px;">Rnd ms <input type="number" class="narrow" min="0" max="300" value="${cc.rndVal}" data-cc="${i}:rndVal" /></label>
+            </div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>${escHtml(tr("thStep"))}</th><th>${escHtml(tr("thAction"))}</th><th>Hold</th><th>Rest</th><th>Release</th><th>Repeat</th></tr></thead>
+            <tbody>${stepRows}</tbody>
+          </table></div>
+        </div>`;
+      }
+      cards.push(renderCard("cc", tr("cardCc"), html, false));
+    }
+
+    // 9. Movimiento, Defensa y Utilidades
+    {
+      let html = "";
+      const util = kvs([
+        "sc_mode", "sc_trigger_mode", "sc_slide_btn", "sc_hold_sl", "sc_anti_stuck", "sc_omni",
+        "parries_universal_mode", "parry_act_btn_1", "parry_act_btn_2", "parry_hold_time",
+        "easy_ulti_mode", "eu_act_btn_1", "eu_act_btn_2", "eu_ulti_btn_1", "eu_ulti_btn_2", "eu_hold_time",
+        "autoping_mode", "autoping_btn", "autoping_cooldown",
+        "antistun_mode", "antistun_btn_1", "antistun_btn_2", "antistun_hold_time", "antistun_speed", "antistun_consume",
+        "sm_mode", "sm_act_btn_1", "sm_act_btn_2", "sm_hold_time", "sm_target",
+        "es_mode", "es_btn_1", "es_btn_2", "es_hold",
+        "rumble_reducer_enabled", "rumble_reduce_intensity",
+        "stick_reducer_enabled", "stick_reducer_ads_x", "stick_reducer_ads_y", "stick_reducer_hip_x", "stick_reducer_hip_y", "stick_reducer_diag_ads",
+        "global_heavy_vm"
+      ]);
+      if (util) html += `<div class="sub-section"><div class="kv-grid">${util}</div></div>`;
+
+      let scRows = "";
+      for (let i = 0; i < 4; i++) {
+        const sc = slot.slideCancelSteps[i];
+        const mod = sc.btn !== 0 || sc.hold !== 0 || sc.rest !== 0;
+        if ((onlyMod && !mod) || !matchText(`Slide Cancel ${tr("stepFmt", { n: i + 1 })}`)) continue;
+        scRows += `<tr class="${mod ? "modified-row" : ""}">
+          <td class="mono">${escHtml(tr("stepFmt", { n: i + 1 }))}</td>
+          <td>${btn16Select(`data-sc="${i}:btn"`, sc.btn)}</td>
+          <td><input type="number" class="narrow" min="0" max="5000" value="${sc.hold}" data-sc="${i}:hold" /> ms</td>
+          <td><input type="number" class="narrow" min="0" max="5000" value="${sc.rest}" data-sc="${i}:rest" /> ms</td>
+        </tr>`;
+      }
+      if (scRows) {
+        html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secSlideCancel"))}</div>
+          <div class="table-wrap"><table><thead><tr><th>${escHtml(tr("thStep"))}</th><th>${escHtml(tr("thButton"))}</th><th>Hold</th><th>Rest</th></tr></thead><tbody>${scRows}</tbody></table></div>
+        </div>`;
+      }
+
+      let parryRows = "";
+      for (let i = 0; i < 3; i++) {
+        const p = slot.parries[i];
+        const mod = p.btn !== 0 || p.hold !== 40 || p.rest !== 1;
+        if ((onlyMod && !mod) || !matchText(`Parry ${i + 1}`)) continue;
+        parryRows += `<tr class="${mod ? "modified-row" : ""}">
+          <td class="mono">Parry ${i + 1}</td>
+          <td>${btn16Select(`data-parry="${i}:btn"`, p.btn)}</td>
+          <td><input type="number" class="narrow" min="0" max="511" value="${p.hold}" data-parry="${i}:hold" /> ms</td>
+          <td><input type="number" class="narrow" min="1" max="512" value="${p.rest}" data-parry="${i}:rest" /> ms</td>
+        </tr>`;
+      }
+      if (parryRows) {
+        html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secParryBtns"))}</div>
+          <div class="table-wrap"><table><thead><tr><th>Slot</th><th>${escHtml(tr("thButton"))}</th><th>Hold</th><th>Rest</th></tr></thead><tbody>${parryRows}</tbody></table></div>
+        </div>`;
+      }
+      cards.push(renderCard("utils", tr("cardUtils"), html, false));
+    }
+
+    // 10. Turbo & Failsafes
+    {
+      let html = "";
+      const turboKvs = slot.turboModes.map((tb, idx) => {
+        const mod = tb.mode !== 0;
+        if ((onlyMod && !mod) || !matchText(`Turbo ${btn16(tb.remapIdx)}`)) return "";
+        return `<div class="kv${mod ? " modified" : ""}">
+          <div class="kv-k"><strong>Turbo ${escHtml(btn16(tb.remapIdx))}</strong><small>${mod ? escHtml(tr("factoryLabel", { val: "OFF" })) : ""}</small></div>
+          <div class="kv-editor">${selectHtml(`data-turbo="${idx}"`, ENUMS.TURBO_MODE, tb.mode)}</div>
+        </div>`;
+      }).join("");
+      if (turboKvs) html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secTurbo"))}</div><div class="kv-grid">${turboKvs}</div></div>`;
+
+      const veh = kvs(["veh_gas_max", "veh_brk_max", "veh_cruise_btn"]);
+      if (veh) html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secVehicle"))}</div><div class="kv-grid">${veh}</div></div>`;
+
+      let fsRows = "";
+      for (let i = 0; i < NUM_FS; i++) {
+        const f = slot.failsafes[i];
+        const mod = f.mode !== 0 || f.b1 !== 0 || f.b2 !== 0 || f.exitBtn !== 0 || f.h1 !== 40 || f.h2 !== 40 || f.exitHold !== 0 || f.holdMode !== 0 || f.pausePartial !== 0;
+        if ((onlyMod && !mod) || !matchText(`${f.name} ${btn16(f.b1)}`)) continue;
+        fsRows += `<tr class="${mod ? "modified-row" : ""}">
+          <td><strong>${f.name}</strong></td>
+          <td>${selectHtml(`data-fs="${i}:mode"`, ENUMS.FS_MODE, f.mode)}</td>
+          <td>${btn16Select(`data-fs="${i}:b1"`, f.b1)} <input type="number" class="narrow" min="0" max="5000" value="${f.h1}" data-fs="${i}:h1" /></td>
+          <td>${btn16Select(`data-fs="${i}:b2"`, f.b2)} <input type="number" class="narrow" min="0" max="5000" value="${f.h2}" data-fs="${i}:h2" /></td>
+          <td>${btn16Select(`data-fs="${i}:exitBtn"`, f.exitBtn)} <input type="number" class="narrow" min="0" max="5000" value="${f.exitHold}" data-fs="${i}:exitHold" /></td>
+          <td><input type="checkbox" data-fschk="${i}:holdMode" ${f.holdMode ? "checked" : ""} /></td>
+          <td>${i < 3 ? selectHtml(`data-fs="${i}:pausePartial"`, ["COMPLETE", "PARTIAL"], f.pausePartial) : "—"}</td>
+        </tr>`;
+      }
+      if (fsRows) {
+        html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secFailsafes"))}</div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Failsafe</th><th>Mode</th><th>Act 1 (btn / ms)</th><th>Act 2 (btn / ms)</th><th>Exit (btn / ms)</th><th>Hold</th><th>Pause</th></tr></thead>
+            <tbody>${fsRows}</tbody>
+          </table></div>
+        </div>`;
+      }
+      cards.push(renderCard("turbo-fs", tr("cardTurboFs"), html, false));
+    }
+
+    // 11. Inspector Crudo
+    if (!onlyMod && matchText("inspector crudo spvar bvar raw")) {
+      cards.push(renderCard("raw", tr("cardRaw"), `<pre id="rawPreBox" class="raw-pre">${escHtml(buildRawText(slot))}</pre>`, false));
+    }
+
+    els.cardsContainer.innerHTML = cards.filter(Boolean).join("") || `<div class="empty-state">${escHtml(tr("noMatch"))}</div>`;
+    bindSlotEditorEvents(slot);
+  }
+
+  function bindSlotEditorEvents(slot) {
+    const v = state.doc.variant;
+    const onCommit = () => {
+      refreshExportCheck();
+      if (els.onlyModified.checked) renderSlotEditor(slot);
+    };
+
+    for (const el of els.cardsContainer.querySelectorAll("[data-cfg]")) {
+      el.addEventListener("change", () => {
+        const idx = Number(el.dataset.cfg);
+        const [lo, hi] = getCfgRange(v, idx);
+        slot.cfg[idx] = clamp(parseInt(el.value, 10) || 0, lo, hi);
+        el.value = slot.cfg[idx];
+        el.closest(".kv")?.classList.toggle("modified", slot.cfg[idx] !== getCfgDefault(v, idx));
+        onCommit();
+      });
+    }
+
+    for (const el of els.cardsContainer.querySelectorAll("[data-cwname]")) {
+      el.addEventListener("input", () => {
+        const idx = Number(el.dataset.cwname);
+        slot.customWeapons[idx].name = el.value.toUpperCase().slice(0, 8);
+        refreshExportCheck();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-cwsemi]")) {
+      el.addEventListener("change", () => { slot.customWeapons[Number(el.dataset.cwsemi)].semi = Number(el.value); onCommit(); });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-cwpts]")) {
+      el.addEventListener("change", () => {
+        slot.customWeapons[Number(el.dataset.cwpts)].pointsCount = Number(el.value);
+        renderSlotEditor(slot);
+        refreshExportCheck();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-cwrel]")) {
+      el.addEventListener("change", () => {
+        const idx = Number(el.dataset.cwrel);
+        slot.customWeapons[idx].arRelease = clamp(parseInt(el.value, 10) || 240, 100, 500);
+        el.value = slot.customWeapons[idx].arRelease;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-cwpt]")) {
+      el.addEventListener("change", () => {
+        const [cwI, pI, field] = el.dataset.cwpt.split(":");
+        const pt = slot.customWeapons[Number(cwI)].points[Number(pI)];
+        let val = parseInt(el.value, 10) || 0;
+        if (field === "angle") val = ((val % 360) + 360) % 360;
+        else if (field === "mag") val = clamp(val, 0, 100);
+        else val = clamp(val, 50, 3000);
+        pt[field] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-cwassign]")) {
+      el.addEventListener("change", () => { slot.cwAssign[Number(el.dataset.cwassign)] = Number(el.value); onCommit(); });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-rad]")) {
+      el.addEventListener("change", () => { slot.radialAngles[Number(el.dataset.rad)] = Number(el.value); onCommit(); });
+    }
+
+    for (const el of els.cardsContainer.querySelectorAll("[data-ear]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.ear.split(":");
+        const b = slot.basicAr[Number(i)];
+        let val = parseInt(el.value, 10) || 0;
+        if (f === "vIni" || f === "vSus") val = clamp(val, 0, 100);
+        else if (f === "hIni" || f === "hSus") val = clamp(val, -100, 100);
+        else if (f === "kick") val = clamp(val, 0, 500);
+        else val = clamp(val, 0, 2000);
+        b[f] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-ssemi]")) {
+      el.addEventListener("change", () => { slot.sSemi[Number(el.dataset.ssemi)] = Number(el.value); onCommit(); });
+    }
+
+    const adsAltEl = els.cardsContainer.querySelector("[data-adsalt]");
+    const adsInfEl = els.cardsContainer.querySelector("[data-adsalt-inf]");
+    if (adsAltEl && adsInfEl) {
+      adsAltEl.addEventListener("change", () => {
+        slot.adsAltTime = clamp(parseInt(adsAltEl.value, 10) || 5001, 100, ADS_ALT_TIME_INF);
+        adsAltEl.value = slot.adsAltTime;
+        adsInfEl.checked = slot.adsAltTime >= ADS_ALT_TIME_INF;
+        onCommit();
+      });
+      adsInfEl.addEventListener("change", () => {
+        slot.adsAltTime = adsInfEl.checked ? ADS_ALT_TIME_INF : 500;
+        adsAltEl.value = slot.adsAltTime;
+        onCommit();
+      });
+    }
+    const arDirEl = els.cardsContainer.querySelector("[data-ardir]");
+    if (arDirEl) arDirEl.addEventListener("change", () => { slot.autorunDir = Number(arDirEl.value); onCommit(); });
+    const arBtnEl = els.cardsContainer.querySelector("[data-arbtn]");
+    if (arBtnEl) arBtnEl.addEventListener("change", () => { slot.autorunBtn = Number(arBtnEl.value); onCommit(); });
+
+    for (const el of els.cardsContainer.querySelectorAll("[data-wbtn]")) {
+      el.addEventListener("change", () => { slot.weaponBtn[Number(el.dataset.wbtn)] = Number(el.value); onCommit(); });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-remap]")) {
+      el.addEventListener("change", () => { slot.buttonMap[Number(el.dataset.remap)] = Number(el.value); onCommit(); });
+    }
+    const resetRemapBtn = document.getElementById("resetRemapBtn");
+    if (resetRemapBtn) {
+      resetRemapBtn.addEventListener("click", () => {
+        for (let i = 0; i < 17; i++) slot.buttonMap[i] = i;
+        renderSlotEditor(slot);
+        refreshExportCheck();
+      });
+    }
+
+    const ccVisEl = els.cardsContainer.querySelector("[data-ccvis]");
+    if (ccVisEl) ccVisEl.addEventListener("change", () => { slot.ccVisibleCount = Number(ccVisEl.value) + 1; onCommit(); });
+    for (const el of els.cardsContainer.querySelectorAll("[data-cc]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.cc.split(":");
+        let val = parseInt(el.value, 10) || 0;
+        if (f === "vm") val = clamp(val, -9, 30);
+        else if (f === "rndVal") val = clamp(val, 0, 300);
+        else if (f === "actHold") val = clamp(val, 0, 5000);
+        slot.ccMods[Number(i)][f] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-ccchk]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.ccchk.split(":");
+        slot.ccMods[Number(i)][f] = el.checked ? 1 : 0;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-ccstep]")) {
+      el.addEventListener("change", () => {
+        const [i, s, f] = el.dataset.ccstep.split(":");
+        let val = parseInt(el.value, 10) || 0;
+        if (f === "hold" || f === "rest") val = clamp(val, 0, 5000);
+        slot.ccMods[Number(i)].steps[Number(s)][f] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-sc]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.sc.split(":");
+        let val = parseInt(el.value, 10) || 0;
+        if (f === "hold" || f === "rest") val = clamp(val, 0, 5000);
+        slot.slideCancelSteps[Number(i)][f] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-parry]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.parry.split(":");
+        let val = parseInt(el.value, 10) || 0;
+        if (f === "hold") val = clamp(val, 0, 511);
+        else if (f === "rest") val = clamp(val, 1, 512);
+        slot.parries[Number(i)][f] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-turbo]")) {
+      el.addEventListener("change", () => { slot.turboModes[Number(el.dataset.turbo)].mode = Number(el.value); onCommit(); });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-fs]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.fs.split(":");
+        let val = parseInt(el.value, 10) || 0;
+        if (f === "h1" || f === "h2" || f === "exitHold") val = clamp(val, 0, 5000);
+        slot.failsafes[Number(i)][f] = val;
+        el.value = val;
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-fschk]")) {
+      el.addEventListener("change", () => {
+        const [i, f] = el.dataset.fschk.split(":");
+        slot.failsafes[Number(i)][f] = el.checked ? 1 : 0;
+        onCommit();
+      });
+    }
+  }
+
+  function renderAll() {
+    const d = state.doc;
+    if (!d) {
+      els.appContent.classList.add("hidden");
+      els.emptyState.classList.remove("hidden");
+      els.dropZone.classList.remove("compact");
+      els.dropPrompt.classList.remove("hidden");
+      els.exportTxtBtn.disabled = true;
+      els.exportJsonBtn.disabled = true;
+      return;
+    }
+
+    els.appContent.classList.remove("hidden");
+    els.emptyState.classList.add("hidden");
+    els.dropZone.classList.add("compact");
+    els.dropPrompt.classList.add("hidden");
+    els.exportTxtBtn.disabled = false;
+    els.exportJsonBtn.disabled = false;
+
+    const openIds = new Set([...els.cardsContainer.querySelectorAll("details.card[open]")].map((el) => el.dataset.card));
+    renderExportPanel();
+    renderSlotTabs();
+    const slot = d.slots[state.selectedSlot];
+    renderSlotToolbar(slot);
+    renderSlotEditor(slot);
+    if (openIds.size > 0) {
+      for (const el of els.cardsContainer.querySelectorAll("details.card")) {
+        el.open = openIds.has(el.dataset.card);
+      }
+    }
+    refreshExportCheck();
+  }
+
+  function updateFileStatusPills() {
+    if (!state.pvarBuf && !state.bvarBuf && state.doc) {
+      els.fileStatus.innerHTML = `<span class="pill info">${escHtml(tr("newTemplate"))}: ${state.doc.variant.toUpperCase()}</span>`;
+      return;
+    }
+    const pPill = state.pvarBuf ? `<span class="pill ok">PVAR: ${escHtml(state.pvarName)}</span>` : `<span class="pill muted">PVAR: ${escHtml(tr("notLoaded"))}</span>`;
+    const bPill = state.bvarBuf ? `<span class="pill ok">BVAR: ${escHtml(state.bvarName)}</span>` : `<span class="pill muted">BVAR: ${escHtml(tr("notLoaded"))}</span>`;
+    els.fileStatus.innerHTML = pPill + bPill;
+  }
+
+  function tryDecode() {
+    if (!state.pvarBuf || !state.bvarBuf) return;
+    try {
+      state.doc = decodeDocument(state.pvarBuf, state.bvarBuf, "auto");
+      state.selectedSlot = state.doc.activeSlot - 1;
+      state.saveFeedback = null;
+      renderAll();
+    } catch (err) {
+      state.doc = null;
+      renderAll();
+      els.emptyState.innerHTML = `<span class="pill err">${escHtml(tr("readError"))}</span><p style="margin-top:10px;">${escHtml(err.message)}</p>`;
+    }
+  }
+
+  async function handleFiles(fileList) {
+    for (const f of fileList) {
+      const low = f.name.toLowerCase();
+      if (low.endsWith(".pvar")) { state.pvarBuf = await f.arrayBuffer(); state.pvarName = f.name; }
+      else if (low.endsWith(".bvar")) { state.bvarBuf = await f.arrayBuffer(); state.bvarName = f.name; }
+    }
+    updateFileStatusPills();
+    tryDecode();
+  }
+
+  function downloadBytes(filename, bytes) {
+    const blob = new Blob([bytes], { type: "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadText(filename, text, mime) {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function setSaveFeedback(tone, text) {
+    state.saveFeedback = { tone, text };
+    refreshExportCheck();
+  }
+
+  async function writeFileToDir(dirHandle, filename, data) {
+    const fh = await dirHandle.getFileHandle(filename, { create: true });
+    const wr = await fh.createWritable();
+    await wr.write(data);
+    await wr.close();
+  }
+
+  async function pickSaveFolder() {
+    if (typeof window.showDirectoryPicker !== "function") {
+      setSaveFeedback("warn", tr("folderUnsupported"));
+      return false;
+    }
+    try {
+      state.saveDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+      state.saveFeedback = { tone: "ok", text: tr("folderPicked", { folder: state.saveDirHandle.name }) };
+      renderExportPanel();
+      refreshExportCheck();
+      return true;
+    } catch (err) {
+      if (err && err.name === "AbortError") return false;
+      setSaveFeedback("warn", tr("folderUnsupported"));
+      return false;
+    }
+  }
+
+  async function saveSingleFile(filename, data, isBinary, ext, desc) {
+    if (state.saveDirHandle) {
+      try {
+        await writeFileToDir(state.saveDirHandle, filename, data);
+        setSaveFeedback("ok", tr("savedInFolder", { folder: state.saveDirHandle.name, files: filename }));
+        return "dir";
+      } catch (_) {}
+    }
+    if (typeof window.showSaveFilePicker === "function") {
+      try {
+        const mime = isBinary ? "application/octet-stream" : (ext === ".json" ? "application/json" : "text/plain");
+        const handle = await window.showSaveFilePicker({
+          suggestedName: filename,
+          types: [{ description: desc, accept: { [mime]: [ext] } }]
+        });
+        const wr = await handle.createWritable();
+        await wr.write(data);
+        await wr.close();
+        setSaveFeedback("ok", tr("savedInFolder", { folder: "OK", files: handle.name || filename }));
+        return "picker";
+      } catch (err) {
+        if (err && err.name === "AbortError") return "cancelled";
+      }
+    }
+    if (isBinary) downloadBytes(filename, data);
+    else downloadText(filename, data, ext === ".json" ? "application/json;charset=utf-8" : "text/plain;charset=utf-8");
+    setSaveFeedback("info", tr("downloadedFiles", { files: filename }));
+    return "download";
+  }
+
+  async function saveBothBinaries(baseName, pvarBytes, bvarBytes) {
+    const pName = `${baseName}.pvar`;
+    const bName = `${baseName}.bvar`;
+    if (!state.saveDirHandle && typeof window.showDirectoryPicker === "function") {
+      try {
+        state.saveDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+        renderExportPanel();
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    if (state.saveDirHandle) {
+      try {
+        await writeFileToDir(state.saveDirHandle, pName, pvarBytes);
+        await writeFileToDir(state.saveDirHandle, bName, bvarBytes);
+        setSaveFeedback("ok", tr("savedInFolder", { folder: state.saveDirHandle.name, files: `${pName} + ${bName}` }));
+        return;
+      } catch (_) {
+        downloadBytes(pName, pvarBytes);
+        setTimeout(() => downloadBytes(bName, bvarBytes), 180);
+        setSaveFeedback("warn", tr("folderWriteFallback", { files: `${pName} + ${bName}` }));
+        return;
+      }
+    }
+    downloadBytes(pName, pvarBytes);
+    setTimeout(() => downloadBytes(bName, bvarBytes), 180);
+    setSaveFeedback("info", tr("downloadedFiles", { files: `${pName} + ${bName}` }));
+  }
+
+  // --- Importar 1 slot desde otro respaldo ---
+  const importState = {
+    pvarBuf: null,
+    bvarBuf: null,
+    pvarName: "",
+    bvarName: "",
+    srcDoc: null,
+    srcSlotIdx: 0
+  };
+
+  const impEls = {
+    modal: document.getElementById("importSlotModal"),
+    title: document.getElementById("importModalTitle"),
+    closeBtn: document.getElementById("importCloseBtn"),
+    cancelBtn: document.getElementById("importCancelBtn"),
+    confirmBtn: document.getElementById("importConfirmBtn"),
+    dropZone: document.getElementById("importDropZone"),
+    fileInput: document.getElementById("importFileInput"),
+    pickBtn: document.getElementById("importPickBtn"),
+    fileStatus: document.getElementById("importFileStatus"),
+    preview: document.getElementById("importPreview"),
+    keepName: document.getElementById("importKeepName")
+  };
+
+  function updateImportStatus() {
+    const pPill = importState.pvarBuf ? `<span class="pill ok">PVAR: ${escHtml(importState.pvarName)}</span>` : `<span class="pill muted">PVAR: ${escHtml(tr("notLoaded"))}</span>`;
+    const bPill = importState.bvarBuf ? `<span class="pill ok">BVAR: ${escHtml(importState.bvarName)}</span>` : `<span class="pill muted">BVAR: ${escHtml(tr("notLoaded"))}</span>`;
+    impEls.fileStatus.innerHTML = pPill + bPill;
+  }
+
+  function renderImportPreview() {
+    if (!importState.srcDoc || !state.doc) {
+      impEls.confirmBtn.disabled = true;
+      return;
+    }
+    const sDoc = importState.srcDoc;
+    const dstVariant = state.doc.variant;
+    const cross = sDoc.variant !== dstVariant;
+    let notice = "";
+    if (cross) {
+      notice = `<div class="import-notice">${dstVariant === "fps" ? tr("impCrossPveToFps") : tr("impCrossFpsToPve")}</div>`;
+    }
+    const listHtml = sDoc.slots.map((sl, idx) => {
+      const sel = idx === importState.srcSlotIdx;
+      const cwPreview = sl.customWeapons.slice(0, 3).map((w) => w.name).join(", ");
+      return `<label class="import-slot-opt${sel ? " selected" : ""}">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="radio" name="impSrcSlot" value="${idx}" ${sel ? "checked" : ""} />
+          <div>
+            <strong class="mono">Slot ${sl.slotIndex}: ${escHtml(sl.slotName)}</strong>
+            <div style="font-size:11.5px;color:var(--text-muted);">${escHtml(tr("impWeaponsPreview"))}: ${escHtml(cwPreview)}</div>
+          </div>
+        </div>
+        <span class="pill ${sl.valid ? "ok" : "warn"}">${sl.valid ? "OK" : "WARN"}</span>
+      </label>`;
+    }).join("");
+
+    impEls.preview.innerHTML = `
+      <div class="file-status" style="margin-bottom:8px;">
+        <span class="pill info">${escHtml(tr("impOriginLabel", { variant: sDoc.variant.toUpperCase(), schema: sDoc.detectedSchemaId }))}</span>
+        <span class="pill muted">v${sDoc.scriptVersion}</span>
+      </div>
+      ${notice}
+      <div style="font-size:12px;color:var(--text-muted);">${tr("impChoosePrompt", { n: state.selectedSlot + 1, name: escHtml(state.doc.slots[state.selectedSlot].slotName) })}</div>
+      <div class="import-slot-list">${listHtml}</div>
+    `;
+    impEls.confirmBtn.disabled = false;
+
+    for (const r of impEls.preview.querySelectorAll('input[name="impSrcSlot"]')) {
+      r.addEventListener("change", () => {
+        importState.srcSlotIdx = Number(r.value);
+        for (const opt of impEls.preview.querySelectorAll(".import-slot-opt")) opt.classList.remove("selected");
+        r.closest(".import-slot-opt")?.classList.add("selected");
+      });
+    }
+  }
+
+  async function handleImportFiles(fileList) {
+    for (const f of fileList) {
+      const low = f.name.toLowerCase();
+      if (low.endsWith(".pvar")) { importState.pvarBuf = await f.arrayBuffer(); importState.pvarName = f.name; }
+      else if (low.endsWith(".bvar")) { importState.bvarBuf = await f.arrayBuffer(); importState.bvarName = f.name; }
+    }
+    updateImportStatus();
+    if (!importState.pvarBuf || !importState.bvarBuf) return;
+    try {
+      importState.srcDoc = decodeDocument(importState.pvarBuf, importState.bvarBuf, "auto");
+      importState.srcSlotIdx = importState.srcDoc.activeSlot - 1;
+      renderImportPreview();
+    } catch (err) {
+      importState.srcDoc = null;
+      impEls.confirmBtn.disabled = true;
+      impEls.preview.innerHTML = `<div class="pill err">${escHtml(tr("impReadError", { msg: err.message }))}</div>`;
+    }
+  }
+
+  function openImportModal() {
+    if (!state.doc) return;
+    const destSlot = state.doc.slots[state.selectedSlot];
+    importState.pvarBuf = null;
+    importState.bvarBuf = null;
+    importState.pvarName = "";
+    importState.bvarName = "";
+    importState.srcDoc = null;
+    importState.srcSlotIdx = 0;
+    impEls.fileInput.value = "";
+    impEls.title.textContent = tr("impModalTitle", { n: destSlot.slotIndex, name: destSlot.slotName });
+    impEls.confirmBtn.textContent = tr("impConfirmBtn", { n: destSlot.slotIndex });
+    impEls.confirmBtn.disabled = true;
+    impEls.preview.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);margin:6px 0 12px;">${tr("impInitialHint")}</div>`;
+    updateImportStatus();
+    impEls.modal.classList.remove("hidden");
+  }
+
+  function closeImportModal() {
+    impEls.modal.classList.add("hidden");
+  }
+
+  impEls.closeBtn.addEventListener("click", closeImportModal);
+  impEls.cancelBtn.addEventListener("click", closeImportModal);
+  impEls.modal.addEventListener("click", (e) => { if (e.target === impEls.modal) closeImportModal(); });
+  impEls.pickBtn.addEventListener("click", () => impEls.fileInput.click());
+  impEls.fileInput.addEventListener("change", (e) => { if (e.target.files.length) handleImportFiles(e.target.files); });
+  impEls.dropZone.addEventListener("dragover", (e) => { e.preventDefault(); impEls.dropZone.classList.add("dragover"); });
+  impEls.dropZone.addEventListener("dragleave", () => impEls.dropZone.classList.remove("dragover"));
+  impEls.dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    impEls.dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files.length) handleImportFiles(e.dataTransfer.files);
+  });
+  impEls.confirmBtn.addEventListener("click", () => {
+    if (!state.doc || !importState.srcDoc) return;
+    const destSlotIdx = state.selectedSlot + 1;
+    const prevName = state.doc.slots[state.selectedSlot].slotName;
+    const srcSlot = importState.srcDoc.slots[importState.srcSlotIdx];
+    const imported = convertSlotVariant(srcSlot, importState.srcDoc.variant, state.doc.variant, destSlotIdx);
+    if (!impEls.keepName.checked) imported.slotName = prevName;
+    state.doc.slots[state.selectedSlot] = imported;
+    closeImportModal();
+    renderAll();
+  });
+
+  els.langSelect.addEventListener("change", (e) => {
+    state.lang = e.target.value === "en" ? "en" : "es";
+    try { localStorage.setItem("omnitool_editor_lang", state.lang); } catch (_) {}
+    applyStaticI18n();
+    updateFileStatusPills();
+    if (state.doc) renderAll();
+    if (!impEls.modal.classList.contains("hidden") && state.doc) {
+      const destSlot = state.doc.slots[state.selectedSlot];
+      impEls.title.textContent = tr("impModalTitle", { n: destSlot.slotIndex, name: destSlot.slotName });
+      impEls.confirmBtn.textContent = tr("impConfirmBtn", { n: destSlot.slotIndex });
+      updateImportStatus();
+      if (importState.srcDoc) renderImportPreview();
+      else impEls.preview.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);margin:6px 0 12px;">${tr("impInitialHint")}</div>`;
+    }
+  });
+
+  els.pickFilesBtn.addEventListener("click", () => els.fileInput.click());
+  els.fileInput.addEventListener("change", (e) => { if (e.target.files.length) handleFiles(e.target.files); });
+  els.dropZone.addEventListener("dragover", (e) => { e.preventDefault(); els.dropZone.classList.add("dragover"); });
+  els.dropZone.addEventListener("dragleave", () => els.dropZone.classList.remove("dragover"));
+  els.dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    els.dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+
+  els.newFpsBtn.addEventListener("click", () => {
+    state.pvarBuf = null;
+    state.bvarBuf = null;
+    state.pvarName = "OmniTool_FPS_Estable_v6_5_gpc.pvar";
+    state.bvarName = "OmniTool_FPS_Estable_v6_5_gpc.bvar";
+    state.doc = createDefaultDocument("fps");
+    state.selectedSlot = 0;
+    state.saveFeedback = null;
+    updateFileStatusPills();
+    renderAll();
+  });
+
+  els.newPveBtn.addEventListener("click", () => {
+    state.pvarBuf = null;
+    state.bvarBuf = null;
+    state.pvarName = "OmniTool_PVEPVP_Estable_v6_5_gpc.pvar";
+    state.bvarName = "OmniTool_PVEPVP_Estable_v6_5_gpc.bvar";
+    state.doc = createDefaultDocument("pvepvp");
+    state.selectedSlot = 0;
+    state.saveFeedback = null;
+    updateFileStatusPills();
+    renderAll();
+  });
+
+  els.btnPlatform.addEventListener("change", () => { if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]); });
+  els.searchInput.addEventListener("input", () => { if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]); });
+  els.onlyModified.addEventListener("change", () => { if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]); });
+  els.expandAllBtn.addEventListener("click", () => { for (const d of els.cardsContainer.querySelectorAll("details.card")) d.open = true; });
+  els.collapseAllBtn.addEventListener("click", () => { for (const d of els.cardsContainer.querySelectorAll("details.card")) d.open = false; });
+
+  els.exportTxtBtn.addEventListener("click", async () => {
+    if (!state.doc) return;
+    const d = state.doc;
+    const t = getTables(d.variant);
+    const lines = [`OMNITOOL ${d.variant.toUpperCase()} | targetVer=${d.targetVer} | sig=${d.targetSig} | activeSlot=${d.activeSlot} | ui=${ENUMS.UI_MODE[d.uiMode]}`, ""];
+    for (const s of d.slots) {
+      lines.push(`=== SLOT ${s.slotIndex}: ${s.slotName} ===`);
+      for (let i = 0; i < t.numCfg; i++) {
+        const mod = s.cfg[i] !== getCfgDefault(d.variant, i) ? " *" : "";
+        lines.push(`  [${String(i).padStart(3, "0")}] ${getCfgLabel(d.variant, i)}: ${s.cfg[i]}${mod}`);
+      }
+      lines.push(`  Custom Weapons: ${s.customWeapons.map((w) => `${w.name}(semi=${w.semi},pts=${w.pointsCount},rel=${w.arRelease})`).join(", ")}`);
+      lines.push("");
+    }
+    const base = (state.pvarName || `omnitool_${d.variant}`).replace(/\.pvar$/i, "");
+    await saveSingleFile(`${base}_legible.txt`, lines.join("\n"), false, ".txt", "Text Report");
+  });
+
+  els.exportJsonBtn.addEventListener("click", async () => {
+    if (!state.doc) return;
+    const d = state.doc;
+    const base = (state.pvarName || `omnitool_${d.variant}`).replace(/\.pvar$/i, "");
+    const jsonStr = JSON.stringify({
+      variant: d.variant,
+      targetVer: d.targetVer,
+      targetSig: d.targetSig,
+      targetHeader: d.targetHeader,
+      activeSlot: d.activeSlot,
+      uiMode: d.uiMode,
+      slots: d.slots
+    }, null, 2);
+    await saveSingleFile(`${base}_export.json`, jsonStr, false, ".json", "JSON Backup");
+  });
+
+  applyStaticI18n();
+  updateFileStatusPills();
+})();
+</script>
+</body>
+</html>
