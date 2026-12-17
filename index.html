@@ -588,6 +588,29 @@
   const ADS_ALT_TIME_INF = 5001;
   const CHAR_SET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_- ";
   const NAME_SPVARS_0BASED = [58, 60, 52, 56]; // SPVAR_59, SPVAR_61, SPVAR_53, SPVAR_57
+
+  function sanitizeOmniName(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9_\- ]/g, "")
+      .slice(0, 8);
+  }
+
+  function applySanitizedInput(el) {
+    const raw = el.value;
+    const clean = sanitizeOmniName(raw);
+    if (raw !== clean) {
+      const selStart = el.selectionStart;
+      const selEnd = el.selectionEnd;
+      const nextStart = selStart == null ? clean.length : sanitizeOmniName(raw.slice(0, selStart)).length;
+      const nextEnd = selEnd == null ? nextStart : sanitizeOmniName(raw.slice(0, selEnd)).length;
+      el.value = clean;
+      if (typeof el.setSelectionRange === "function") el.setSelectionRange(nextStart, nextEnd);
+    }
+    return clean;
+  }
   const TURBO_TO_REMAP_IDX = [9, 10, 7, 8, 3, 4, 2, 1, 11, 12, 13, 14, 5, 6];
 
   const REMAP_BUTTON_NAMES_XB = [
@@ -1597,13 +1620,10 @@
 
     for (let s = 0; s < 4; s++) {
       const slot = doc.slots[s];
-      let rawName = (slot.slotName || `SLOT ${s + 1}`).toUpperCase().slice(0, 8);
+      let rawName = sanitizeOmniName(slot.slotName);
       if (!rawName.trim()) rawName = `SLOT ${s + 1}`;
       const padded = rawName.padEnd(8, " ");
-      const codes = [...padded].map((ch) => {
-        const c = ch.charCodeAt(0);
-        return (c >= 32 && c <= 126) ? c : 32;
-      });
+      const codes = [...padded].map((ch) => ch.charCodeAt(0));
       const base = NAME_SPVARS_0BASED[s];
       spvars[base] = ((codes[0] << 24) | (codes[1] << 16) | (codes[2] << 8) | codes[3]) | 0;
       spvars[base + 1] = ((codes[4] << 24) | (codes[5] << 16) | (codes[6] << 8) | codes[7]) | 0;
@@ -1701,7 +1721,7 @@
       }
 
       for (let j = 0; j < NUM_CUSTOM_WEAPONS; j++) {
-        const nm = (slot.customWeapons[j].name || "").toUpperCase().padEnd(8, " ").slice(0, 8);
+        const nm = sanitizeOmniName(slot.customWeapons[j].name).padEnd(8, " ");
         const idx = [...nm].map((ch) => {
           const k = CHAR_SET.indexOf(ch);
           return k >= 0 ? k : 38;
@@ -2342,7 +2362,7 @@
     els.slotToolbar.innerHTML = `
       <div class="ctrl">
         <label for="slotNameEdit">${escHtml(tr("slotNameLbl", { n: slot.slotIndex }))}</label>
-        <input id="slotNameEdit" type="text" class="mono" maxlength="8" style="width:110px;" value="${escHtml(slot.slotName)}" />
+        <input id="slotNameEdit" type="text" class="mono" maxlength="8" style="width:110px;" value="${escHtml(slot.slotName)}" title="A-Z, 0-9, _, -, space (max 8)" />
       </div>
       <div class="ctrl">
         <label for="cloneFromSel">${escHtml(tr("cloneFromLbl"))}</label>
@@ -2358,7 +2378,7 @@
 
     document.getElementById("importSlotBtn").addEventListener("click", openImportModal);
     document.getElementById("slotNameEdit").addEventListener("input", (e) => {
-      slot.slotName = e.target.value.toUpperCase().slice(0, 8);
+      slot.slotName = applySanitizedInput(e.target);
       renderSlotTabs();
       refreshExportCheck();
     });
@@ -2517,7 +2537,7 @@
           <div class="weapon-head">
             <div style="display:flex;align-items:center;gap:6px;">
               <span class="mono" style="color:var(--text-muted);">#${cw.index + 1}</span>
-              <input type="text" class="mono" maxlength="8" style="width:108px;font-weight:700;" value="${escHtml(cw.name)}" data-cwname="${cw.index}" />
+              <input type="text" class="mono" maxlength="8" style="width:108px;font-weight:700;" value="${escHtml(cw.name)}" data-cwname="${cw.index}" title="A-Z, 0-9, _, -, space (max 8)" />
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
               ${selectHtml(`data-cwsemi="${cw.index}"`, ENUMS.SEMI_MODE, cw.semi)}
@@ -2861,7 +2881,7 @@
     for (const el of els.cardsContainer.querySelectorAll("[data-cwname]")) {
       el.addEventListener("input", () => {
         const idx = Number(el.dataset.cwname);
-        slot.customWeapons[idx].name = el.value.toUpperCase().slice(0, 8);
+        slot.customWeapons[idx].name = applySanitizedInput(el);
         refreshExportCheck();
       });
     }
