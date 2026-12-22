@@ -152,7 +152,39 @@
     70% { box-shadow: 0 0 0 10px rgba(219, 39, 119, 0), 0 2px 10px rgba(124, 58, 237, 0.35); }
     100% { box-shadow: 0 0 0 0 rgba(219, 39, 119, 0), 0 2px 10px rgba(124, 58, 237, 0.35); }
   }
-  @media (prefers-reduced-motion: reduce) { button.btn-preset.pulse { animation: none; } }
+  button.btn-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #0891b2, #059669);
+    border-color: rgba(103, 232, 249, 0.35);
+    color: #fff;
+    font-weight: 700;
+    padding: 6px 14px;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(8, 145, 178, 0.4);
+  }
+  button.btn-tools.pulse { animation: toolsPulse 2.4s ease-out 3; }
+  button.btn-tools:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0e7490, #047857);
+    border-color: rgba(165, 243, 252, 0.55);
+    filter: brightness(1.08);
+  }
+  button.btn-tools .tools-ico { color: #a5f3fc; flex-shrink: 0; }
+  button.btn-tools .tools-badge {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  @keyframes toolsPulse {
+    0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.6), 0 2px 10px rgba(8, 145, 178, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0), 0 2px 10px rgba(8, 145, 178, 0.4); }
+    100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0), 0 2px 10px rgba(8, 145, 178, 0.4); }
+  }
+  @media (prefers-reduced-motion: reduce) { button.btn-preset.pulse, button.btn-tools.pulse { animation: none; } }
 
   main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 56px; }
 
@@ -628,6 +660,32 @@
     border-radius: 10px;
     padding: 12px;
   }
+  .aa-card-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+  }
+  .aa-card-head strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .aa-pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .aa-card-head .pill {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .aa-pause-pill { transition: opacity 0.08s ease; }
+  .aa-pause-pill.idle { opacity: 0.32; }
   @media (max-width: 780px) {
     .polar-grid { grid-template-columns: 1fr; }
   }
@@ -745,6 +803,11 @@
       </div>
     </div>
     <div class="toolbar">
+      <button id="toolsBtn" class="btn btn-tools pulse" type="button" title="6 herramientas visuales: Lector de Deadzone, Gráfica de Curva, Recoil Polar, Aim Assist / Vortex, Rueda Radial y Comparador.">
+        <svg class="tools-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span id="toolsBtnLabel">Herramientas</span>
+        <span class="tools-badge" aria-hidden="true">6</span>
+      </button>
       <button id="guideBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="guidePanel">Guía</button>
       <div class="ctrl">
         <label id="lblLang" for="langSelect">Idioma</label>
@@ -768,7 +831,6 @@
         <input id="onlyModified" type="checkbox" />
         <span id="lblOnlyMod">Solo modificados</span>
       </label>
-      <button id="toolsBtn" class="btn btn-primary btn-sm" type="button">Herramientas</button>
       <button id="newFpsBtn" class="btn btn-sm" type="button">Nuevo FPS</button>
       <button id="newPveBtn" class="btn btn-sm" type="button">Nuevo PVEPVP</button>
       <button id="exportTxtBtn" class="btn btn-sm" type="button" disabled>TXT</button>
@@ -1166,20 +1228,25 @@
 
       <div class="dz-grid">
         <div class="dz-card" style="padding:10px;">
-          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+          <div class="aa-card-head">
             <strong>RS — Aim Assist / Vortex</strong>
-            <span id="aaRsInfoPill" class="pill ok">POLAR</span>
+            <div class="aa-pill-group">
+              <span id="aaRsPausePill" class="pill muted aa-pause-pill hidden">PAUSE</span>
+              <span id="aaRsInfoPill" class="pill ok">POLAR</span>
+            </div>
           </div>
           <canvas id="aaCanvasRs" width="240" height="240"></canvas>
-          <div id="aaRsMeta" class="mono" style="font-size:11px;color:var(--text-muted);">R_x: 0 • R_y: 0 • angle: 0°</div>
+          <div id="aaRsMeta" class="mono" style="font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums;">R_x: 0 • R_y: 0 • angle: 0°</div>
         </div>
         <div class="dz-card" style="padding:10px;">
-          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+          <div class="aa-card-head">
             <strong>LS — Strafe / Wave</strong>
-            <span id="aaLsInfoPill" class="pill ok">STRAFE</span>
+            <div class="aa-pill-group">
+              <span id="aaLsInfoPill" class="pill ok">STRAFE</span>
+            </div>
           </div>
           <canvas id="aaCanvasLs" width="240" height="240"></canvas>
-          <div id="aaLsMeta" class="mono" style="font-size:11px;color:var(--text-muted);">X: 0 • Y: 0 • step: 0</div>
+          <div id="aaLsMeta" class="mono" style="font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums;">X: 0 • Y: 0 • step: 0</div>
         </div>
       </div>
 
@@ -3132,6 +3199,7 @@
       presetThNew: "Preset",
       presetApplied: "Preset \"{name}\" aplicado al Slot {n}.",
       toolsBtn: "Herramientas",
+      toolsBtnTip: "6 herramientas visuales: Lector de Deadzone, Gráfica de Curva, Recoil Polar, Aim Assist / Vortex, Rueda Radial y Comparador.",
       toolsModalTitle: "Herramientas",
       toolsTabDz: "Lector de Deadzone",
       toolsTabCurve: "Gráfica de Curva",
@@ -3384,6 +3452,7 @@
       presetThNew: "Preset",
       presetApplied: "Preset \"{name}\" applied to Slot {n}.",
       toolsBtn: "Tools",
+      toolsBtnTip: "6 visual tools: Deadzone Reader, Curve Graph, Polar Recoil, Aim Assist / Vortex, Radial Wheel and Slot Diff.",
       toolsModalTitle: "Tools",
       toolsTabDz: "Deadzone Reader",
       toolsTabCurve: "Curve Graph",
@@ -3708,7 +3777,9 @@
     document.getElementById("presetSlotLbl").textContent = tr("presetSlotLbl");
     document.getElementById("presetKeepNameLbl").textContent = tr("presetKeepName");
     document.getElementById("presetCancelBtn").textContent = tr("impCancel");
-    document.getElementById("toolsBtn").textContent = tr("toolsBtn");
+    const toolsBtnEl = document.getElementById("toolsBtn");
+    document.getElementById("toolsBtnLabel").textContent = tr("toolsBtn");
+    if (toolsBtnEl) toolsBtnEl.title = tr("toolsBtnTip");
     document.getElementById("toolsModalTitle").textContent = tr("toolsModalTitle");
     document.getElementById("toolsCloseBtn").textContent = tr("impClose");
     document.getElementById("toolsTabDz").textContent = tr("toolsTabDz");
@@ -7457,11 +7528,19 @@
     rsPill.className = !shouldBeActive ? "pill muted" : (toolsState.aaOfTimer > 0 ? "pill warn" : "pill ok");
     rsPill.textContent = adsWindowExpired
       ? "WIN EXP"
-      : `${ENUMS.AA_MODE[mode]}${t8 ? " • 2-STEP" : ""}${t5 < 100 ? ` • ${t5}%` : ""}${toolsState.aaOfTimer > 0 ? " • OF" : ""}${toolsState.aaPauseTimer > 0 && mode === 2 ? " • PAUSE" : ""}`;
+      : `${ENUMS.AA_MODE[mode]}${t8 ? " • 2-STEP" : ""}${t5 < 100 ? ` • ${t5}%` : ""}${toolsState.aaOfTimer > 0 ? " • OF" : ""}`;
+    const rsPausePill = document.getElementById("aaRsPausePill");
+    if (rsPausePill) {
+      const showPauseSlot = mode === 2 && p.aim_assist_vortex_wait > 0 && !adsWindowExpired;
+      const inPause = showPauseSlot && shouldBeActive && toolsState.aaPauseTimer > 0;
+      rsPausePill.className = showPauseSlot
+        ? (inPause ? "pill warn aa-pause-pill" : "pill muted aa-pause-pill idle")
+        : "pill muted aa-pause-pill hidden";
+    }
     const lsPill = document.getElementById("aaLsInfoPill");
     lsPill.className = lsAllowed ? "pill ok" : "pill muted";
     lsPill.textContent = lsAllowed ? ENUMS.AA_SHAPE[p.aa_ls_shape] : `OFF (${(ENUMS.LS_ACT || ["ANY","ADS","A+F","FIRE"])[lsAct]})`;
-    document.getElementById("aaRsMeta").textContent = `R_x: ${radX.toFixed(1)} • R_y: ${radY.toFixed(1)} • gain: ${t5}% • ang: ${toolsState.aaAngle}°`;
+    document.getElementById("aaRsMeta").textContent = `R_x: ${radX.toFixed(1)} • R_y: ${radY.toFixed(1)} • gain: ${t5}% • ang: ${String(toolsState.aaAngle).padStart(3, "0")}°`;
     document.getElementById("aaLsMeta").textContent = `X: ${lsX.toFixed(1)} • Y: ${lsY.toFixed(1)} • ${!p.pa_left_dz ? `DZbp≤${p.pa_physical_dz}%` : `LDZ:${p.pa_left_dz}%`}`;
   }
 
@@ -7894,6 +7973,8 @@
   }
 
   function openToolsModal() {
+    state.toolsSeen = true;
+    document.getElementById("toolsBtn")?.classList.remove("pulse");
     toolsState.open = true;
     updateDzButtons();
     if (toolsState.phase === "idle") dzGuideText.innerHTML = tr("dzIdleHint");
