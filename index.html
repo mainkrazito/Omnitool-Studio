@@ -3632,7 +3632,7 @@
       "m-tools": "Herramientas visuales que calculan ajustes por ti y los aplican al slot que estás editando:\n\n• Lector de Deadzone: mide el drift de tu mando.\n• Gráfica de Curva: ve cómo responde el stick.\n• Recoil Polar: dibuja y prueba el retroceso de cada arma.\n• Aim Assist / Vortex: simula el movimiento del AA.\n• Rueda Radial: revisa los sectores de la rueda de armas.\n• Comparador: muestra diferencias entre dos slots.\n\nNada se guarda en el archivo hasta que pulsas «Aplicar…» y luego exportas.",
       "tool-dz": "Lector de Deadzone: conecta tu mando al PC (USB o Bluetooth) y pulsa un botón para detectarlo; necesita Chrome o Edge.\n\nLa prueba guiada te pide mover los sticks y luego soltarlos para medir el drift real en reposo. Con eso recomienda la deadzone mínima del stick derecho (Deadzone P.) y del izquierdo (Deadzone L.). «Margen» suma un poco de seguridad extra.\n\n«Aplicar al Slot» copia esos valores al slot activo.",
       "tool-curve": "Gráfica de Curva: muestra cómo convierte el script lo que mueves (entrada) en lo que recibe el juego (salida).\n\nRS = curva de Precision Aim · LS = deadzone y curva del stick izquierdo. Compara la línea cardinal con la diagonal de 45°, la curva original y el efecto del Stick Reducer. Pasa el cursor por la gráfica para ver valores exactos; con un mando conectado verás tu stick en vivo.\n\nUsa «Cargar del Slot», ajusta y pulsa «Aplicar curva».",
-      "tool-polar": "Recoil Polar: visualiza y edita los puntos (P1–P5) de una Custom Weapon del motor ADVANCED.\n\nVistas: patrón en pared (lo que verías al disparar), trayectoria y vector que envía el script.\nModos: Ver · Dibujar pared (traza el patrón del arma y se convierte en puntos; con cargador y RPM calcula la duración) · Nodos (arrastra P1..P5).\n\n«Sugerir BASIC AR» propone valores equivalentes para el motor BASIC. «Aplicar arma» guarda la Custom Weapon en el slot.",
+      "tool-polar": "Recoil Polar: visualiza y edita los puntos (P1–P5) de una Custom Weapon del motor ADVANCED.\n\nVistas: patrón en pared (lo que verías al disparar), trayectoria y vector que envía el script.\nModos: Ver · Dibujar pared (traza el patrón del arma y se convierte en puntos; con cargador y RPM calcula la duración; la fuerza final se ajusta con «Escala fuerza» según la sensibilidad de tu juego) · Nodos (arrastra P1..P5).\n\n«Sugerir BASIC AR» propone valores equivalentes para el motor BASIC. «Aplicar arma» guarda la Custom Weapon en el slot.",
       "tool-aa": "Aim Assist / Vortex: simulación animada de lo que hace el Aim Assist sintético en el stick derecho y del strafe / wave del izquierdo.\n\nElige el contexto (HIP, ADS, ADS+FIRE), cuánto mueves el stick (RS %) y si ya estás siguiendo un objetivo (Tracking). «Overaim» muestra un pulso de sobre-apuntado.\n\nAjusta los deslizadores hasta que el movimiento te convenza y pulsa «Aplicar AA».",
       "tool-radial": "Rueda Radial: dibuja la rueda de armas tal como la interpreta el script: cuántos sectores tiene, la tolerancia de ángulo y qué arma cae en cada posición.\n\nLa tabla avisa si dos armas se pisan (CONFLICTO) o si alguna queda sin asignar. Corrige y pulsa «Aplicar Rueda».",
       "tool-diff": "Comparador: pone dos slots lado a lado y lista solo lo que cambia.\n\nB puede ser otro slot de este archivo, los valores de fábrica o un slot de otro par .pvar/.bvar («Cargar B»). Usa «Filtrar» para buscar un ajuste y el botón «A→B» para copiar un valor concreto de A hacia B.",
@@ -3656,7 +3656,7 @@
       "m-tools": "Visual tools that work out settings for you and apply them to the slot you are editing:\n\n• Deadzone Reader: measures your controller's drift.\n• Curve Graph: see how the stick responds.\n• Polar Recoil: draw and test each weapon's recoil.\n• Aim Assist / Vortex: simulates AA motion.\n• Radial Wheel: checks the weapon wheel sectors.\n• Compare: shows differences between two slots.\n\nNothing is written to the files until you press \"Apply…\" and then export.",
       "tool-dz": "Deadzone Reader: connect your controller to the PC (USB or Bluetooth) and press a button so it is detected; requires Chrome or Edge.\n\nThe guided test asks you to move the sticks and then let go to measure real resting drift. From that it recommends the minimum right-stick (Deadzone P.) and left-stick (Deadzone L.) deadzones. \"Margin\" adds a little extra safety.\n\n\"Apply to Slot\" copies those values into the active slot.",
       "tool-curve": "Curve Graph: shows how the script turns what you move (input) into what the game receives (output).\n\nRS = Precision Aim curve · LS = left-stick deadzone and curve. Compare the cardinal line with the 45° diagonal, the original curve and the Stick Reducer effect. Hover the graph for exact values; with a controller connected you'll see your stick live.\n\nUse \"Load from Slot\", tweak and press \"Apply curve\".",
-      "tool-polar": "Polar Recoil: view and edit the points (P1–P5) of an ADVANCED-engine Custom Weapon.\n\nViews: wall pattern (what you'd see when firing), path and vector sent by the script.\nModes: View · Draw wall (trace the weapon's pattern and it becomes points; magazine + RPM computes the duration) · Nodes (drag P1..P5).\n\n\"Suggest BASIC AR\" proposes equivalent values for the BASIC engine. \"Apply weapon\" stores the Custom Weapon in the slot.",
+      "tool-polar": "Polar Recoil: view and edit the points (P1–P5) of an ADVANCED-engine Custom Weapon.\n\nViews: wall pattern (what you'd see when firing), path and vector sent by the script.\nModes: View · Draw wall (trace the weapon's pattern and it becomes points; magazine + RPM computes the duration; final strength is tuned with \"Force scale\" to match your game's sensitivity) · Nodes (drag P1..P5).\n\n\"Suggest BASIC AR\" proposes equivalent values for the BASIC engine. \"Apply weapon\" stores the Custom Weapon in the slot.",
       "tool-aa": "Aim Assist / Vortex: animated simulation of what synthetic Aim Assist does on the right stick, plus left-stick strafe / wave.\n\nPick the context (HIP, ADS, ADS+FIRE), how far you push the stick (RS %) and whether you are already tracking a target. \"Overaim\" shows an overshoot pulse.\n\nAdjust the sliders until the motion looks right and press \"Apply AA\".",
       "tool-radial": "Radial Wheel: draws the weapon wheel the way the script reads it: number of sectors, angle tolerance and which weapon sits at each position.\n\nThe table warns when two weapons overlap (CONFLICT) or one is left unassigned. Fix it and press \"Apply Wheel\".",
       "tool-diff": "Compare: puts two slots side by side and lists only what differs.\n\nB can be another slot of this file, factory defaults or a slot from another .pvar/.bvar pair (\"Load B\"). Use \"Filter\" to find a setting and the \"A→B\" button to copy a single value from A to B.",
@@ -6167,7 +6167,6 @@
     const ry = inPct * 10 * Math.sin(aRad);
     const radMag = Math.hypot(rx, ry);
     const domAxis = Math.max(Math.abs(rx), Math.abs(ry));
-    const useAxial = (mode === 3 || (axialDz > 0 && axialDz >= dzOut));
 
     if (mode === 3) {
       if (domAxis <= dzPhys * 10) return 0;
@@ -8640,7 +8639,7 @@
     const src = state.doc.slots[state.selectedSlot];
     const data = JSON.parse(JSON.stringify(src));
     if (scope === "weapons") { delete data.cfg; delete data.ccMods; delete data.failsafes; delete data.parries; delete data.slideCancelSteps; delete data.turboModes; }
-    else if (scope === "settings") { delete data.customWeapons; delete data.basicAr; }
+    else if (scope === "settings") { for (const k of PRESET_KEEP_KEYS) delete data[k]; }
     const id = `user_${Date.now()}`;
     const list = loadUserPresets();
     list.push({ id, isUser: true, name, scope, variant: state.doc.variant, data });
@@ -8693,7 +8692,6 @@
     const d = state.doc;
     const preset = getAllPresets().find((p) => p.id === presetSelect.value) || GAME_PRESETS[0];
     const targetIdx = clamp(Number(presetTargetSlot.value) || 0, 0, 3);
-    const prevSel = state.selectedSlot;
     state.selectedSlot = targetIdx;
     const slot = d.slots[targetIdx];
     if (preset.isUser && preset.data) {
@@ -8704,13 +8702,15 @@
         next.slotName = presetKeepName.checked ? sanitizeOmniName(preset.name) : keepName;
         d.slots[targetIdx] = next;
       } else if (preset.scope === "weapons") {
-        if (Array.isArray(preset.data.customWeapons)) slot.customWeapons = JSON.parse(JSON.stringify(preset.data.customWeapons));
-        if (Array.isArray(preset.data.basicAr)) slot.basicAr = JSON.parse(JSON.stringify(preset.data.basicAr));
+        for (const k of PRESET_KEEP_KEYS) {
+          if (preset.data[k] !== undefined) slot[k] = JSON.parse(JSON.stringify(preset.data[k]));
+        }
       } else if (preset.scope === "settings") {
         const dummy = { ...JSON.parse(JSON.stringify(slot)), ...JSON.parse(JSON.stringify(preset.data)) };
         const conv = convertSlotVariant(dummy, srcV, d.variant, targetIdx + 1);
-        conv.customWeapons = slot.customWeapons;
-        conv.basicAr = slot.basicAr;
+        for (const k of PRESET_KEEP_KEYS) {
+          if (slot[k] !== undefined) conv[k] = JSON.parse(JSON.stringify(slot[k]));
+        }
         conv.slotName = presetKeepName.checked ? sanitizeOmniName(preset.name) : slot.slotName;
         d.slots[targetIdx] = conv;
       }
@@ -8719,11 +8719,9 @@
       renderAll();
       return;
     }
-    state.selectedSlot = targetIdx;
     const nextSlot = buildGamePresetSlot(preset, slot, d.variant);
     if (presetKeepName.checked && preset.slotName) nextSlot.slotName = sanitizeOmniName(preset.slotName);
     d.slots[targetIdx] = nextSlot;
-    state.selectedSlot = targetIdx;
     setSaveFeedback("ok", tr("presetApplied", { name: preset.name, n: targetIdx + 1 }));
     closePresetModal();
     renderAll();
@@ -8953,14 +8951,14 @@
       lines.push(`  Custom Weapons: ${s.customWeapons.map((w) => `${w.name}(semi=${w.semi},pts=${w.pointsCount},rel=${w.arRelease},off=${w.offX ?? 0}/${w.offY ?? 0})`).join(", ")}`);
       lines.push("");
     }
-    const base = (state.pvarName || `omnitool_${d.variant}`).replace(/\.pvar$/i, "");
+    const base = (state.outName || state.pvarName || `OmniTool_${d.variant}`).replace(/\.(pvar|bvar)$/i, "");
     await saveSingleFile(`${base}_legible.txt`, lines.join("\n"), false, ".txt", "Text Report");
   });
 
   els.exportJsonBtn.addEventListener("click", async () => {
     if (!state.doc) return;
     const d = state.doc;
-    const base = (state.pvarName || `omnitool_${d.variant}`).replace(/\.pvar$/i, "");
+    const base = (state.outName || state.pvarName || `OmniTool_${d.variant}`).replace(/\.(pvar|bvar)$/i, "");
     const jsonStr = JSON.stringify({
       variant: d.variant,
       targetVer: d.targetVer,
