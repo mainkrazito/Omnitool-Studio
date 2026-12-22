@@ -1,6 +1,6 @@
 # OmniTool Studio
 
-Web-based visual profile editor (`.pvar` / `.bvar`) for **OmniTool** Cronus Zen scripts — configure all 4 slots, 10 Custom Weapons (2–5 Point Polar Anti-Recoil), Radial Wheel, Cancel Combos, Vehicle Mode, Precision Aim, Aim Assist, and utilities from your browser.
+Web-based visual profile editor (`.pvar` / `.bvar`) for **OmniTool** Cronus Zen scripts — configure all 4 slots, 10 Custom Weapons (2–5 Point Polar Anti-Recoil), Radial Wheel, Cancel Combos, Vehicle Mode, Precision Aim, Aim Assist, and utilities directly from your browser.
 
 🔗 **Open Web Editor:** [https://mainkrazito.github.io/Omnitool-Studio/](https://mainkrazito.github.io/Omnitool-Studio/)
 
@@ -9,17 +9,29 @@ Web-based visual profile editor (`.pvar` / `.bvar`) for **OmniTool** Cronus Zen 
 ## English
 
 ### Supported Scripts
-- **OmniTool Adaptive Combat Engine v3.5** (PvE / PvP) — supports automatic migration from `v3.0` profiles.
+- **OmniTool Adaptive Combat Engine v3.5** (PvE / PvP) — supports automatic migration from `v3.0` profiles and cross-variant conversion with FPS.
   - GPC Library: [OmniTool Adaptive Combat Engine](https://gpclib.cmindapi.com/gpc-library/14525)
-- **OmniTool FPS Edition v2.0** (lightweight shooter-focused edition without Smart Rapid Fire).
-  - GPC Library: [OmniTool FPS Edition](<FPS-GPC-LIBRARY-LINK>)
+- **OmniTool FPS Edition v2.0** (lightweight shooter-focused edition without Smart Rapid Fire) — supports cross-variant conversion with PVEPVP.
+  - GPC Library: [OmniTool FPS Edition](https://gpclib.cmindapi.com/gpc-library/14669)
   - ⚠️ *Not compatible with legacy `v1.1` `.pvar`/`.bvar` files.*
+
+### Key Features
+- **6 Visual Tools (`Tools`):**
+  - **Deadzone Reader:** live controller drift test via Gamepad API (Chrome / Edge) with recommended RS/LS deadzones.
+  - **Curve Graph:** interactive RS (Precision Aim) and LS response curve preview with live stick overlay.
+  - **Polar Recoil:** visualize, drag nodes, or draw wall patterns for ADVANCED Custom Weapons (plus BASIC AR suggestions).
+  - **Aim Assist / Vortex:** live simulation of RS Polar/Vortex orbits and LS Strafe/Wave (HIP, ADS, ADS+FIRE, Tracking, Overaim).
+  - **Radial Wheel:** interactive weapon-wheel layout editor with drag-and-drop and sector conflict detection.
+  - **Slot Diff:** side-by-side comparison against another slot, factory defaults, or another `.pvar`/`.bvar` backup, with one-click `A→B` copy.
+- **Game & User Presets (`★ Game presets`):** ready-made setups for **COD**, **Destiny 2**, and **Dead Island 2** (preview changes before applying while keeping your weapons intact), plus custom presets saved in your browser with `.json` export/import.
+- **Faster, Safer Editing:** automatic button-conflict detector, Undo/Redo (`Ctrl+Z` / `Ctrl+Y`), search and "Only modified" filter, Xbox/PlayStation button labels, English/Spanish UI, built-in Guide & `?` tooltips, and readable `TXT` / `JSON` export.
 
 ### How to Use
 1. Open **[OmniTool Studio](https://mainkrazito.github.io/Omnitool-Studio/)**.
-2. Load your existing `.pvar` and `.bvar` files exported from **Zen Studio**, or start from a clean **PVEPVP / FPS** template.
-3. Edit your 4 slots, Custom Weapons, Polar AR points, button mappings, and mod settings (including cloning or importing individual slots).
-4. Export your updated `.pvar` and `.bvar` files and import them back into **Zen Studio** on the corresponding script slot.
+2. Keep a backup copy of your original `.pvar` and `.bvar` files exported from **Zen Studio** in another folder.
+3. Load your `.pvar` and `.bvar` files together, or start from a clean **PVEPVP** / **FPS** template.
+4. Edit your 4 slots, Custom Weapons, Polar AR points, button mappings, and mods — or use **★ Game presets**, **Tools**, and single-slot cloning/importing (including cross-variant FPS ↔ PVEPVP).
+5. Export your updated `.pvar` and `.bvar` files and import them back into **Zen Studio** on the corresponding script slot.
 
 ### Privacy & Offline Use
 - Runs **100% locally in your browser** (single HTML file, client-side JavaScript).
@@ -30,17 +42,29 @@ Web-based visual profile editor (`.pvar` / `.bvar`) for **OmniTool** Cronus Zen 
 ## Español
 
 ### Scripts Compatibles
-- **OmniTool Adaptive Combat Engine v3.5** (PvE / PvP) — compatible con migración automática desde perfiles `v3.0`.
+- **OmniTool Adaptive Combat Engine v3.5** (PvE / PvP) — compatible con migración automática desde perfiles `v3.0` y conversión cruzada con FPS.
   - GPC Library: [OmniTool Adaptive Combat Engine](https://gpclib.cmindapi.com/gpc-library/14525)
-- **OmniTool FPS Edition v2.0** (edición ligera enfocada en shooters, sin Smart Rapid Fire).
-  - GPC Library: [OmniTool FPS Edition](<FPS-GPC-LIBRARY-LINK>)
+- **OmniTool FPS Edition v2.0** (edición ligera enfocada en shooters, sin Smart Rapid Fire) — compatible con conversión cruzada con PVEPVP.
+  - GPC Library: [OmniTool FPS Edition](https://gpclib.cmindapi.com/gpc-library/14669)
   - ⚠️ *No compatible con archivos `.pvar`/`.bvar` antiguos de `v1.1`.*
+
+### Funciones Principales
+- **6 Herramientas Visuales (`Herramientas`):**
+  - **Lector de Deadzone:** prueba guiada de drift en vivo vía Gamepad API (Chrome / Edge) con recomendación de deadzone para RS y LS.
+  - **Gráfica de Curva:** vista interactiva de la respuesta del stick RS (Precision Aim) y LS con lectura del mando en vivo.
+  - **Recoil Polar:** visualiza, arrastra nodos o dibuja patrones en pared para Custom Weapons (ADVANCED), con sugerencia para BASIC AR.
+  - **Aim Assist / Vortex:** simulación en vivo de órbitas Polar/Vortex en RS y Strafe/Wave en LS (HIP, ADS, ADS+FIRE, Tracking y Overaim).
+  - **Rueda Radial:** editor visual de sectores de armas con arrastrar y soltar y aviso de conflictos.
+  - **Comparador:** compara un slot contra otro slot, fábrica u otro respaldo `.pvar`/`.bvar`, con copia puntual `A→B`.
+- **Presets de Juego y de Usuario (`★ Presets de juego`):** configuraciones listas para **COD**, **Destiny 2** y **Dead Island 2** (con vista previa de cambios y conservando tus armas), además de presets propios guardados en el navegador con exportar/importar `.json`.
+- **Edición Segura y Rápida:** detector de conflictos de botones, deshacer/rehacer (`Ctrl+Z` / `Ctrl+Y`), búsqueda y filtro de "Solo modificados", etiquetas de botones Xbox/PlayStation, interfaz en Español/Inglés, guía integrada con ayudas `?` y exportación legible a `TXT` / `JSON`.
 
 ### Cómo Usarlo
 1. Abre **[OmniTool Studio](https://mainkrazito.github.io/Omnitool-Studio/)**.
-2. Carga tus archivos `.pvar` y `.bvar` exportados desde **Zen Studio**, o crea una configuración nueva desde una plantilla limpia (**PVEPVP** o **FPS**).
-3. Edita tus 4 slots, Custom Weapons, puntos de AR Polar, botones y ajustes de mods (también puedes clonar o importar slots individuales).
-4. Exporta los nuevos `.pvar` y `.bvar` e impórtalos de vuelta en **Zen Studio** en el slot de tu script.
+2. Guarda una copia de seguridad de tus archivos `.pvar` y `.bvar` originales exportados desde **Zen Studio** en otra carpeta.
+3. Carga juntos tus archivos `.pvar` y `.bvar`, o crea una configuración nueva desde una plantilla limpia (**PVEPVP** o **FPS**).
+4. Edita tus 4 slots, Custom Weapons, puntos de AR Polar, botones y mods — o apóyate en **★ Presets de juego**, **Herramientas** y la clonación/importación de slots individuales (incluso entre FPS ↔ PVEPVP).
+5. Exporta los nuevos `.pvar` y `.bvar` e impórtalos de vuelta en **Zen Studio** en el slot de tu script.
 
 ### Privacidad y Uso Local
 - Funciona **100% local en tu navegador** (un solo archivo HTML con JavaScript del lado del cliente).
