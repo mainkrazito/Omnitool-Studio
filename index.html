@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>OmniTool FPS &amp; PVEPVP — Editor, Migrador y Exportador .PVAR / .BVAR</title>
+<title>OmniTool v3.5 / FPS v2.0 — Editor, Migrador y Exportador .PVAR / .BVAR</title>
 <style>
   :root {
     --bg: #0b0f17;
@@ -1040,7 +1040,7 @@
     <div class="brand">
       <span class="brand-badge">OMNITOOL STUDIO</span>
       <div>
-        <h1 id="hdrTitle">Editor y Migrador .PVAR / .BVAR (FPS &amp; PVEPVP)</h1>
+        <h1 id="hdrTitle">Editor y Migrador .PVAR / .BVAR (v3.5 &amp; FPS v2.0)</h1>
         <small id="hdrSub">Decodifica, edita valores, convierte entre versiones/variantes y exporta binarios listos para Zen Studio</small>
       </div>
     </div>
@@ -1442,16 +1442,16 @@
             <input id="polarScrub" type="range" min="0" max="1000" value="0" style="flex:1;accent-color:var(--accent);" />
             <span class="mono" id="polarTotalLbl" style="min-width:56px;text-align:right;">700 ms</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          <div id="polarMetaGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
             <div class="curve-row">
               <div class="curve-row-head"><strong id="polarPtsLbl">Puntos</strong><span id="polarPtsVal" class="mono">2</span></div>
               <input id="polarPtsRange" type="range" min="2" max="5" value="2" />
             </div>
-            <div class="curve-row">
+            <div id="polarOffXRow" class="curve-row">
               <div class="curve-row-head"><strong id="polarOffXLbl">Offset X</strong><span id="polarOffXVal" class="mono">0</span></div>
               <input id="polarOffXRange" type="range" min="-100" max="100" value="0" />
             </div>
-            <div class="curve-row">
+            <div id="polarOffYRow" class="curve-row">
               <div class="curve-row-head"><strong id="polarOffYLbl">Offset Y</strong><span id="polarOffYVal" class="mono">0</span></div>
               <input id="polarOffYRange" type="range" min="-100" max="100" value="0" />
             </div>
@@ -1463,7 +1463,7 @@
       <div id="polarApplyFlow" class="polar-apply-flow hidden"></div>
 
       <div class="modal-foot">
-        <span id="polarNote" style="font-size:12px;color:var(--text-muted);">Interpolación polar y offsets exactos de OmniTool (rampa 20ms + step según esquema).</span>
+        <span id="polarNote" style="font-size:12px;color:var(--text-muted);">Interpolación polar exacta de OmniTool (rampa 20ms).</span>
         <button id="polarApplyBtn" class="btn btn-success btn-sm" type="button" disabled>Aplicar arma al Slot</button>
       </div>
     </div>
@@ -1656,16 +1656,9 @@
     { id: "fps_379", label: "FPS v379 (sig 176)", variant: "fps", ver: 379, header: 15, spvar32: false, cfgCount: 124, sig: 176, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "fps_380", label: "FPS v380 (sig 177)", variant: "fps", ver: 380, header: 15, spvar32: false, cfgCount: 126, sig: 177, hair1Bit: false, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "fps_381", label: "FPS v381 (sig 178)", variant: "fps", ver: 381, header: 15, spvar32: false, cfgCount: 126, sig: 178, hair1Bit: false, sr1Bit: true, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_382", label: "FPS v382 (sig 179)", variant: "fps", ver: 382, header: 15, spvar32: false, cfgCount: 126, sig: 179, hair1Bit: false, sr1Bit: false, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383", label: "FPS v383 (hdr 16, sig 180)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 126, sig: 180, hair1Bit: false, sr1Bit: false, cc22: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_181", label: "FPS v383 (hdr 16, sig 181)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 181, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 6, hasCwRel: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_182", label: "FPS v383 (hdr 16, sig 182)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 182, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 6, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_183", label: "FPS v383 (hdr 16, sig 183)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 183, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_184", label: "FPS v383 (hdr 16, sig 184)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 184, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_185", label: "FPS v383 (hdr 16, sig 185)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 185, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_186", label: "FPS v383 (hdr 16, sig 186 — Actual)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 186, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadial8: true, hasRadialMru: true, radialMruBits: 24, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_382", label: "FPS v382 (sig 179 — Actual)", variant: "fps", ver: 382, header: 15, spvar32: false, cfgCount: 126, sig: 179, hair1Bit: false, sr1Bit: false, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
 
-    // PVEPVP schemas (NUM_CFG = 161 internal, 157 when noExitStates)
+    // PVEPVP schemas (NUM_CFG = 161 internal, 160 in v388)
     { id: "pve_379", label: "PVEPVP v379 (hdr 15, sig 180)", variant: "pvepvp", ver: 379, header: 15, spvar32: false, cfgCount: 146, sig: 180, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: false, hasCwRel: false, fsCount: 3, fsBitsMax: 63, legacy15: true },
     { id: "pve_381", label: "PVEPVP v381 (hdr 16, sig 182)", variant: "pvepvp", ver: 381, header: 16, spvar32: true, cfgCount: 151, sig: 182, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: false, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "pve_382", label: "PVEPVP v382 (hdr 16, sig 183)", variant: "pvepvp", ver: 382, header: 16, spvar32: true, cfgCount: 155, sig: 183, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
@@ -1674,14 +1667,7 @@
     { id: "pve_385", label: "PVEPVP v385 (hdr 16, sig 186)", variant: "pvepvp", ver: 385, header: 16, spvar32: true, cfgCount: 158, sig: 186, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "pve_386", label: "PVEPVP v386 (hdr 16, sig 187)", variant: "pvepvp", ver: 386, header: 16, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: true, cc22: false, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "pve_387", label: "PVEPVP v387 (hdr 17, sig 187)", variant: "pvepvp", ver: 387, header: 17, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: true, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_388", label: "PVEPVP v388 (hdr 18, sig 187)", variant: "pvepvp", ver: 388, header: 18, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: false, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389", label: "PVEPVP v389 (hdr 19, sig 188)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 160, sig: 188, hair1Bit: false, sr1Bit: false, cc22: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_189", label: "PVEPVP v389 (hdr 19, sig 189)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 189, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 6, hasCwRel: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_190", label: "PVEPVP v389 (hdr 19, sig 190)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 190, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 6, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_191", label: "PVEPVP v389 (hdr 19, sig 191)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 191, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_192", label: "PVEPVP v389 (hdr 19, sig 192)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 192, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_193", label: "PVEPVP v389 (hdr 19, sig 193)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 193, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_194", label: "PVEPVP v389 (hdr 19, sig 194 — Actual)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 194, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadial8: true, hasRadialMru: true, radialMruBits: 24, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false }
+    { id: "pve_388", label: "PVEPVP v388 (hdr 18, sig 187 — Actual)", variant: "pvepvp", ver: 388, header: 18, spvar32: true, cfgCount: 160, sig: 187, hair1Bit: false, sr1Bit: false, cc22: true, hasRadial: true, hasCwRel: true, fsCount: 4, fsBitsMax: 127, legacy15: false }
   ];
 
   // FPS CFG_META (54 entradas, indices 0..53): [min, max, def, key, label, unit]
@@ -1690,10 +1676,10 @@
     [10, 200, 40, "rapid_fire_speed", "Rapid Fire Hold", "ms"],
     [10, 200, 40, "rapid_fire_rest", "Rapid Fire Rest", "ms"],
     [0, 100, 0, "ar_hip_mult", "Hipfire AR %", "%"],
-    [100, 500, 180, "ar_release", "AR Release", "ms"],
+    [100, 500, 240, "ar_release", "AR Release", "ms"],
     [1, 100, 100, "ar_yguard_radius", "Omni-Guard Radius", "%"],
     [1, 100, 100, "ar_yguard_power", "Omni-Guard Power", "%"],
-    [0, 1000, 40, "s_weapon_view_time", "Weapon Sync View Time", "ms"],
+    [0, 1000, 300, "s_weapon_view_time", "Weapon Sync View Time", "ms"],
     [100, 500, 170, "ads_abuse_hold_time", "ADS Abuse Hold Time", "ms"],
     [10, 50, 30, "ads_abuse_activation_zone", "ADS Abuse Activation Zone", "%"],
     [50, 95, 95, "ads_abuse_maintenance_zone", "ADS Abuse Maintenance Zone", "%"],
@@ -1926,8 +1912,8 @@
       name: "COD",
       slotName: "COD",
       variant: "pvepvp",
-      noteEs: "Configuración basada en las opciones de fábrica, con Aim Assist activo al apuntar y disparar.\n• Slide Cancel omnidireccional: al deslizarte con B / Círculo, cancela el deslizamiento solo.\n• Mantén LT / L2 y toca RS / R3: hace ping sin que salga el melee.\n• Mantén LS / L3: hace el mod YY (doble toque de Y / Triángulo).\n• Protege letales y el cambio de arma al mantener; vibración apagada.\n• Recoil sin ajustar: ajústalo con el offset (VIEW + mantener RB / SHARE + mantener R1) o elige un preset de arma (VIEW + tocar RB / SHARE + tocar R1).",
-      noteEn: "Configuration based on factory options, with Aim Assist active while aiming and firing.\n• Omnidirectional Slide Cancel: when you slide with B / Circle, the slide is canceled automatically.\n• Hold LT / L2 and tap RS / R3: pings without triggering melee.\n• Hold LS / L3: performs the YY mod (double tap of Y / Triangle).\n• Protects lethals and hold-to-swap; rumble off.\n• Recoil not tuned: adjust it with the offset (VIEW + hold RB / SHARE + hold R1) or pick a weapon preset (VIEW + tap RB / SHARE + tap R1).",
+      noteEs: "Configuración basada en las opciones de fábrica, con Aim Assist activo al apuntar y disparar.\n• Slide Cancel omnidireccional: al deslizarte con B / Círculo, cancela el deslizamiento solo.\n• Mantén LT / L2 y toca RS / R3: hace ping sin que salga el melee.\n• Mantén LS / L3: hace el mod YY (doble toque de Y / Triángulo).\n• Protege letales y el cambio de arma al mantener; vibración apagada.\n• Recoil sin ajustar: ajústalo en vivo con Quick AR Edit (VIEW + RB / SHARE + R1), cambia de arma asignada con Quick Re-Arm (VIEW + RT / SHARE + R2) o dibuja el patrón en Recoil Polar.",
+      noteEn: "Configuration based on factory options, with Aim Assist active while aiming and firing.\n• Omnidirectional Slide Cancel: when you slide with B / Circle, the slide is canceled automatically.\n• Hold LT / L2 and tap RS / R3: pings without triggering melee.\n• Hold LS / L3: performs the YY mod (double tap of Y / Triangle).\n• Protects lethals and hold-to-swap; rumble off.\n• Recoil not tuned: adjust it live with Quick AR Edit (VIEW + RB / SHARE + R1), switch assigned weapon with Quick Re-Arm (VIEW + RT / SHARE + R2), or draw the pattern in Polar Recoil.",
       cfg: {
         s_weapon_view_time: 0, pa_zone1_end: 90, rumble_reduce_intensity: 100,
         aa_hip_radius: 0, aa_ads_radius: 0, aa_ads_fire_radius: 8, aa_track_threshold: 28, aa_morphing: 98,
@@ -1949,8 +1935,8 @@
       name: "Destiny 2",
       slotName: "DESTINY2",
       variant: "pvepvp",
-      noteEs: "Configuración basada en las opciones de fábrica, con Aim Assist activo al apuntar y disparar.\n• Sincroniza el perfil con el arma equipada; al soltar el arma pesada vuelve al arma 1.\n• Recoil sin ajustar: ajústalo con el offset (VIEW + mantener RB / SHARE + mantener R1) o elige un preset de arma (VIEW + tocar RB / SHARE + tocar R1).",
-      noteEn: "Configuration based on factory options, with Aim Assist active while aiming and firing.\n• Syncs the profile with the equipped weapon; after the heavy weapon it returns to weapon 1.\n• Recoil not tuned: adjust it with the offset (VIEW + hold RB / SHARE + hold R1) or pick a weapon preset (VIEW + tap RB / SHARE + tap R1).",
+      noteEs: "Configuración basada en las opciones de fábrica, con Aim Assist activo al apuntar y disparar.\n• Sincroniza el perfil con el arma equipada; al soltar el arma pesada vuelve al arma 1.\n• Recoil sin ajustar: ajústalo en vivo con Quick AR Edit (VIEW + RB / SHARE + R1), cambia de arma asignada con Quick Re-Arm (VIEW + RT / SHARE + R2) o dibuja el patrón en Recoil Polar.",
+      noteEn: "Configuration based on factory options, with Aim Assist active while aiming and firing.\n• Syncs the profile with the equipped weapon; after the heavy weapon it returns to weapon 1.\n• Recoil not tuned: adjust it live with Quick AR Edit (VIEW + RB / SHARE + R1), switch assigned weapon with Quick Re-Arm (VIEW + RT / SHARE + R2), or draw the pattern in Polar Recoil.",
       cfg: {
         s_weapon_view_time: 0, aa_hip_radius: 0, aa_ads_radius: 0, aa_ads_fire_radius: 18, aa_track_threshold: 30,
         aim_assist_ls_size: 12, aim_assist_ls_speed: 95, bs_threshold: 70, bs_power: 5, aa_ls_activation: 3,
@@ -2022,6 +2008,7 @@
     for (const [k, v] of Object.entries(preset.slot || {})) base[k] = presetMerge(base[k], v);
     if (preset.holsterBtn !== undefined) base.holsterBtn = clamp(preset.holsterBtn, 0, 16);
     if (preset.holsterDraw !== undefined) base.holsterDraw = clamp(preset.holsterDraw, 0, 3);
+    if (preset.vehExitNoMru !== undefined) base.vehExitNoMru = preset.vehExitNoMru ? 1 : 0;
     if (Array.isArray(preset.failsafes)) {
       for (const fsp of preset.failsafes) {
         if (!base.failsafes[fsp.index]) continue;
@@ -2129,7 +2116,7 @@
         name: `WEAPON ${String.fromCharCode(65 + i)}`,
         semi: 0,
         pointsCount: 2,
-        arRelease: 180,
+        arRelease: 240,
         offX: 0,
         offY: 0,
         points: pts
@@ -2166,7 +2153,7 @@
       slotIndex,
       slotName: `SLOT ${slotIndex}`,
       valid: true,
-      header: variant === "pvepvp" ? 19 : 16,
+      header: getLatestSchema(variant).header,
       actualSig: null,
       expectedSig: null,
       cfgStored: new Array(t.numCfg).fill(true),
@@ -2188,6 +2175,7 @@
       adsAltTime: ADS_ALT_TIME_INF,
       radialAngles: [24, 24, 24, 24, 24, 24, 24, 24],
       radialMruIgn: 0,
+      vehExitNoMru: 0,
       holsterBtn: 0,
       holsterDraw: 0,
       asArc: { active: false, line: false, base: 0, span: 0 }
@@ -2233,6 +2221,7 @@
     if (wasLegacy6 && typeof slot.radialMruIgn === "number") {
       slot.radialMruIgn = unpackRadialMruTo24(slot.radialMruIgn, 18);
     }
+    slot.vehExitNoMru = slot.vehExitNoMru ? 1 : 0;
     return slot;
   }
 
@@ -2716,7 +2705,9 @@
 
     const actualSig = r.bpR(0, 255);
     const radialMruBits = schema.radialMruBits || 6;
-    const radialMruIgn = schema.hasRadialMru ? unpackRadialMruTo24(r.polarPackRead(radialMruBits), radialMruBits) : 0;
+    const rawRadialMru = schema.hasRadialMru ? r.polarPackRead(radialMruBits) : 0;
+    const radialMruIgn = schema.hasRadialMru ? unpackRadialMruTo24(rawRadialMru, radialMruBits) : 0;
+    const vehExitNoMru = (schema.hasRadialMru && radialMruBits >= 25) ? ((rawRadialMru >>> 24) & 1) : 0;
     const unpackArc10 = (raw) => {
       if (raw > 972 && raw <= 1008) return { active: true, line: true, base: (raw - 973) * 10, span: 0 };
       if (raw > 0 && raw <= 972) {
@@ -2819,6 +2810,7 @@
       adsAltTime,
       radialAngles,
       radialMruIgn,
+      vehExitNoMru,
       holsterBtn,
       holsterDraw,
       asArc
@@ -3289,7 +3281,9 @@
       if (schema.hasRadialMru) {
         const radialMruBits = schema.radialMruBits || 6;
         const radialMruMask = (1 << radialMruBits) - 1;
-        w.polarPackWrite(packRadialMruFrom24(slot.radialMruIgn ?? 0, radialMruBits) & radialMruMask, radialMruBits);
+        let packedMru = packRadialMruFrom24(slot.radialMruIgn ?? 0, radialMruBits);
+        if (radialMruBits >= 25 && slot.vehExitNoMru) packedMru |= (1 << 24);
+        w.polarPackWrite(packedMru & radialMruMask, radialMruBits);
       }
       const packArc10 = (baseDeg, spanDeg, isLine) => {
         const baseH = clamp(Math.round(clamp(baseDeg ?? 0, 0, 358) / 2), 0, 179);
@@ -3402,8 +3396,8 @@
       askOverwrite: "Ya existe en la carpeta \"{folder}\":\n{files}\n\n¿Reemplazar?",
       saveCancelled: "No se guardó nada.",
       dzNeedMeasure: "Mide primero tu control",
-      docTitle: "OmniTool FPS & PVEPVP — Editor, Migrador y Exportador .PVAR / .BVAR",
-      hdrTitle: "Editor y Migrador .PVAR / .BVAR (FPS & PVEPVP)",
+      docTitle: "OmniTool v3.5 / FPS v2.0 — Editor, Migrador y Exportador .PVAR / .BVAR",
+      hdrTitle: "Editor y Migrador .PVAR / .BVAR (v3.5 & FPS v2.0)",
       hdrSub: "Decodifica, edita valores, convierte entre versiones/variantes y exporta binarios listos para Zen Studio",
       lblLang: "Idioma",
       lblBtnPlat: "Botones",
@@ -3494,6 +3488,7 @@
       cardUtils: "Movimiento, Defensa y Utilidades",
       secTurbo: "Turbo (14 botones)",
       secVehicle: "Vehicle Mode",
+      vehExitMruLbl: "Salida vehículo (RB)",
       secFailsafes: "Failsafes",
       cardTurboFs: "Turbo & Failsafes",
       cardRaw: "Inspector Crudo (SPVAR & BVAR en tiempo real)",
@@ -3692,8 +3687,8 @@
       askOverwrite: "Already in folder \"{folder}\":\n{files}\n\nReplace?",
       saveCancelled: "Nothing was saved.",
       dzNeedMeasure: "Measure your controller first",
-      docTitle: "OmniTool FPS & PVEPVP — .PVAR / .BVAR Editor, Migrator & Exporter",
-      hdrTitle: ".PVAR / .BVAR Editor & Migrator (FPS & PVEPVP)",
+      docTitle: "OmniTool v3.5 / FPS v2.0 — .PVAR / .BVAR Editor, Migrator & Exporter",
+      hdrTitle: ".PVAR / .BVAR Editor & Migrator (v3.5 & FPS v2.0)",
       hdrSub: "Decode, edit values, convert across versions/variants, and export binaries ready for Zen Studio",
       lblLang: "Language",
       lblBtnPlat: "Buttons",
@@ -3784,6 +3779,7 @@
       cardUtils: "Movement, Defense & Utilities",
       secTurbo: "Turbo (14 buttons)",
       secVehicle: "Vehicle Mode",
+      vehExitMruLbl: "Vehicle Exit (RB)",
       secFailsafes: "Failsafes",
       cardTurboFs: "Turbo & Failsafes",
       cardRaw: "Raw Inspector (Live SPVAR & BVAR)",
@@ -4024,15 +4020,15 @@
   const SECTION_HELP = {
     es: {
       "export": "Panel general del respaldo: variante (FPS / PVEPVP), esquema destino para migrar entre versiones, slot activo y exportación.\n\n«Round-trip binario OK» confirma que lo exportado se vuelve a leer idéntico. «Máx. bits/slot» indica cuánto espacio de memoria usa el slot más lleno.\n\nPara la versión más reciente del script elige el esquema «Actual» (FPS v{fpsVer} sig {fpsSig} / PVEPVP v{pveVer} sig {pveSig}).",
-      "ar-adv": "Motor ADVANCED (polar): hasta 10 Custom Weapons (A–J) con 2–5 puntos de ángulo y magnitud.\n\nBrújula de ángulos: 0° = arriba · 90° = derecha · 180° = abajo · 270° = izquierda. Para compensar retroceso vertical puro usa 180°.\n\nCada arma guarda su AR Release, Force Semi y Offset, y se asigna a Default, W1–W4, Pesada o a la Radial Wheel.",
+      "ar-adv": "Motor ADVANCED (polar): hasta 10 Custom Weapons (A–J) con 2–5 puntos de ángulo y magnitud.\n\nBrújula de ángulos: 0° = arriba · 90° = derecha · 180° = abajo · 270° = izquierda. Para compensar retroceso vertical puro usa 180°.\n\nCada arma guarda su AR Release y Force Semi, y se asigna a Default, W1–W4, Pesada o a la Radial Wheel.",
       "ar-basic": "Motor BASIC (cartesiano por fases): perfiles Default, W1–W4 y Pesada con fuerza inicial, KICK, DECAY y SUSTAIN.\n\nAquí también están la cadencia del Rapid Fire (Hold / Rest), Hipfire AR %, AR Release global (bajo = AR firme, alto = flicks libres) y Omni-Guard, que limita tu propio stick en ADS + disparo.",
       "smart-rf": "Solo PVEPVP. Rapid Fire inteligente que detecta armas semiautomáticas por la vibración del mando, con sus umbrales, ventanas y filtros de rumble.\n\nIncluye los perfiles Progressive AR (normal y semi) que se aplican según el tipo de arma detectado.",
       "aa": "Aim Assist sintético: añade un pequeño movimiento al stick derecho para activar la asistencia de apuntado del juego.\n\nPOLAR = círculo continuo · VORTEX = giros con micro-tirones.\n\nRadios separados para cadera, ADS y ADS + disparo, más radios de Tracking para cuando ya sigues a un objetivo.",
       "pa": "Precision Aim rehace la respuesta del stick derecho (curvas EXP / LINEAR y zonas muertas) para quitar recorrido muerto y afinar los micro-ajustes.\n\nModos: OFF · ADS (solo apuntando) · ON (siempre) · CLASSIC (para juegos con zona muerta cuadrada por eje).",
       "ads-auto": "ADS Abuse: apunta y desapunta muy rápido para aprovechar el aim assist.\nAutorun: corre automáticamente (TOGGLE / HOLD / SPAM).\nHair Triggers: gatillos que responden con poco recorrido.\nQuick-Loot: mantén X y luego RT para recoger todo.",
-      "sync-def": "Weapon Sync detecta qué arma tienes en la mano y cambia su perfil de AR y Force Semi (el LED cambia de color por arma).\n\nDefine Buttons le dice al script qué botón del juego es ADS, disparo, cambio de arma, etc.\n\nRemapper intercambia botones. Ojo: con algún botón remapeado el slot queda con 2 CC ARC y se descarta el ARC del Anti-Stun.",
-      "cc": "Cancel Combos: hasta 4 módulos de 4 pasos cada uno para cancelar animaciones con timing exacto.\n\nCada paso puede pulsar botones, llamar a otro CC, hacer STUN (giro de stick) o HOOK (fuente de rumble: AB / A / B / ALL).\nModos: ON (mientras mantienes) · TOGGLE · ONCE (1 pasada sin bucle; al soltar se corta salvo con ForceRun). CC Override apaga los demás combos al activarse.",
-      "utils": "Utilidades: Slide Cancel, Parry universal, Easy Ulti, Auto-Ping, Anti-Stun, Rumble Reducer y Stick Reducer.\n\nAnti-Stun gira el stick para salir de aturdimientos. El Anti-Stun de aquí y los pasos STUN de los Cancel Combos funcionan por separado (cada uno con su ARC, velocidad y sentido); si mueven el mismo stick, gana el del CC.",
+      "sync-def": "Weapon Sync detecta qué arma tienes en la mano y cambia su perfil de AR y Force Semi (el LED cambia de color por arma).\n\nDefine Buttons le dice al script qué botón del juego es ADS, disparo, cambio de arma, etc.\n\nRemapper intercambia botones físicos.",
+      "cc": "Cancel Combos: hasta 4 módulos de 4 pasos cada uno para cancelar animaciones con timing exacto.\n\nCada paso puede pulsar botones, llamar a otro CC o ejecutar ANTI-STUN (giro de stick).\nModos: ON (mientras mantienes) · TOGGLE · ONCE (1 pasada sin bucle; al soltar se corta salvo con ForceRun). CC Override apaga los demás combos al activarse.",
+      "utils": "Utilidades: Slide Cancel, Parry universal, Easy Ulti, Auto-Ping, Anti-Stun, Rumble Reducer y Stick Reducer.\n\nAnti-Stun gira el stick para salir de aturdimientos.",
       "turbo-fs": "Turbo por botón: da 1 o 2 toques y mantén para activarlo; sin afectar el uso normal del botón.\n\nVehículo: gas / freno máximo y botón de cruise.\n\nFailsafes: botones de pánico que apagan todos los mods al instante y te dejan en un estado seguro.",
       "raw": "Vista técnica de los valores crudos SPVAR / BVAR que se escribirán en el archivo. Sirve para depurar o comparar; no necesitas tocarla para editar.",
       "m-tools": "Herramientas visuales que calculan ajustes por ti y los aplican al slot que estás editando:\n\n• Lector de Deadzone: mide el drift de tu mando.\n• Gráfica de Curva: ve cómo responde el stick.\n• Recoil Polar: dibuja y prueba el retroceso de cada arma.\n• Aim Assist / Vortex: simula el movimiento del AA.\n• Rueda Radial: revisa los sectores de la rueda de armas.\n• Comparador: muestra diferencias entre dos slots.\n\nNada se guarda en el archivo hasta que pulsas «Aplicar…» y luego exportas.",
@@ -4048,15 +4044,15 @@
     },
     en: {
       "export": "Backup overview: variant (FPS / PVEPVP), target schema for migrating between versions, active slot and export.\n\n\"Binary round-trip OK\" confirms the exported files read back identically. \"Max bits/slot\" shows how much memory the fullest slot uses.\n\nFor the latest script version pick the \"Actual\" schema (FPS v{fpsVer} sig {fpsSig} / PVEPVP v{pveVer} sig {pveSig}).",
-      "ar-adv": "ADVANCED engine (polar): up to 10 Custom Weapons (A–J) with 2–5 angle/magnitude points.\n\nAngle compass: 0° = up · 90° = right · 180° = down · 270° = left. Use 180° to counter pure vertical recoil.\n\nEach weapon keeps its own AR Release, Force Semi and Offset, and is assigned to Default, W1–W4, Heavy or the Radial Wheel.",
+      "ar-adv": "ADVANCED engine (polar): up to 10 Custom Weapons (A–J) with 2–5 angle/magnitude points.\n\nAngle compass: 0° = up · 90° = right · 180° = down · 270° = left. Use 180° to counter pure vertical recoil.\n\nEach weapon keeps its own AR Release and Force Semi, and is assigned to Default, W1–W4, Heavy or the Radial Wheel.",
       "ar-basic": "BASIC engine (phased cartesian): Default, W1–W4 and Heavy profiles with initial strength, KICK, DECAY and SUSTAIN.\n\nAlso holds Rapid Fire cadence (Hold / Rest), Hipfire AR %, global AR Release (low = firm AR, high = free flicks) and Omni-Guard, which limits your own stick during ADS + fire.",
       "smart-rf": "PVEPVP only. Smart Rapid Fire that detects semi-auto weapons from controller rumble, with its thresholds, windows and rumble filters.\n\nIncludes the Progressive AR profiles (normal and semi) applied by detected weapon type.",
       "aa": "Synthetic Aim Assist: adds a small motion to the right stick to trigger the game's aim assistance.\n\nPOLAR = continuous circle · VORTEX = spins with micro-jerks.\n\nSeparate radii for hipfire, ADS and ADS + fire, plus Tracking radii for when you are already following a target.",
       "pa": "Precision Aim reshapes right-stick response (EXP / LINEAR curves and deadzones) to remove dead travel and refine micro-adjustments.\n\nModes: OFF · ADS (only while aiming) · ON (always) · CLASSIC (for games with a square per-axis deadzone).",
       "ads-auto": "ADS Abuse: aims in and out very fast to exploit aim assist.\nAutorun: automatic sprint (TOGGLE / HOLD / SPAM).\nHair Triggers: triggers that fire with minimal travel.\nQuick-Loot: hold X then RT to pick up everything.",
-      "sync-def": "Weapon Sync tracks which weapon is in your hands and switches its AR and Force Semi profile (LED color per weapon).\n\nDefine Buttons tells the script which game button is ADS, fire, weapon swap, etc.\n\nRemapper swaps buttons. Note: with any button remapped the slot keeps only 2 CC ARCs and the Anti-Stun ARC is dropped.",
-      "cc": "Cancel Combos: up to 4 modules of 4 steps each for frame-accurate animation canceling.\n\nEach step can press buttons, call another CC, run a STUN (stick spin) or a HOOK (rumble source: AB / A / B / ALL).\nModes: ON (while held) · TOGGLE · ONCE (1 pass, no loop; stops on release unless ForceRun is ON). CC Override stops other combos when one starts.",
-      "utils": "Utilities: Slide Cancel, universal Parry, Easy Ulti, Auto-Ping, Anti-Stun, Rumble Reducer and Stick Reducer.\n\nAnti-Stun spins the stick to break stuns. This Anti-Stun and Cancel Combo STUN steps run independently (each with its own ARC, speed and direction); if both drive the same stick, the CC wins.",
+      "sync-def": "Weapon Sync tracks which weapon is in your hands and switches its AR and Force Semi profile (LED color per weapon).\n\nDefine Buttons tells the script which game button is ADS, fire, weapon swap, etc.\n\nRemapper swaps physical buttons.",
+      "cc": "Cancel Combos: up to 4 modules of 4 steps each for frame-accurate animation canceling.\n\nEach step can press buttons, call another CC, or run ANTI-STUN (stick spin).\nModes: ON (while held) · TOGGLE · ONCE (1 pass, no loop; stops on release unless ForceRun is ON). CC Override stops other combos when one starts.",
+      "utils": "Utilities: Slide Cancel, universal Parry, Easy Ulti, Auto-Ping, Anti-Stun, Rumble Reducer and Stick Reducer.\n\nAnti-Stun spins the stick to break stuns.",
       "turbo-fs": "Per-button Turbo: tap 1 or 2 times then hold to activate it, without affecting normal use of the button.\n\nVehicle: max gas / brake and cruise button.\n\nFailsafes: panic buttons that stop every mod instantly and leave you in a safe state.",
       "raw": "Technical view of the raw SPVAR / BVAR values that will be written to the files. Useful for debugging or comparing; you don't need it to edit.",
       "m-tools": "Visual tools that work out settings for you and apply them to the slot you are editing:\n\n• Deadzone Reader: measures your controller's drift.\n• Curve Graph: see how the stick responds.\n• Polar Recoil: draw and test each weapon's recoil.\n• Aim Assist / Vortex: simulates AA motion.\n• Radial Wheel: checks the weapon wheel sectors.\n• Compare: shows differences between two slots.\n\nNothing is written to the files until you press \"Apply…\" and then export.",
@@ -4536,7 +4532,7 @@
       d.targetSig = sc.sig;
       d.targetHeader = sc.header;
       const adsModeIdx = findCfgIdxByKey(d.variant, "ads_abuse_mode");
-      const maxCcAct = sc.cc25 ? 24 : (sc.cc24 ? 23 : (sc.cc22 ? 20 : 16));
+      const maxCcAct = sc.cc25 ? 24 : (sc.cc24 ? 23 : (sc.cc22 ? 21 : 16));
       for (const sl of d.slots) {
         if (sc.noAdsDyn && sl.cfg[adsModeIdx] === 2) sl.cfg[adsModeIdx] = 0;
         for (const cc of sl.ccMods) for (const st of cc.steps) {
@@ -4577,7 +4573,7 @@
         d.targetSig = latestSchema.sig;
         d.targetHeader = latestSchema.header;
         const adsModeIdx = findCfgIdxByKey(d.variant, "ads_abuse_mode");
-        const maxCcAct = latestSchema.cc25 ? 24 : (latestSchema.cc24 ? 23 : (latestSchema.cc22 ? 20 : 16));
+        const maxCcAct = latestSchema.cc25 ? 24 : (latestSchema.cc24 ? 23 : (latestSchema.cc22 ? 21 : 16));
         for (const sl of d.slots) {
           if (latestSchema.noAdsDyn && sl.cfg[adsModeIdx] === 2) sl.cfg[adsModeIdx] = 0;
           for (const cc of sl.ccMods) for (const st of cc.steps) {
@@ -4761,8 +4757,9 @@
       add(b15("swap_btn_idx"), "SWAP", "Primary swap");
       if (v === "pvepvp" && cfgVal("swap_btn_2_idx") > 0) add(cfgVal("swap_btn_2_idx"), "SWAP 2", "Secondary swap");
     }
+    const sc = doc ? SCHEMAS.find((s) => s.id === doc.targetSchemaId) : null;
     if (cfgVal("s_radial_mode") > 0 && cfgVal("s_radial_btn") > 0) add(cfgVal("s_radial_btn"), "RADIAL", "Hold/wheel");
-    if ((slot.holsterBtn ?? 0) > 0) add(slot.holsterBtn, "HOLSTER", "SPVAR_63");
+    if (sc?.hasHolster && (slot.holsterBtn ?? 0) > 0) add(slot.holsterBtn, "HOLSTER", "SPVAR_63");
     if (cfgVal("s_radial_mode") === 0 && cfgVal("heavy_btn_idx") > 0) {
       add(cfgVal("heavy_btn_idx"), "HEAVY", cfgVal("s_heavy_mode") ? "DBL TAP" : "HOLD >300ms");
     }
@@ -5117,10 +5114,12 @@
   function renderSlotEditor(slot) {
     const v = state.doc.variant;
     const t = getTables(v);
+    const activeSc = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
+    const maxCfgCount = activeSc?.cfgCount ?? t.numCfg;
     const k = (key) => findCfgIdxByKey(v, key);
     const kvs = (keys) => keys.map((key) => {
       const idx = k(key);
-      return idx >= 0 ? cfgControlHtml(slot, idx) : "";
+      return (idx >= 0 && idx < maxCfgCount) ? cfgControlHtml(slot, idx) : "";
     }).join("");
 
     const q = els.searchInput.value.trim().toLowerCase();
@@ -5148,14 +5147,16 @@
       for (let r = 0; r < 24; r++) radialChoices.push(slotsMode > 0 ? tr("sectorFmt", { n: r + 1 }) : `${r * 15}°`);
 
       const targetSc = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
+      const showRadMru = !!targetSc?.hasRadialMru;
       const showRadAutoDraw = (targetSc?.radialMruBits ?? 0) >= 18;
+      const showCwOffset = !!targetSc?.hasCwOffset;
       const radMaxSlots = targetSc?.hasRadial8 ? 8 : 6;
       let assignRows = "";
       for (let i = 0; i <= radMaxSlots; i++) {
         const cwIdx = slot.cwAssign[i] ?? i;
         const noMru = i >= 1 ? (((slot.radialMruIgn ?? 0) >> (i - 1)) & 1) : 0;
         const autoDraw = i >= 1 ? (((slot.radialMruIgn ?? 0) >> (8 + ((i - 1) << 1))) & 3) : 0;
-        const mod = cwIdx !== i || (i >= 1 && (slot.radialAngles[i - 1] !== RADIAL_UNSET || noMru || (showRadAutoDraw && autoDraw !== 0)));
+        const mod = cwIdx !== i || (i >= 1 && (slot.radialAngles[i - 1] !== RADIAL_UNSET || (showRadMru && noMru) || (showRadAutoDraw && autoDraw !== 0)));
         if ((onlyMod && !mod) || !matchText(`${CW_ASSIGN_LABELS[i]} ${slot.customWeapons[cwIdx].name}`)) continue;
         const cwSel = `<select data-cwassign="${i}">${slot.customWeapons.map((cw, idx) => `<option value="${idx}"${idx === cwIdx ? " selected" : ""}>#${idx + 1} ${escHtml(cw.name)}</option>`).join("")}</select>`;
         const radCount = slotsMode > 0 ? (RADIAL_SLOT_CNT[slotsMode] || 24) : 24;
@@ -5165,9 +5166,11 @@
               return `<option value="${val}"${val === slot.radialAngles[i - 1] ? " selected" : ""}>${lbl}</option>`;
             }).join("")}</select>`
           : "—";
-        const noMruCell = i >= 1
-          ? `<label style="font-size:11.5px;cursor:pointer;"><input type="checkbox" data-radmru="${i - 1}" ${noMru ? "checked" : ""} /> NO MRU</label>`
-          : "—";
+        const noMruCell = showRadMru
+          ? (i >= 1
+            ? `<td><label style="font-size:11.5px;cursor:pointer;"><input type="checkbox" data-radmru="${i - 1}" ${noMru ? "checked" : ""} /> NO MRU</label></td>`
+            : "<td>—</td>")
+          : "";
         const autoDrawCell = showRadAutoDraw
           ? (i >= 1 ? `<td>${selectHtml(`data-raddraw="${i - 1}"`, ENUMS.HOLSTER_DRAW, autoDraw)}</td>` : "<td>—</td>")
           : "";
@@ -5175,7 +5178,7 @@
           <td><strong>${CW_ASSIGN_LABELS[i]}</strong></td>
           <td>${cwSel}</td>
           <td>${radSel}</td>
-          <td>${noMruCell}</td>
+          ${noMruCell}
           ${autoDrawCell}
         </tr>`;
       }
@@ -5183,7 +5186,7 @@
         html += `<div class="sub-section">
           <div class="sub-title">${escHtml(tr("secAssignRadial"))}</div>
           <div class="table-wrap"><table>
-            <thead><tr><th>${escHtml(tr("thGameProfile"))}</th><th>${escHtml(tr("thCustomWeapon"))}</th><th>${escHtml(tr("thRadial"))}</th><th>NO MRU</th>${showRadAutoDraw ? "<th>AUTO-DRAW</th>" : ""}</tr></thead>
+            <thead><tr><th>${escHtml(tr("thGameProfile"))}</th><th>${escHtml(tr("thCustomWeapon"))}</th><th>${escHtml(tr("thRadial"))}</th>${showRadMru ? "<th>NO MRU</th>" : ""}${showRadAutoDraw ? "<th>AUTO-DRAW</th>" : ""}</tr></thead>
             <tbody>${assignRows}</tbody>
           </table></div>
         </div>`;
@@ -5196,7 +5199,7 @@
         const offX = cw.offX ?? 0;
         const offY = cw.offY ?? 0;
         const isDefPts = cw.points.every((p, idx) => p.angle === 180 && p.mag === (idx === 0 ? 30 : 29) && p.time === (idx === 0 ? 400 : 300));
-        const isMod = cw.name !== `WEAPON ${String.fromCharCode(65 + cw.index)}` || cw.semi !== 0 || cw.pointsCount !== 2 || cw.arRelease !== 180 || offX !== 0 || offY !== 0 || !isDefPts;
+        const isMod = cw.name !== `WEAPON ${String.fromCharCode(65 + cw.index)}` || cw.semi !== 0 || cw.pointsCount !== 2 || cw.arRelease !== 240 || (showCwOffset && (offX !== 0 || offY !== 0)) || !isDefPts;
         if ((onlyMod && !isMod) || !matchText(`${cw.name} ${ENUMS.SEMI_MODE[cw.semi]}`)) continue;
         let ptsRows = "";
         for (let pIdx = 0; pIdx < 5; pIdx++) {
@@ -5209,6 +5212,10 @@
             <td><input type="number" class="narrow" min="50" max="3000" step="${polarTimeStep}" value="${pt.time}" data-cwpt="${cw.index}:${pIdx}:time" /> ms</td>
           </tr>`;
         }
+        const offsetInputsHtml = showCwOffset
+          ? `<span style="font-size:11px;color:var(--text-muted);">X</span><input type="number" class="narrow" min="-100" max="100" value="${offX}" data-cwoffx="${cw.index}" title="Polar Offset X (-100..100)" />
+              <span style="font-size:11px;color:var(--text-muted);">Y</span><input type="number" class="narrow" min="-100" max="100" value="${offY}" data-cwoffy="${cw.index}" title="Polar Offset Y (-100..100)" />`
+          : "";
         cwCards += `<div class="weapon-box${isMod ? " modified" : ""}">
           <div class="weapon-head">
             <div style="display:flex;align-items:center;gap:6px;">
@@ -5223,8 +5230,7 @@
               ${selectHtml(`data-cwsemi="${cw.index}"`, ENUMS.SEMI_MODE, cw.semi)}
               <select data-cwpts="${cw.index}">${[2, 3, 4, 5].map((n) => `<option value="${n}"${n === cw.pointsCount ? " selected" : ""}>${n} ${escHtml(tr("ptsSuffix"))}</option>`).join("")}</select>
               <input type="number" class="narrow" min="100" max="500" value="${cw.arRelease}" data-cwrel="${cw.index}" title="AR Release (ms)" />
-              <span style="font-size:11px;color:var(--text-muted);">X</span><input type="number" class="narrow" min="-100" max="100" value="${offX}" data-cwoffx="${cw.index}" title="Polar Offset X (-100..100)" />
-              <span style="font-size:11px;color:var(--text-muted);">Y</span><input type="number" class="narrow" min="-100" max="100" value="${offY}" data-cwoffy="${cw.index}" title="Polar Offset Y (-100..100)" />
+              ${offsetInputsHtml}
             </div>
           </div>
           <div class="table-wrap"><table>
@@ -5358,20 +5364,22 @@
           </div>`;
         }
       }
-      const hBtn = slot.holsterBtn ?? 0;
-      const hDraw = slot.holsterDraw ?? 0;
       let holsterHtml = "";
-      if ((!onlyMod || hBtn !== 0) && matchText("Define Holster Button")) {
-        holsterHtml += `<div class="kv${hBtn !== 0 ? " modified" : ""}">
-          <div class="kv-k"><strong>Define: Holster Button (SPVAR_63)</strong><small>${hBtn !== 0 ? escHtml(tr("factoryLabel", { val: "N/A" })) : ""}</small></div>
-          <div class="kv-editor">${btn16Select(`data-holster="btn"`, hBtn)}</div>
-        </div>`;
-      }
-      if ((!onlyMod || hDraw !== 0) && matchText("Holster Auto-Draw")) {
-        holsterHtml += `<div class="kv${hDraw !== 0 ? " modified" : ""}">
-          <div class="kv-k"><strong>Holster Auto-Draw (SPVAR_63)</strong><small>${hDraw !== 0 ? escHtml(tr("factoryLabel", { val: "OFF" })) : ""}</small></div>
-          <div class="kv-editor">${selectHtml(`data-holster="draw"`, ENUMS.HOLSTER_DRAW, hDraw)}</div>
-        </div>`;
+      if (activeSc?.hasHolster) {
+        const hBtn = slot.holsterBtn ?? 0;
+        const hDraw = slot.holsterDraw ?? 0;
+        if ((!onlyMod || hBtn !== 0) && matchText("Define Holster Button")) {
+          holsterHtml += `<div class="kv${hBtn !== 0 ? " modified" : ""}">
+            <div class="kv-k"><strong>Define: Holster Button (SPVAR_63)</strong><small>${hBtn !== 0 ? escHtml(tr("factoryLabel", { val: "N/A" })) : ""}</small></div>
+            <div class="kv-editor">${btn16Select(`data-holster="btn"`, hBtn)}</div>
+          </div>`;
+        }
+        if ((!onlyMod || hDraw !== 0) && matchText("Holster Auto-Draw")) {
+          holsterHtml += `<div class="kv${hDraw !== 0 ? " modified" : ""}">
+            <div class="kv-k"><strong>Holster Auto-Draw (SPVAR_63)</strong><small>${hDraw !== 0 ? escHtml(tr("factoryLabel", { val: "OFF" })) : ""}</small></div>
+            <div class="kv-editor">${selectHtml(`data-holster="draw"`, ENUMS.HOLSTER_DRAW, hDraw)}</div>
+          </div>`;
+        }
       }
       const def = kvs(["s_weapon_mode", "s_weapon_view_time", "s_heavy_return_policy", "s_heavy_mode", "s_lethal_shield", "s_swap_hold_safe", "swap_btn_disabled",
         "ads_btn_idx", "fire_btn_idx", "run_btn_idx", "loot_btn_idx", "swap_btn_idx", "swap_btn_2_idx", "heavy_btn_idx", "grenade_btn_idx", "gas_btn_idx", "brk_btn_idx"]) + holsterHtml + wbHtml;
@@ -5414,11 +5422,16 @@
       if (top || visHtml) html += `<div class="sub-section"><div class="kv-grid">${top}${visHtml}</div></div>`;
 
       const ccTargetSc = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
-      const stepActionsBase = [...getBtnNames(), "CC 1", "CC 2", "CC 3", "CC 4", "STUN L", "STUN R", "STUN ALL"];
-      const totalArcs = countSlotArcs(slot);
+      const showCcArcs = !!ccTargetSc?.hasCcArcs;
+      const stepActionsBase = ccTargetSc?.cc24
+        ? [...getBtnNames(), "CC 1", "CC 2", "CC 3", "CC 4", "STUN L", "STUN R", "STUN ALL"]
+        : (ccTargetSc?.cc22
+          ? [...getBtnNames(), "CC 1", "CC 2", "CC 3", "CC 4", "ANTI-STUN"]
+          : [...getBtnNames()]);
+      const totalArcs = showCcArcs ? countSlotArcs(slot) : 0;
       const maxArcs = getSlotArcLimit(state.doc, slot);
       let seenArcs = 0;
-      if (totalArcs > 0) {
+      if (showCcArcs && totalArcs > 0) {
         html += `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
           <span class="pill ${totalArcs > maxArcs ? "err" : "ok"}">${escHtml(tr("arcUsedFmt", { n: totalArcs, max: maxArcs }))}</span>
           ${totalArcs > maxArcs ? `<span style="font-size:11.5px;color:#fca5a5;">${escHtml(tr("arcOverWarn", { max: maxArcs }))}</span>` : ""}
@@ -5428,7 +5441,7 @@
         const cc = slot.ccMods[i];
         const defMode = i === 0 ? 1 : 0;
         const defCons = v === "pvepvp" ? 1 : 3;
-        const isDefSteps = cc.steps.every((s, idx) => s.action === 0 && s.rel === idx + 1 && s.rep === 0 && s.hold === 0 && s.rest === 0 && !s.arcActive);
+        const isDefSteps = cc.steps.every((s, idx) => s.action === 0 && s.rel === idx + 1 && s.rep === 0 && s.hold === 0 && s.rest === 0 && (!showCcArcs || !s.arcActive));
         const isMod = cc.b1 !== 0 || cc.b2 !== 0 || cc.mode !== defMode || cc.cons !== defCons || cc.vm !== 24 || cc.rndMode !== 0 || cc.rndVal !== 30 || cc.actHold !== 0 || cc.forceRun !== 0 || cc.vmSync !== 0 || !isDefSteps;
         if ((onlyMod && !isMod) || !matchText(`CC ${i + 1} ${btn16(cc.b1)} ${btn16(cc.b2)}`)) continue;
 
@@ -5436,13 +5449,15 @@
         for (let sIdx = 0; sIdx < 4; sIdx++) {
           const st = cc.steps[sIdx];
           const isChain = st.action >= 17 && st.action <= 20;
-          const isStun = st.action >= 21 && st.action <= 23;
-          const isHook = st.action === 24;
-          const isOverArc = isStun && st.arcActive && (++seenArcs > maxArcs);
-          const arcCell = isStun
-            ? `<label style="font-size:11px;cursor:pointer;${isOverArc ? "color:#fca5a5;font-weight:700;" : ""}"><input type="checkbox" data-ccarc="${i}:${sIdx}:active" ${st.arcActive ? "checked" : ""} /> ${st.arcActive && st.arcLine ? "LIN" : "ARC"}${isOverArc ? ` (✕ >${maxArcs})` : ""}</label>`
-              + (st.arcActive ? ` <select data-ccarc="${i}:${sIdx}:line" title="Modo ARC o LIN"><option value="0"${st.arcLine ? "" : " selected"}>ARC</option><option value="1"${st.arcLine ? " selected" : ""}>LIN</option></select> <input type="number" class="narrow" min="0" max="350" step="10" value="${st.arcBase ?? 0}" data-ccarc="${i}:${sIdx}:base" title="Base (0..350°)" />°${st.arcLine ? "" : ` / <input type="number" class="narrow" min="0" max="312" step="12" value="${st.arcSpan ?? 0}" data-ccarc="${i}:${sIdx}:span" title="Span (0°=fixed..312°)" />°`}` : "")
-            : "—";
+          const isStun = !!ccTargetSc?.cc24 && st.action >= 21 && st.action <= 23;
+          const isHook = !!ccTargetSc?.cc25 && st.action === 24;
+          const isOverArc = showCcArcs && isStun && st.arcActive && (++seenArcs > maxArcs);
+          const arcCell = showCcArcs
+            ? `<td>${isStun
+              ? `<label style="font-size:11px;cursor:pointer;${isOverArc ? "color:#fca5a5;font-weight:700;" : ""}"><input type="checkbox" data-ccarc="${i}:${sIdx}:active" ${st.arcActive ? "checked" : ""} /> ${st.arcActive && st.arcLine ? "LIN" : "ARC"}${isOverArc ? ` (✕ >${maxArcs})` : ""}</label>`
+                + (st.arcActive ? ` <select data-ccarc="${i}:${sIdx}:line" title="Modo ARC o LIN"><option value="0"${st.arcLine ? "" : " selected"}>ARC</option><option value="1"${st.arcLine ? " selected" : ""}>LIN</option></select> <input type="number" class="narrow" min="0" max="350" step="10" value="${st.arcBase ?? 0}" data-ccarc="${i}:${sIdx}:base" title="Base (0..350°)" />°${st.arcLine ? "" : ` / <input type="number" class="narrow" min="0" max="312" step="12" value="${st.arcSpan ?? 0}" data-ccarc="${i}:${sIdx}:span" title="Span (0°=fixed..312°)" />°`}` : "")
+              : "—"}</td>`
+            : "";
           const holdCell = isHook
             ? `<input type="number" class="narrow" min="1" max="100" value="${clamp(st.hold || 50, 1, 100)}" data-ccstep="${i}:${sIdx}:hold" title="Rumble threshold (1..100)" /> % rumble`
             : `<input type="number" class="narrow" min="0" max="5000" value="${st.hold}" data-ccstep="${i}:${sIdx}:hold" /> ms`;
@@ -5460,7 +5475,7 @@
             <td><input type="number" class="narrow" min="0" max="5000" value="${st.rest}" data-ccstep="${i}:${sIdx}:rest" /> ms</td>
             <td>${selectHtml(`data-ccstep="${i}:${sIdx}:rel"`, ENUMS.CC_REL, st.rel)}</td>
             <td>${repCell}</td>
-            <td>${arcCell}</td>
+            ${arcCell}
           </tr>`;
         }
         html += `<div class="weapon-box${isMod ? " modified" : ""}" style="margin-top:10px;">
@@ -5480,12 +5495,12 @@
             </div>
           </div>
           <div class="table-wrap"><table>
-            <thead><tr><th>${escHtml(tr("thStep"))}</th><th>${escHtml(tr("thAction"))}</th><th>Hold</th><th>Rest</th><th>Release</th><th>Repeat</th><th>ARC (max ${maxArcs}/slot)</th></tr></thead>
+            <thead><tr><th>${escHtml(tr("thStep"))}</th><th>${escHtml(tr("thAction"))}</th><th>Hold</th><th>Rest</th><th>Release</th><th>Repeat</th>${showCcArcs ? `<th>ARC (max ${maxArcs}/slot)</th>` : ""}</tr></thead>
             <tbody>${stepRows}</tbody>
           </table></div>
         </div>`;
       }
-      cards.push(renderCard("cc", tr("cardCc"), html, false, totalArcs > 0 ? tr("arcUsedFmt", { n: totalArcs, max: maxArcs }) : ""));
+      cards.push(renderCard("cc", tr("cardCc"), html, false, (showCcArcs && totalArcs > 0) ? tr("arcUsedFmt", { n: totalArcs, max: maxArcs }) : ""));
     }
 
     // 9. Movimiento, Defensa y Utilidades
@@ -5571,7 +5586,18 @@
       }).join("");
       if (turboKvs) html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secTurbo"))}</div><div class="kv-grid">${turboKvs}</div></div>`;
 
-      const veh = kvs(["veh_gas_max", "veh_brk_max", "veh_cruise_btn"]);
+      const targetScVeh = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
+      let veh = kvs(["veh_gas_max", "veh_brk_max", "veh_cruise_btn"]);
+      if ((targetScVeh?.radialMruBits ?? 0) >= 25) {
+        const vehNoMru = slot.vehExitNoMru ? 1 : 0;
+        const vehExitLbl = tr("vehExitMruLbl");
+        if ((!onlyMod || vehNoMru !== 0) && matchText(`${vehExitLbl} mru no mru holster`)) {
+          veh += `<div class="kv${vehNoMru !== 0 ? " modified" : ""}">
+            <div class="kv-k"><strong>${escHtml(vehExitLbl)}</strong><small>${vehNoMru !== 0 ? escHtml(tr("factoryLabel", { val: "MRU" })) : ""}</small></div>
+            <div class="kv-editor">${selectHtml(`data-vehexit="1"`, ["MRU", "NO MRU (Holster)"], vehNoMru)}</div>
+          </div>`;
+        }
+      }
       if (veh) html += `<div class="sub-section"><div class="sub-title">${escHtml(tr("secVehicle"))}</div><div class="kv-grid">${veh}</div></div>`;
 
       let fsRows = "";
@@ -5751,6 +5777,12 @@
       el.addEventListener("change", () => {
         if (el.dataset.holster === "btn") slot.holsterBtn = Number(el.value);
         else slot.holsterDraw = Number(el.value);
+        onCommit();
+      });
+    }
+    for (const el of els.cardsContainer.querySelectorAll("[data-vehexit]")) {
+      el.addEventListener("change", () => {
+        slot.vehExitNoMru = Number(el.value) ? 1 : 0;
         onCommit();
       });
     }
@@ -5970,7 +6002,7 @@
       "Pulsa «Guardar .PVAR + .BVAR» para bajar ambos archivos actualizados.",
       "En Zen Studio (3 pasos): (1) Abre la pestaña Programmer. (2) Haz clic en la ranura donde tienes programado OmniTool (o arrastra el .gpc ahí). (3) Desde el menú de la ranura, importa tus archivos .pvar y .bvar (o restaura el respaldo) y pulsa Program Device."],
       privacy: "Todo funciona en tu navegador: tus archivos no se suben a ningún servidor.",
-      note: "Ojo: en las versiones con Remapper/ARC compartido, al remapear un botón el slot pasa de 6 a 2 CC ARC y se descarta el ARC de Anti-Stun al exportar." },
+      note: "" },
     en: { btn: "Guide", title: "How to use OmniTool Studio", more: "README and more information", readme: "#english", steps: [
       "First time? Click \"✨ Wizard\" on the start screen to build your profile, or load your .pvar and .bvar exported from Zen Studio together.",
       "Before editing a real backup, keep a copy of your original .pvar and .bvar files in another folder.",
@@ -5978,13 +6010,13 @@
       "Click \"Save .PVAR + .BVAR\" to download both updated files.",
       "In Zen Studio (3 steps): (1) Open the Programmer tab. (2) Click the slot where OmniTool is programmed (or drag the .gpc script there). (3) From the slot menu, import your .pvar and .bvar files (or restore backup) and press Program Device."],
       privacy: "Everything runs in your browser: your files are never uploaded to any server.",
-      note: "Note: on versions with a shared Remapper/ARC area, remapping a button drops the slot from 6 to 2 CC ARCs and discards the Anti-Stun ARC on export." }
+      note: "" }
   };
   function renderGuide() {
     const g = GUIDE[state.lang] || GUIDE.es;
     document.getElementById("guideBtn").textContent = g.btn;
     document.getElementById("guidePanel").innerHTML = `<strong>${g.title}</strong>
-      <ol>${g.steps.map((x) => `<li>${x}</li>`).join("")}</ol><p>🔒 ${g.privacy}</p><p>${g.note}</p>
+      <ol>${g.steps.map((x) => `<li>${x}</li>`).join("")}</ol><p>🔒 ${g.privacy}</p>${g.note ? `<p>${g.note}</p>` : ""}
       <a href="https://github.com/mainkrazito/Omnitool-Studio${g.readme}" target="_blank" rel="noopener" style="color:var(--accent);">${g.more}</a>`;
   }
   document.getElementById("guideBtn").addEventListener("click", (e) => {
@@ -7693,6 +7725,18 @@
     const cw = toolsState.polarCw;
     const total = getPolarTotalMs(cw);
     const timeStep = getPolarTimeStep();
+    const curScPol = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    const hasCwOffset = !!curScPol?.hasCwOffset;
+    if (!hasCwOffset) {
+      cw.offX = 0;
+      cw.offY = 0;
+    }
+    const offXRow = document.getElementById("polarOffXRow");
+    const offYRow = document.getElementById("polarOffYRow");
+    const metaGrid = document.getElementById("polarMetaGrid");
+    if (offXRow) offXRow.classList.toggle("hidden", !hasCwOffset);
+    if (offYRow) offYRow.classList.toggle("hidden", !hasCwOffset);
+    if (metaGrid) metaGrid.style.gridTemplateColumns = hasCwOffset ? "repeat(3,minmax(0,1fr))" : "1fr";
     polarPtsRange.value = cw.pointsCount;
     polarOffXRange.value = cw.offX;
     polarOffYRange.value = cw.offY;
@@ -8472,6 +8516,7 @@
 
     // Table (fully editable: CW assign, position, NO MRU, AUTO-DRAW)
     const curScRad = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    const showMruRad = !!curScRad?.hasRadialMru;
     const showDrawRad = (curScRad?.radialMruBits ?? 0) >= 18;
     const cwNames = rp.cwNames.length ? rp.cwNames : Array.from({ length: 10 }, (_, k) => `#${k + 1}`);
     let rows = "";
@@ -8491,17 +8536,18 @@
         return `<option value="${val}"${val === v ? " selected" : ""}>${lbl}</option>`;
       }).join("");
       const cwSel = `<select data-radcw="${i}" style="max-width:118px;">${cwNames.map((nm, ci) => `<option value="${ci}"${ci === rp.cwAssign[i + 1] ? " selected" : ""}>${escHtml(nm)}</option>`).join("")}</select>`;
-      const mruHtml = `<label style="font-size:11px;cursor:pointer;white-space:nowrap;"><input type="checkbox" data-radmru-t="${i}" ${noMru ? "checked" : ""} /> NO</label>`
-        + (showDrawRad ? ` <select data-raddraw-t="${i}" style="font-size:10.5px;">${ENUMS.HOLSTER_DRAW.map((d, di) => `<option value="${di}"${di === draw ? " selected" : ""}>${d}</option>`).join("")}</select>` : "");
+      const mruCell = showMruRad
+        ? `<td><label style="font-size:11px;cursor:pointer;white-space:nowrap;"><input type="checkbox" data-radmru-t="${i}" ${noMru ? "checked" : ""} /> NO</label>${showDrawRad ? ` <select data-raddraw-t="${i}" style="font-size:10.5px;">${ENUMS.HOLSTER_DRAW.map((d, di) => `<option value="${di}"${di === draw ? " selected" : ""}>${d}</option>`).join("")}</select>` : ""}</td>`
+        : "";
       rows += `<tr class="${bad ? "modified-row" : ""}">
         <td><strong style="color:${segColors[i]};">W${i + 1}</strong></td>
         <td>${cwSel}</td>
         <td><select data-radtool="${i}">${opts}</select></td>
-        <td>${mruHtml}</td>
+        ${mruCell}
         <td>${statusHtml}</td>
       </tr>`;
     }
-    radTableWrap.innerHTML = `<table><thead><tr><th>${escHtml(tr("radThSlot"))}</th><th>${escHtml(tr("radThWeapon"))}</th><th>${escHtml(tr("radThPos"))}</th><th>${escHtml(tr("radThMru"))}</th><th>${escHtml(tr("radThState"))}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    radTableWrap.innerHTML = `<table><thead><tr><th>${escHtml(tr("radThSlot"))}</th><th>${escHtml(tr("radThWeapon"))}</th><th>${escHtml(tr("radThPos"))}</th>${showMruRad ? `<th>${escHtml(tr("radThMru"))}</th>` : ""}<th>${escHtml(tr("radThState"))}</th></tr></thead><tbody>${rows}</tbody></table>`;
     for (const el of radTableWrap.querySelectorAll("[data-radtool]")) {
       el.addEventListener("change", () => {
         toolsState.radParams.angles[Number(el.dataset.radtool)] = Number(el.value);
@@ -8592,15 +8638,25 @@
       rows.push({ sec, item, sa, sb, diff, copyFn });
     };
 
+    const sc = SCHEMAS.find((s) => s.id === d.targetSchemaId);
+    const maxCfg = sc?.cfgCount ?? t.numCfg;
+    const maxAssign = sc?.hasRadial8 ? 9 : 7;
     push("General", "Slot Name", a.slotName, b.slotName, () => { b.slotName = a.slotName; });
-    push("General", "Holster Btn", btn16(a.holsterBtn ?? 0), btn16(b.holsterBtn ?? 0), () => { b.holsterBtn = a.holsterBtn ?? 0; });
-    push("General", "Holster Auto-Draw", ENUMS.HOLSTER_DRAW[a.holsterDraw ?? 0], ENUMS.HOLSTER_DRAW[b.holsterDraw ?? 0], () => { b.holsterDraw = a.holsterDraw ?? 0; });
+    if (sc?.hasHolster) {
+      push("General", "Holster Btn", btn16(a.holsterBtn ?? 0), btn16(b.holsterBtn ?? 0), () => { b.holsterBtn = a.holsterBtn ?? 0; });
+      push("General", "Holster Auto-Draw", ENUMS.HOLSTER_DRAW[a.holsterDraw ?? 0], ENUMS.HOLSTER_DRAW[b.holsterDraw ?? 0], () => { b.holsterDraw = a.holsterDraw ?? 0; });
+    }
+    if ((sc?.radialMruBits ?? 0) >= 25) {
+      push("Vehicle Mode", "Exit MRU (RB)", a.vehExitNoMru ? "NO MRU" : "MRU", b.vehExitNoMru ? "NO MRU" : "MRU", () => { b.vehExitNoMru = a.vehExitNoMru ? 1 : 0; });
+    }
     push("General", "Autorun Dir", ENUMS.AUTORUN_DIR[a.autorunDir ?? 0], ENUMS.AUTORUN_DIR[b.autorunDir ?? 0], () => { b.autorunDir = a.autorunDir ?? 0; });
     push("General", "Autorun Btn", btn16(a.autorunBtn ?? 0), btn16(b.autorunBtn ?? 0), () => { b.autorunBtn = a.autorunBtn ?? 0; });
     push("General", "ADS Alt. Time", (a.adsAltTime ?? ADS_ALT_TIME_INF) >= ADS_ALT_TIME_INF ? "INF" : `${a.adsAltTime} ms`, (b.adsAltTime ?? ADS_ALT_TIME_INF) >= ADS_ALT_TIME_INF ? "INF" : `${b.adsAltTime} ms`, () => { b.adsAltTime = a.adsAltTime; });
     push("General", "CC Visible Count", a.ccVisibleCount ?? 1, b.ccVisibleCount ?? 1, () => { b.ccVisibleCount = a.ccVisibleCount ?? 1; });
-    const asSig = (sl) => sl.asArc?.active ? (sl.asArc.line ? `LIN ${sl.asArc.base ?? 0}°` : `ARC ${sl.asArc.base ?? 0}°+${sl.asArc.span ?? 0}°`) : "OFF";
-    push("General", "Anti-Stun ARC", asSig(a), asSig(b), () => { b.asArc = JSON.parse(JSON.stringify(a.asArc || { active: false, line: false, base: 0, span: 0 })); });
+    if (sc?.hasRemapArcUnion) {
+      const asSig = (sl) => sl.asArc?.active ? (sl.asArc.line ? `LIN ${sl.asArc.base ?? 0}°` : `ARC ${sl.asArc.base ?? 0}°+${sl.asArc.span ?? 0}°`) : "OFF";
+      push("General", "Anti-Stun ARC", asSig(a), asSig(b), () => { b.asArc = JSON.parse(JSON.stringify(a.asArc || { active: false, line: false, base: 0, span: 0 })); });
+    }
 
     for (let i = 0; i < 4; i++) {
       push("Sync Btn", `Weapon ${i + 1}`, btn16(a.weaponBtn?.[i] ?? 0), btn16(b.weaponBtn?.[i] ?? 0), () => { b.weaponBtn[i] = a.weaponBtn[i]; });
@@ -8608,12 +8664,12 @@
     for (let i = 1; i <= 16; i++) {
       push("Remapper", `${btn16(i)} →`, btn16(a.buttonMap?.[i] ?? i), btn16(b.buttonMap?.[i] ?? i), () => { b.buttonMap[i] = a.buttonMap[i]; });
     }
-    for (let i = 0; i < t.numCfg; i++) {
+    for (let i = 0; i < maxCfg; i++) {
       push("CFG", getCfgLabel(v, i), formatCfgValForPreview(v, i, a.cfg[i]), formatCfgValForPreview(v, i, b.cfg[i]), () => { b.cfg[i] = a.cfg[i]; });
     }
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < maxAssign; i++) {
       const mruSig = (sl, idx) => {
-        if (idx < 1) return "";
+        if (!sc?.hasRadialMru || idx < 1) return "";
         const nm = ((sl.radialMruIgn ?? 0) >> (idx - 1)) & 1;
         const dr = ((sl.radialMruIgn ?? 0) >> (8 + ((idx - 1) << 1))) & 3;
         return `${nm ? " NO_MRU" : ""}${dr ? ` DRAW:${ENUMS.HOLSTER_DRAW[dr]}` : ""}`;
@@ -8626,19 +8682,21 @@
         b.cwAssign[i] = caI;
         if (i >= 1) {
           b.radialAngles[i - 1] = raI;
-          const bit = i - 1;
-          const shift = 8 + (bit << 1);
-          const am = ((a.radialMruIgn ?? 0) >> bit) & 1;
-          const ad = ((a.radialMruIgn ?? 0) >> shift) & 3;
-          let nv = (b.radialMruIgn ?? 0) & ~((1 << bit) | (3 << shift));
-          nv |= (am << bit) | (ad << shift);
-          b.radialMruIgn = nv;
+          if (sc?.hasRadialMru) {
+            const bit = i - 1;
+            const shift = 8 + (bit << 1);
+            const am = ((a.radialMruIgn ?? 0) >> bit) & 1;
+            const ad = ((a.radialMruIgn ?? 0) >> shift) & 3;
+            let nv = (b.radialMruIgn ?? 0) & ~((1 << bit) | (3 << shift));
+            nv |= (am << bit) | (ad << shift);
+            b.radialMruIgn = nv;
+          }
         }
       });
     }
     for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) {
       const wa = a.customWeapons[i], wb = b.customWeapons[i];
-      const sig = (w) => `${w.name} | ${ENUMS.SEMI_MODE[w.semi]} | ${w.pointsCount}p | rel=${w.arRelease} | off=${w.offX ?? 0}/${w.offY ?? 0} | ` + w.points.slice(0, w.pointsCount).map((p) => `${p.angle}°/${p.mag}/${p.time}ms`).join(", ");
+      const sig = (w) => `${w.name} | ${ENUMS.SEMI_MODE[w.semi]} | ${w.pointsCount}p | rel=${w.arRelease}${sc?.hasCwOffset ? ` | off=${w.offX ?? 0}/${w.offY ?? 0}` : ""} | ` + w.points.slice(0, w.pointsCount).map((p) => `${p.angle}°/${p.mag}/${p.time}ms`).join(", ");
       push("Weapon", `#${i + 1}`, sig(wa), sig(wb), () => { b.customWeapons[i] = JSON.parse(JSON.stringify(wa)); });
     }
     for (let i = 0; i < 6; i++) {
@@ -9464,16 +9522,19 @@
       </tr>`;
     }
     const sortedJson = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x)) ? Object.fromEntries(Object.keys(x).sort().map((kk) => [kk, x[kk]])) : x);
+    const scPv = SCHEMAS.find((s) => s.id === d.targetSchemaId);
+    const hasMruPv = !!scPv?.hasRadialMru;
+    const hasVehNoMruPv = (scPv?.radialMruBits ?? 0) >= 25;
     const groups = [
       [["ccMods", "ccVisibleCount"], "Cancel Combos"],
       [["slideCancelSteps"], "Slide Cancel"],
       [["parries"], "Parry"],
       [["turboModes"], "Turbo"],
-      [["failsafes"], en ? "Failsafes / Vehicle Mode" : "Failsafes / Modo vehículo"],
+      [hasVehNoMruPv ? ["failsafes", "vehExitNoMru"] : ["failsafes"], en ? "Failsafes / Vehicle Mode" : "Failsafes / Modo vehículo"],
       [["buttonMap", "weaponBtn"], "Remapper / Define Buttons"],
-      [["holsterBtn", "holsterDraw"], "Holster"],
-      [["asArc"], "Anti-Stun ARC"],
-      [["radialAngles", "radialMruIgn"], en ? "Radial wheel (sectors / utilities)" : "Rueda radial (sectores / utilidades)"],
+      ...(scPv?.hasHolster ? [[["holsterBtn", "holsterDraw"], "Holster"]] : []),
+      ...(scPv?.hasRemapArcUnion ? [[["asArc"], "Anti-Stun ARC"]] : []),
+      [hasMruPv ? ["radialAngles", "radialMruIgn"] : ["radialAngles"], hasMruPv ? (en ? "Radial wheel (sectors / utilities)" : "Rueda radial (sectores / utilidades)") : (en ? "Radial wheel (sectors)" : "Rueda radial (sectores)")],
       [["autorunDir", "autorunBtn", "adsAltTime"], "Autorun / ADS Alt Time"]
     ];
     for (const [keys, label] of groups) {
@@ -9715,6 +9776,8 @@
       qVehExit: "¿Cómo sales del modo vehículo?", exitByBtn: "Con un botón de salida", exitAgain: "Volviendo a pulsar el de entrada",
       lblVehExit: "Botón de salida", qGas: "¿Aceleras con RT / R2 y frenas con LT / L2?", lblGas: "Acelerar", lblBrk: "Frenar",
       lblCruise: "Control de crucero (opcional)", warnVeh: "Elige el botón para entrar al vehículo.",
+      qVehNoMru: "¿Al salir del vehículo tu personaje aparece sin arma?",
+      hintVehNoMru: "Activa NO MRU (Holster) al salir de Vehicle Mode para evitar desincronización.",
       qPause: "¿Quieres un atajo para pausar los mods?", hintPause: "Útil para arcos, torretas, menús o minijuegos.",
       qPauseWhat: "¿Qué quieres pausar?", pCombat: "Solo los mods de combate", pAll: "Todos los mods",
       hintPauseWhat: "Combate = anti-recoil, rapid fire, aim assist… Precision Aim, Cancel Combos y Turbo siguen activos.",
@@ -9808,6 +9871,8 @@
       qVehExit: "How do you leave Vehicle Mode?", exitByBtn: "With an exit button", exitAgain: "Pressing the enter button again",
       lblVehExit: "Exit button", qGas: "Do you accelerate with RT / R2 and brake with LT / L2?", lblGas: "Gas", lblBrk: "Brake",
       lblCruise: "Cruise control (optional)", warnVeh: "Pick the button to enter the vehicle.",
+      qVehNoMru: "Does your character exit vehicles unarmed?",
+      hintVehNoMru: "Activates NO MRU (Holster) when leaving Vehicle Mode to avoid desync.",
       qPause: "Do you want a shortcut to pause mods?", hintPause: "Handy for bows, turrets, menus or minigames.",
       qPauseWhat: "What do you want to pause?", pCombat: "Combat mods only", pAll: "All mods",
       hintPauseWhat: "Combat = anti-recoil, rapid fire, aim assist… Precision Aim, Cancel Combos and Turbo stay active.",
@@ -9852,7 +9917,7 @@
       gameDzMode: "unknown", gameDz: 10,
       dz: "skip", dzRs: 10, dzLs: 0, dzMeasured: false,
       veh: false, vehB1: 0, vehH1: 40, vehB2: 0, vehExitMode: "btn", vehExit: 0, vehExitHold: 0,
-      gasDefault: true, gasBtn: 1, brkBtn: 0, cruiseBtn: 0,
+      gasDefault: true, gasBtn: 1, brkBtn: 0, cruiseBtn: 0, vehExitNoMru: false,
       pause: false, pausePartial: 1, pauseB1: 0, pauseB2: 0, pauseHold: 0, pauseExit: 0,
       name: "", rename: true
     };
@@ -9865,9 +9930,11 @@
     obj[last] = val;
     if (path === "radial.layout") wiz.a.radial.picks = [];
   }
+  function wizTargetSchema() {
+    return state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+  }
   function wizMaxRadial() {
-    const sc = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
-    return sc?.hasRadial8 ? 8 : 6;
+    return wizTargetSchema()?.hasRadial8 ? 8 : 6;
   }
   function wizSteps() {
     const a = wiz.a;
@@ -9950,13 +10017,16 @@
     radial() {
       const a = wiz.a;
       const r = a.radial;
+      const sc = wizTargetSchema();
+      const hasMru = !!sc?.hasRadialMru;
+      const hasDraw = (sc?.radialMruBits ?? 0) >= 18;
       const maxW = wizMaxRadial();
       const drawOpts = wt("drawOpts");
       const picksHtml = r.picks.length ? r.picks.map((p, i) => {
         const pos = r.layout > 0 ? `S${p.sec + 1}` : `${p.sec * 15}°`;
         return `<div class="wiz-pick"><span class="wiz-sw" style="background:${WIZ_COLORS[i]}"></span><strong>W${i + 1}</strong><span class="mono" style="color:var(--text-muted);">${pos}</span>`
-          + wzChips(`radial.picks.${i}.util`, [[false, wt("typeWeapon")], [true, wt("typeUtil")]])
-          + (p.util ? `<label style="font-size:11.5px;display:inline-flex;gap:4px;align-items:center;">${escHtml(wt("lblDraw"))} <select data-wz="radial.picks.${i}.draw">${drawOpts.map((l, k) => `<option value="${k}"${k === p.draw ? " selected" : ""}>${escHtml(l)}</option>`).join("")}</select></label>` : "")
+          + (hasMru ? wzChips(`radial.picks.${i}.util`, [[false, wt("typeWeapon")], [true, wt("typeUtil")]]) : "")
+          + (hasMru && hasDraw && p.util ? `<label style="font-size:11.5px;display:inline-flex;gap:4px;align-items:center;">${escHtml(wt("lblDraw"))} <select data-wz="radial.picks.${i}.draw">${drawOpts.map((l, k) => `<option value="${k}"${k === p.draw ? " selected" : ""}>${escHtml(l)}</option>`).join("")}</select></label>` : "")
           + `<button type="button" class="btn btn-sm" data-wz-del="${i}" style="margin-left:auto;" aria-label="✕">✕</button></div>`;
       }).join("") : `<div class="wiz-hint">${escHtml(wt("noPicks"))}</div>`;
       let warn = "";
@@ -9965,7 +10035,7 @@
         + `<div class="wiz-row" style="margin:-4px 0 14px;">${wzCtrl(wt("lblRadBtn"), wzBtn("radial.btn", 16))}${wzCtrl(wt("lblRadSafe"), wzBtn("radial.safeBtn", 16))}</div>`
         + wzQ(wt("qRadLayout"), wzChips("radial.layout", ENUMS.RADIAL_SLOTS.map((s, i) => [i, i === 0 ? wt("free") : s])), wt("hintRadLayout"))
         + wzQ(wt("qRadPick", { max: maxW }),
-          `<div class="wiz-wheel-wrap"><canvas id="wizWheel" width="300" height="300"></canvas><div class="wiz-picks">${picksHtml}<div class="wiz-hint">${escHtml(wt("hintUtil"))}</div></div></div>${warn}`,
+          `<div class="wiz-wheel-wrap"><canvas id="wizWheel" width="300" height="300"></canvas><div class="wiz-picks">${picksHtml}${hasMru ? `<div class="wiz-hint">${escHtml(wt("hintUtil"))}</div>` : ""}</div></div>${warn}`,
           wt(r.layout === 0 ? "radFreeHint" : "hintRadPick"))
         + wzQ(wt("qRadCycle"), wzChips("radial.cycleMode", [["none", wt("radCycleNone")], ["tap", wt("radCycleTap")], ["ads", wt("radCycleAds")]])
           + (r.cycleMode !== "none"
@@ -10020,6 +10090,7 @@
     },
     veh() {
       const a = wiz.a;
+      const hasVehNoMru = (wizTargetSchema()?.radialMruBits ?? 0) >= 25;
       let html = wzQ(wt("qVeh"), wzYesNo("veh"), wt("hintVeh"));
       if (!a.veh) return html;
       return html + `<div class="wiz-sub">
@@ -10029,6 +10100,7 @@
           + (a.vehExitMode === "btn" ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblVehExit"), wzBtn("vehExit", 16))}${wzCtrl(wt("holdMs"), wzNum("vehExitHold", 0, 5000))}</div>` : ""))}
         ${wzQ(wt("qGas"), wzYesNo("gasDefault") + (!a.gasDefault ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblGas"), wzBtn("gasBtn", 15))}${wzCtrl(wt("lblBrk"), wzBtn("brkBtn", 15))}</div>` : ""))}
         <div class="wiz-row">${wzCtrl(wt("lblCruise"), wzBtn("cruiseBtn", 16))}</div>
+        ${hasVehNoMru ? wzQ(wt("qVehNoMru"), wzYesNo("vehExitNoMru") + `<div class="wiz-hint" style="margin-top:6px;">${escHtml(wt("hintVehNoMru"))}</div>`) : ""}
       </div>`;
     },
     pause() {
@@ -10124,14 +10196,20 @@
         set("s_radial_slots", r.layout);
         set("s_radial_count", clamp(picks.length, 2, maxW) - 2);
         set("profile_ar_engine", 1);
+        const sc = wizTargetSchema();
+        const hasMru = !!sc?.hasRadialMru;
         base.radialAngles = Array.from({ length: 8 }, (_, i) => (picks[i] ? picks[i].sec : RADIAL_UNSET));
-        let mru = 0;
-        picks.forEach((p, i) => {
-          if (!p.util) return;
-          mru |= (1 << i);
-          mru |= ((p.draw & 3) << (8 + (i << 1)));
-        });
-        base.radialMruIgn = mru;
+        if (hasMru) {
+          let mru = 0;
+          picks.forEach((p, i) => {
+            if (!p.util) return;
+            mru |= (1 << i);
+            mru |= ((p.draw & 3) << (8 + (i << 1)));
+          });
+          base.radialMruIgn = mru;
+        } else {
+          base.radialMruIgn = 0;
+        }
       }
       if (a.grenade) { set("grenade_btn_idx", a.grenadeBtn); set("s_lethal_shield", 1); }
       else set("s_lethal_shield", 0);
@@ -10204,6 +10282,8 @@
       set("gas_btn_idx", a.gasDefault ? 1 : a.gasBtn);
       set("brk_btn_idx", a.gasDefault ? 0 : a.brkBtn);
       set("veh_cruise_btn", a.cruiseBtn);
+      const hasVehNoMru = (wizTargetSchema()?.radialMruBits ?? 0) >= 25;
+      base.vehExitNoMru = (hasVehNoMru && a.vehExitNoMru) ? 1 : 0;
     }
 
     if (a.pause && base.failsafes[0]) {
@@ -10259,11 +10339,15 @@
       L.push(es
         ? `• Rueda radial (${layout}) con ${stick}; se abre con ${b16(r.btn)}${r.safeBtn ? ` y se cancela con ${b16(r.safeBtn)}` : ""}:`
         : `• Radial wheel (${layout}) with ${stick}; opens with ${b16(r.btn)}${r.safeBtn ? ` and cancels with ${b16(r.safeBtn)}` : ""}:`);
+      const sc = wizTargetSchema();
+      const hasMru = !!sc?.hasRadialMru;
       const drawEs = ["", ", vuelve al arma al apuntar", ", vuelve al arma al apuntar y disparar", ", vuelve al arma al disparar"];
       const drawEn = ["", ", back to weapon on aim", ", back to weapon on aim + fire", ", back to weapon on fire"];
       r.picks.slice(0, wizMaxRadial()).forEach((p, i) => {
         const pos = r.layout > 0 ? `S${p.sec + 1}` : `${p.sec * 15}°`;
-        L.push(`   W${i + 1} (${pos}): ${p.util ? (es ? "utilidad" : "utility") + (es ? drawEs : drawEn)[p.draw] : (es ? "arma" : "weapon")}`);
+        L.push(hasMru
+          ? `   W${i + 1} (${pos}): ${p.util ? (es ? "utilidad" : "utility") + (es ? drawEs : drawEn)[p.draw] : (es ? "arma" : "weapon")}`
+          : `   W${i + 1} (${pos})`);
       });
       if (r.cycleMode === "tap") {
         L.push(es
@@ -10315,9 +10399,10 @@
         : (es ? "volviendo a pulsar el botón de entrada" : "by pressing the enter button again");
       const gas = a.gasDefault ? 1 : a.gasBtn;
       const brk = a.gasDefault ? 0 : a.brkBtn;
+      const hasVehNoMru = (wizTargetSchema()?.radialMruBits ?? 0) >= 25;
       L.push(es
-        ? `• Modo vehículo: entras con ${enter} y sales ${exit}. Aceleras con ${b15(gas)} y frenas con ${b15(brk)}${a.cruiseBtn ? `; crucero con ${b16(a.cruiseBtn)}` : ""}.`
-        : `• Vehicle Mode: enter with ${enter} and exit ${exit}. Gas on ${b15(gas)}, brake on ${b15(brk)}${a.cruiseBtn ? `; cruise on ${b16(a.cruiseBtn)}` : ""}.`);
+        ? `• Modo vehículo: entras con ${enter} y sales ${exit}. Aceleras con ${b15(gas)} y frenas con ${b15(brk)}${a.cruiseBtn ? `; crucero con ${b16(a.cruiseBtn)}` : ""}${hasVehNoMru && a.vehExitNoMru ? "; salida en NO MRU" : ""}.`
+        : `• Vehicle Mode: enter with ${enter} and exit ${exit}. Gas on ${b15(gas)}, brake on ${b15(brk)}${a.cruiseBtn ? `; cruise on ${b16(a.cruiseBtn)}` : ""}${hasVehNoMru && a.vehExitNoMru ? "; exit in NO MRU" : ""}.`);
     }
     if (a.pause) {
       const keys = `${b16(a.pauseB1)}${a.pauseB2 ? ` + ${b16(a.pauseB2)}` : ""}`;
@@ -10328,14 +10413,29 @@
         ? `• Pausa de ${a.pausePartial ? "los mods de combate" : "todos los mods"} con ${keys} (${how}).`
         : `• Pause ${a.pausePartial ? "combat mods" : "all mods"} with ${keys} (${how}).`);
     }
-    const hasQuickShortcuts = a.weapons >= 2 || variant === "pvepvp";
-    L.push(hasQuickShortcuts
-      ? (es
-        ? "• Recoil sin ajustar: ajústalo con el offset (VIEW + mantener RB / SHARE + mantener R1) o elige un preset de arma (VIEW + tocar RB / SHARE + tocar R1)."
-        : "• Recoil not tuned: adjust it with the offset (VIEW + hold RB / SHARE + hold R1) or pick a weapon preset (VIEW + tap RB / SHARE + tap R1).")
-      : (es
+    const hasCwOffset = !!wizTargetSchema()?.hasCwOffset;
+    if (hasCwOffset) {
+      const hasQuickShortcuts = a.weapons >= 2 || variant === "pvepvp";
+      L.push(hasQuickShortcuts
+        ? (es
+          ? "• Recoil sin ajustar: ajústalo con el offset (VIEW + mantener RB / SHARE + mantener R1) o elige un preset de arma (VIEW + tocar RB / SHARE + tocar R1)."
+          : "• Recoil not tuned: adjust it with the offset (VIEW + hold RB / SHARE + hold R1) or pick a weapon preset (VIEW + tap RB / SHARE + tap R1).")
+        : (es
+          ? "• Recoil sin ajustar (1 arma): ajústalo en el menú OLED (LT + MENU / L2 + OPT) o dibuja el patrón en Recoil Polar."
+          : "• Recoil not tuned (1 weapon): adjust it in the OLED menu (LT + MENU / L2 + OPT) or draw the pattern in Polar Recoil."));
+    } else if (a.weapons >= 2) {
+      L.push(es
+        ? "• Recoil sin ajustar: ajústalo en vivo con Quick AR Edit (VIEW + RB / SHARE + R1), cambia de arma asignada con Quick Re-Arm (VIEW + RT / SHARE + R2) o dibuja el patrón en Recoil Polar."
+        : "• Recoil not tuned: adjust it live with Quick AR Edit (VIEW + RB / SHARE + R1), switch assigned weapon with Quick Re-Arm (VIEW + RT / SHARE + R2), or draw the pattern in Polar Recoil.");
+    } else if (variant === "pvepvp") {
+      L.push(es
+        ? "• Recoil sin ajustar (1 arma): ajústalo en vivo con Quick AR Edit (VIEW + RB / SHARE + R1), en el menú OLED (LT + MENU / L2 + OPT) o dibuja el patrón en Recoil Polar."
+        : "• Recoil not tuned (1 weapon): adjust it live with Quick AR Edit (VIEW + RB / SHARE + R1), in the OLED menu (LT + MENU / L2 + OPT), or draw the pattern in Polar Recoil.");
+    } else {
+      L.push(es
         ? "• Recoil sin ajustar (1 arma): ajústalo en el menú OLED (LT + MENU / L2 + OPT) o dibuja el patrón en Recoil Polar."
-        : "• Recoil not tuned (1 weapon): adjust it in the OLED menu (LT + MENU / L2 + OPT) or draw the pattern in Polar Recoil."));
+        : "• Recoil not tuned (1 weapon): adjust it in the OLED menu (LT + MENU / L2 + OPT) or draw the pattern in Polar Recoil.");
+    }
     return L.join("\n");
   }
 
@@ -10448,13 +10548,31 @@
     const isPs = els.btnPlatform.value === "ps" || (els.btnPlatform.value === "auto" && state.doc?.uiMode === 2);
     const view = isPs ? "SHARE" : "VIEW";
     const rb = isPs ? "R1" : "RB";
+    const rt = isPs ? "R2" : "RT";
     const lb = isPs ? "L1" : "LB";
     const lt = isPs ? "L2" : "LT";
     const menu = isPs ? "OPT" : "MENU";
-    const hasQuickShortcuts = a.weapons >= 2 || state.doc?.variant === "pvepvp";
-    const liveBody = hasQuickShortcuts
-      ? `<div style="white-space:pre-line;">${escHtml(wt("doneLiveSync", { view, rb, lb }))}</div>`
-      : `<div>${escHtml(wt("doneLiveNoSync", { view, rb, lt, menu }))}</div>`;
+    const es = state.lang !== "en";
+    const hasCwOffset = !!wizTargetSchema()?.hasCwOffset;
+    let liveBody;
+    if (hasCwOffset) {
+      const hasQuickShortcuts = a.weapons >= 2 || state.doc?.variant === "pvepvp";
+      liveBody = hasQuickShortcuts
+        ? `<div style="white-space:pre-line;">${escHtml(wt("doneLiveSync", { view, rb, lb }))}</div>`
+        : `<div>${escHtml(wt("doneLiveNoSync", { view, rb, lt, menu }))}</div>`;
+    } else if (a.weapons >= 2) {
+      const txt = es
+        ? `• Quick AR Edit (en vivo): ${view} + ${rb}\n• Quick Re-Arm (cambiar arma asignada): ${view} + ${rt}\n• Cambiar Aim Assist (OFF / POLAR / VORTEX): ${view} + ${lb}`
+        : `• Quick AR Edit (live): ${view} + ${rb}\n• Quick Re-Arm (switch assigned weapon): ${view} + ${rt}\n• Cycle Aim Assist (OFF / POLAR / VORTEX): ${view} + ${lb}`;
+      liveBody = `<div style="white-space:pre-line;">${escHtml(txt)}</div>`;
+    } else if (state.doc?.variant === "pvepvp") {
+      const txt = es
+        ? `• Quick AR Edit (en vivo): ${view} + ${rb}\n• Cambiar Aim Assist (OFF / POLAR / VORTEX): ${view} + ${lb}`
+        : `• Quick AR Edit (live): ${view} + ${rb}\n• Cycle Aim Assist (OFF / POLAR / VORTEX): ${view} + ${lb}`;
+      liveBody = `<div style="white-space:pre-line;">${escHtml(txt)}</div>`;
+    } else {
+      liveBody = `<div>${escHtml(wt("doneLiveNoSync", { view, rb, lt, menu }))}</div>`;
+    }
     const calibHtml = a.gameDzMode === "unknown"
       ? `<div class="wiz-step-box warn"><strong class="box-title">${escHtml(wt("doneCalibTitle"))}</strong><div>${escHtml(wt("doneCalibBody"))}</div></div>`
       : "";
@@ -10812,8 +10930,8 @@
     state.pendBvar = null;
     state.loadError = "";
     state.outName = "";
-    state.pvarName = variant === "pvepvp" ? "OmniTool_PVEPVP_Estable_v6_5_gpc.pvar" : "OmniTool_FPS_Estable_v6_5_gpc.pvar";
-    state.bvarName = variant === "pvepvp" ? "OmniTool_PVEPVP_Estable_v6_5_gpc.bvar" : "OmniTool_FPS_Estable_v6_5_gpc.bvar";
+    state.pvarName = variant === "pvepvp" ? "omnitool_adaptive_combat_engine_v35_gpc.pvar" : "omnitool_fps_edition_v20_gpc.pvar";
+    state.bvarName = variant === "pvepvp" ? "omnitool_adaptive_combat_engine_v35_gpc.bvar" : "omnitool_fps_edition_v20_gpc.bvar";
     state.doc = createDefaultDocument(variant);
     clearUndoHistory();
     state.selectedSlot = 0;
@@ -10854,14 +10972,16 @@
     if (!state.doc) return;
     const d = state.doc;
     const t = getTables(d.variant);
+    const scTxt = SCHEMAS.find((s) => s.id === d.targetSchemaId);
+    const maxCfgTxt = scTxt?.cfgCount ?? t.numCfg;
     const lines = [`OMNITOOL ${d.variant.toUpperCase()} | targetVer=${d.targetVer} | sig=${d.targetSig} | activeSlot=${d.activeSlot} | ui=${ENUMS.UI_MODE[d.uiMode]}`, ""];
     for (const s of d.slots) {
       lines.push(`=== SLOT ${s.slotIndex}: ${s.slotName} ===`);
-      for (let i = 0; i < t.numCfg; i++) {
+      for (let i = 0; i < maxCfgTxt; i++) {
         const mod = s.cfg[i] !== getCfgDefault(d.variant, i) ? " *" : "";
         lines.push(`  [${String(i).padStart(3, "0")}] ${getCfgLabel(d.variant, i)}: ${s.cfg[i]}${mod}`);
       }
-      lines.push(`  Custom Weapons: ${s.customWeapons.map((w) => `${w.name}(semi=${w.semi},pts=${w.pointsCount},rel=${w.arRelease},off=${w.offX ?? 0}/${w.offY ?? 0})`).join(", ")}`);
+      lines.push(`  Custom Weapons: ${s.customWeapons.map((w) => `${w.name}(semi=${w.semi},pts=${w.pointsCount},rel=${w.arRelease}${scTxt?.hasCwOffset ? `,off=${w.offX ?? 0}/${w.offY ?? 0}` : ""})`).join(", ")}`);
       lines.push("");
     }
     const base = (state.outName || state.pvarName || `OmniTool_${d.variant}`).replace(/\.(pvar|bvar)$/i, "");
