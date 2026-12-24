@@ -186,6 +186,42 @@
   }
   @media (prefers-reduced-motion: reduce) { button.btn-preset.pulse, button.btn-tools.pulse { animation: none; } }
 
+  /* --- Asistente de presets --- */
+  .wiz-entry {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; margin-bottom: 12px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(219, 39, 119, 0.12));
+    border: 1px solid rgba(167, 139, 250, 0.35); font-size: 12.5px;
+  }
+  .wiz-box { max-width: 720px; }
+  .wiz-progress { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+  .wiz-progress .wiz-dot {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
+    color: var(--text-muted); background: var(--bg-sub);
+  }
+  .wiz-progress .wiz-dot.done { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.4); }
+  .wiz-progress .wiz-dot.cur { color: #fff; border-color: transparent; background: linear-gradient(135deg, #7c3aed, #db2777); font-weight: 700; }
+  .wiz-q { margin-bottom: 14px; }
+  .wiz-q > .wiz-label { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; display: block; }
+  .wiz-q > .wiz-hint { font-size: 12px; color: var(--text-muted); margin: -2px 0 7px; line-height: 1.4; }
+  .wiz-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wiz-chip {
+    background: var(--bg-elev); border: 1px solid var(--border); color: inherit; border-radius: 999px;
+    padding: 6px 12px; font-size: 12.5px; cursor: pointer;
+  }
+  .wiz-chip:hover { border-color: var(--border-strong); }
+  .wiz-chip.on { background: rgba(124, 58, 237, 0.25); border-color: #a78bfa; color: #fff; font-weight: 600; }
+  .wiz-sub { margin: 8px 0 0 4px; padding-left: 12px; border-left: 2px solid rgba(167, 139, 250, 0.35); }
+  .wiz-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 6px; }
+  .wiz-row .ctrl label { font-size: 11.5px; }
+  .wiz-wheel-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .wiz-wheel-wrap canvas { background: #0b101b; border-radius: 12px; cursor: pointer; max-width: 100%; }
+  .wiz-picks { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 6px; }
+  .wiz-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+  .wiz-pick .wiz-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .wiz-warn { font-size: 12px; color: #fcd34d; margin-top: 6px; }
+  .wiz-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; white-space: pre-line; background: var(--bg-sub); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+
   main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 56px; }
 
   .drop-zone {
@@ -790,6 +826,212 @@
     white-space: pre-line;
   }
   #helpTipBox[hidden] { display: none; }
+
+  /* --- Welcome hero (#emptyState) --- */
+  .welcome-card {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .welcome-card h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--text);
+  }
+  .welcome-card p.welcome-sub {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .welcome-variant {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .welcome-variant strong { font-size: 14px; color: var(--text); }
+  .welcome-variant span { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+  .welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .welcome-foot {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* --- Collapsible technical export options --- */
+  .tech-details {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-sub);
+    overflow: hidden;
+  }
+  .tech-details > summary {
+    padding: 7px 11px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+    list-style: none;
+  }
+  .tech-details > summary::-webkit-details-marker { display: none; }
+  .tech-details > summary:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+  .tech-details .tech-inner {
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .tech-details .tech-chev {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform 0.15s;
+    margin-right: 4px;
+  }
+  .tech-details[open] .tech-chev { transform: rotate(90deg); }
+
+  /* --- Zen Studio 3-step import notice --- */
+  .zen-hint-box {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.08);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .zen-hint-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .zen-hint-box ol {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text);
+  }
+  .zen-hint-box li { margin-bottom: 2px; }
+
+  /* --- Basic / Advanced mode toggle --- */
+  .mode-toggle-btn {
+    border-color: var(--border-strong);
+    font-weight: 600;
+  }
+  .mode-toggle-btn.is-basic {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(59, 130, 246, 0.45);
+    color: #bfdbfe;
+  }
+  .mode-pill {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* --- Wizard completion card --- */
+  .wiz-done-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wiz-done-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .wiz-step-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .wiz-step-box.highlight {
+    border-color: rgba(167, 139, 250, 0.45);
+    background: rgba(124, 58, 237, 0.12);
+  }
+  .wiz-step-box.warn {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
+  }
+  .wiz-step-box strong.box-title {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+  .wiz-step-box ul {
+    margin: 4px 0 0;
+    padding-left: 17px;
+  }
+  .wiz-step-box li { margin-bottom: 3px; }
+
+  /* --- Recoil Polar multi-weapon & Force Semi apply flow --- */
+  .polar-apply-flow {
+    background: var(--bg-sub);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .polar-apply-flow.is-done {
+    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.08);
+  }
+  .polar-apply-flow .pa-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .polar-apply-flow .pa-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .polar-apply-flow .pa-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .polar-apply-flow .pa-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
 </style>
 </head>
 <body>
@@ -865,7 +1107,9 @@
     <div id="slotTabs" class="slot-tabs"></div>
     <div class="controls-bar">
       <div id="slotToolbar" class="file-status"></div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span id="basicHiddenCount" class="pill muted mode-pill hidden"></span>
+        <button id="modeToggleBtn" class="btn btn-sm mode-toggle-btn" type="button">Modo: Avanzado</button>
         <button id="expandAllBtn" class="btn btn-sm" type="button">Expandir todo</button>
         <button id="collapseAllBtn" class="btn btn-sm" type="button">Contraer todo</button>
       </div>
@@ -915,6 +1159,10 @@
       <div class="modal-title-row"><h3 id="presetModalTitle">Presets de juego</h3><span class="help-tip" tabindex="0" role="button" data-help-id="m-preset">?</span></div>
       <button id="presetCloseBtn" class="btn btn-sm" type="button">Cerrar</button>
     </div>
+    <div class="wiz-entry">
+      <span id="wizEntryTxt">¿Tu juego no está en la lista? Responde unas preguntas y crea tu propio preset.</span>
+      <button id="wizOpenBtn" class="btn btn-preset btn-sm" type="button">✨ Crear con asistente</button>
+    </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
       <div class="ctrl" style="flex:1;min-width:190px;">
         <label id="presetPickLbl" for="presetSelect">Preset</label>
@@ -953,6 +1201,21 @@
         <button id="presetCancelBtn" class="btn btn-sm" type="button">Cancelar</button>
         <button id="presetConfirmBtn" class="btn btn-success btn-sm" type="button">Aplicar Preset</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="wizardModal" class="modal-backdrop hidden">
+  <div class="modal-box wiz-box">
+    <div class="modal-head">
+      <div class="modal-title-row"><h3 id="wizTitle">✨ Asistente de presets</h3></div>
+      <button id="wizCloseBtn" class="btn btn-sm" type="button">Cerrar</button>
+    </div>
+    <div id="wizProgress" class="wiz-progress"></div>
+    <div id="wizBody"></div>
+    <div class="modal-foot">
+      <button id="wizBackBtn" class="btn btn-sm" type="button">← Atrás</button>
+      <div id="wizFoot" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;"></div>
     </div>
   </div>
 </div>
@@ -1142,6 +1405,7 @@
                 <button id="polarSuggestBasicBtn" class="chip-btn" type="button">Sugerir BASIC AR</button>
               </div>
             </div>
+            <div id="polarDrawDirHint" style="font-size:11px;color:#93c5fd;line-height:1.35;">Dibuja hacia dónde suben las balas en la pared (de abajo hacia arriba).</div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:11px;">
               <div class="curve-row">
                 <div class="curve-row-head"><span id="polarDrawDurLbl">Duración (ms)</span><span id="polarDrawDurVal" class="mono">1000</span></div>
@@ -1195,6 +1459,8 @@
           <div id="polarPtsTable" class="table-wrap" style="max-height:200px;overflow:auto;"></div>
         </div>
       </div>
+
+      <div id="polarApplyFlow" class="polar-apply-flow hidden"></div>
 
       <div class="modal-foot">
         <span id="polarNote" style="font-size:12px;color:var(--text-muted);">Interpolación polar y offsets exactos de OmniTool (rampa 20ms + step según esquema).</span>
@@ -1396,7 +1662,8 @@
     { id: "fps_383_182", label: "FPS v383 (hdr 16, sig 182)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 182, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 6, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "fps_383_183", label: "FPS v383 (hdr 16, sig 183)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 183, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "fps_383_184", label: "FPS v383 (hdr 16, sig 184)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 184, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "fps_383_185", label: "FPS v383 (hdr 16, sig 185 — Actual)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 185, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_383_185", label: "FPS v383 (hdr 16, sig 185)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 185, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "fps_383_186", label: "FPS v383 (hdr 16, sig 186 — Actual)", variant: "fps", ver: 383, header: 16, spvar32: true, spvar55Extra: true, cfgCount: 127, sig: 186, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadial8: true, hasRadialMru: true, radialMruBits: 24, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
 
     // PVEPVP schemas (NUM_CFG = 161 internal, 157 when noExitStates)
     { id: "pve_379", label: "PVEPVP v379 (hdr 15, sig 180)", variant: "pvepvp", ver: 379, header: 15, spvar32: false, cfgCount: 146, sig: 180, hair1Bit: true, sr1Bit: true, cc22: false, hasRadial: false, hasCwRel: false, fsCount: 3, fsBitsMax: 63, legacy15: true },
@@ -1413,7 +1680,8 @@
     { id: "pve_389_190", label: "PVEPVP v389 (hdr 19, sig 190)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 190, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 6, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "pve_389_191", label: "PVEPVP v389 (hdr 19, sig 191)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 191, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
     { id: "pve_389_192", label: "PVEPVP v389 (hdr 19, sig 192)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 192, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
-    { id: "pve_389_193", label: "PVEPVP v389 (hdr 19, sig 193 — Actual)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 193, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false }
+    { id: "pve_389_193", label: "PVEPVP v389 (hdr 19, sig 193)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 193, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadialMru: true, radialMruBits: 18, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false },
+    { id: "pve_389_194", label: "PVEPVP v389 (hdr 19, sig 194 — Actual)", variant: "pvepvp", ver: 389, header: 19, spvar32: true, spvar55Extra: true, cfgCount: 161, sig: 194, hair1Bit: false, sr1Bit: false, cc22: true, cc24: true, cc25: true, noAdsDyn: true, packedBtns: true, polarStep10: true, hasCwOffset: true, hasRadial: true, hasRadial8: true, hasRadialMru: true, radialMruBits: 24, hasCwRel: true, noExitStates: true, hasCcArcs: true, hasRemapArcUnion: true, hasHolster: true, fsCount: 4, fsBitsMax: 127, legacy15: false }
   ];
 
   // FPS CFG_META (54 entradas, indices 0..53): [min, max, def, key, label, unit]
@@ -1541,7 +1809,7 @@
     [16, 0, "veh_cruise_btn", "Vehicle Cruise Button", "btn16"],
     [2, 0, "s_radial_mode", "Radial Wheel Mode", "enum:RADIAL_MODE"],
     [16, 3, "s_radial_btn", "Radial Button", "btn16"],
-    [4, 0, "s_radial_count", "Radial Weapons Count", "radial_count"],
+    [6, 0, "s_radial_count", "Radial Weapons Count", "radial_count"],
     [2, 1, "s_radial_tol", "Radial Tolerance", "enum:RADIAL_TOL"],
     [16, 4, "s_radial_safe_btn", "Radial Safe Button", "btn16"],
     [9, 0, "s_radial_slots", "Radial Wheel Slots", "enum:RADIAL_SLOTS"],
@@ -1771,7 +2039,7 @@
   }
 
   const EAR_PROFILE_NAMES = ["DEFAULT", "WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "HEAVY W."];
-  const CW_ASSIGN_LABELS = ["DEFAULT", "WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "HEAVY W.", "WEAPON 6"];
+  const CW_ASSIGN_LABELS = ["DEFAULT", "WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "HEAVY W.", "WEAPON 6", "WEAPON 7", "WEAPON 8"];
   const FAILSAFE_NAMES = ["CUSTOM 1", "CUSTOM 2", "CUSTOM 3", "VEHICLE MODE"];
 
   function getTables(variant) {
@@ -1872,7 +2140,7 @@
     const ccMods = [];
     for (let i = 0; i < NUM_CC_MODS; i++) {
       const steps = [];
-      for (let j = 0; j < 4; j++) steps.push({ action: 0, rel: j + 1, rep: 0, hold: 0, rest: 0, arcActive: false, arcBase: 0, arcSpan: 0 });
+      for (let j = 0; j < 4; j++) steps.push({ action: 0, rel: j + 1, rep: 0, hold: 0, rest: 0, arcActive: false, arcLine: false, arcBase: 0, arcSpan: 0 });
       ccMods.push({ b1: 0, b2: 0, mode: i === 0 ? 1 : 0, cons: defaultCcCons, vm: 24, rndMode: 0, rndVal: 30, actHold: 0, forceRun: 0, vmSync: 0, visible: i === 0, steps });
     }
 
@@ -1911,18 +2179,18 @@
       failsafes,
       parries,
       customWeapons,
-      cwAssign: [0, 1, 2, 3, 4, 5, 6],
+      cwAssign: [0, 1, 2, 3, 4, 5, 6, 7, 8],
       basicAr,
       sSemi: [0, 0, 0, 0, 0],
       turboModes,
       autorunDir: 0,
       autorunBtn: 0,
       adsAltTime: ADS_ALT_TIME_INF,
-      radialAngles: [24, 24, 24, 24, 24, 24],
+      radialAngles: [24, 24, 24, 24, 24, 24, 24, 24],
       radialMruIgn: 0,
       holsterBtn: 0,
       holsterDraw: 0,
-      asArc: { active: false, base: 0, span: 0 }
+      asArc: { active: false, line: false, base: 0, span: 0 }
     };
   }
 
@@ -1943,8 +2211,33 @@
     };
   }
 
+  function unpackRadialMruTo24(raw, bits) {
+    if (bits >= 24) return raw & 0xFFFFFF;
+    if (bits >= 18) return (raw & 63) | (((raw >>> 6) & 4095) << 8);
+    return raw & 63;
+  }
+
+  function packRadialMruFrom24(val24, bits) {
+    if (bits >= 24) return val24 & 0xFFFFFF;
+    if (bits >= 18) return (val24 & 63) | (((val24 >>> 8) & 4095) << 6);
+    return val24 & 63;
+  }
+
+  function normalizeSlotRadial(slot) {
+    if (!slot) return slot;
+    const wasLegacy6 = Array.isArray(slot.radialAngles) && slot.radialAngles.length === 6;
+    if (!Array.isArray(slot.radialAngles)) slot.radialAngles = [];
+    while (slot.radialAngles.length < 8) slot.radialAngles.push(RADIAL_UNSET);
+    if (!Array.isArray(slot.cwAssign)) slot.cwAssign = [];
+    while (slot.cwAssign.length < 9) slot.cwAssign.push(slot.cwAssign.length);
+    if (wasLegacy6 && typeof slot.radialMruIgn === "number") {
+      slot.radialMruIgn = unpackRadialMruTo24(slot.radialMruIgn, 18);
+    }
+    return slot;
+  }
+
   function cloneSlotData(srcSlot, targetSlotIdx) {
-    const copy = JSON.parse(JSON.stringify(srcSlot));
+    const copy = normalizeSlotRadial(JSON.parse(JSON.stringify(srcSlot)));
     copy.slotIndex = targetSlotIdx;
     copy.valid = true;
     return copy;
@@ -2156,6 +2449,7 @@
     const leftCurveIdx = findCfgIdxByKey(schema.variant, "pa_left_curve_mode");
     const arRelIdx = findCfgIdxByKey(schema.variant, "ar_release");
     const adsModeIdx = findCfgIdxByKey(schema.variant, "ads_abuse_mode");
+    const radCountIdx = findCfgIdxByKey(schema.variant, "s_radial_count");
 
     const cfg = new Array(t.numCfg);
     const cfgStored = new Array(t.numCfg).fill(false);
@@ -2177,6 +2471,8 @@
       } else if (i === adsModeIdx && schema.noAdsDyn) {
         const rawMode = r.bpR(0, 2);
         cfg[i] = rawMode === 2 ? 3 : rawMode;
+      } else if (i === radCountIdx && !schema.hasRadial8) {
+        cfg[i] = r.bpR(0, 4);
       } else if (schema.legacy15 && (i === antiStunIdx || i === leftCurveIdx)) {
         cfg[i] = r.bpR(0, 1);
       } else {
@@ -2207,7 +2503,7 @@
       const rel = r.bpR(0, 15);
       const rep = r.bpR(0, 15);
       const [hold, rest] = r.bpR2_5k();
-      ccSteps.push({ action: act, rel, rep, hold, rest, arcActive: false, arcBase: 0, arcSpan: 0 });
+      ccSteps.push({ action: act, rel, rep, hold, rest, arcActive: false, arcLine: false, arcBase: 0, arcSpan: 0 });
     }
     let ccB1Arr = null, ccB2Arr = null;
     if (schema.packedBtns) {
@@ -2324,7 +2620,7 @@
     }
 
     let cwAssignRaw = r.polarPackRead(20);
-    const cwAssign = new Array(7).fill(0);
+    const cwAssign = new Array(9).fill(0);
     for (let i = 0; i < 6; i++) {
       cwAssign[i] = clamp(cwAssignRaw % 10, 0, NUM_CUSTOM_WEAPONS - 1);
       cwAssignRaw = Math.floor(cwAssignRaw / 10);
@@ -2387,11 +2683,25 @@
 
     const radialAngles = [];
     if (schema.hasRadial) {
-      for (let i = 0; i < 6; i++) radialAngles.push(clamp(r.polarPackRead(5), 0, RADIAL_UNSET));
-      cwAssign[6] = r.bpR(0, NUM_CUSTOM_WEAPONS - 1);
+      const radSlots = schema.hasRadial8 ? 8 : 6;
+      for (let i = 0; i < radSlots; i++) radialAngles.push(clamp(r.polarPackRead(5), 0, RADIAL_UNSET));
+      for (let i = radSlots; i < 8; i++) radialAngles.push(RADIAL_UNSET);
+      if (schema.hasRadial8) {
+        let cwaRaw = Math.min(r.polarPackRead(10), 999);
+        for (let i = 6; i < 9; i++) {
+          cwAssign[i] = clamp(cwaRaw % 10, 0, NUM_CUSTOM_WEAPONS - 1);
+          cwaRaw = Math.floor(cwaRaw / 10);
+        }
+      } else {
+        cwAssign[6] = r.bpR(0, NUM_CUSTOM_WEAPONS - 1);
+        cwAssign[7] = 7;
+        cwAssign[8] = 8;
+      }
     } else {
-      for (let i = 0; i < 6; i++) radialAngles.push(RADIAL_UNSET);
+      for (let i = 0; i < 8; i++) radialAngles.push(RADIAL_UNSET);
       cwAssign[6] = 6;
+      cwAssign[7] = 7;
+      cwAssign[8] = 8;
     }
 
     const cwOffX = new Array(NUM_CUSTOM_WEAPONS).fill(0);
@@ -2406,8 +2716,16 @@
 
     const actualSig = r.bpR(0, 255);
     const radialMruBits = schema.radialMruBits || 6;
-    const radialMruIgn = schema.hasRadialMru ? r.polarPackRead(radialMruBits) : 0;
-    let asArc = { active: false, base: 0, span: 0 };
+    const radialMruIgn = schema.hasRadialMru ? unpackRadialMruTo24(r.polarPackRead(radialMruBits), radialMruBits) : 0;
+    const unpackArc10 = (raw) => {
+      if (raw > 972 && raw <= 1008) return { active: true, line: true, base: (raw - 973) * 10, span: 0 };
+      if (raw > 0 && raw <= 972) {
+        const v0 = raw - 1;
+        return { active: true, line: false, base: (v0 % 36) * 10, span: Math.floor(v0 / 36) * 12 };
+      }
+      return null;
+    };
+    let asArc = { active: false, line: false, base: 0, span: 0 };
     if (schema.hasRemapArcUnion) {
       const hasCustomRemap = r.polarPackRead(1);
       let arcLimit = 6;
@@ -2416,38 +2734,35 @@
         for (let i = 1; i <= 13; i += 4) buttonMap.push(...r.bpR4_17());
         arcLimit = 2;
       } else {
-        const rawAs = r.polarPackRead(12);
-        if (rawAs > 0 && rawAs <= 972) {
-          const v0 = rawAs - 1;
-          asArc = { active: true, base: (v0 % 36) * 10, span: Math.floor(v0 / 36) * 12 };
-        }
+        const decAs = unpackArc10(r.polarPackRead(12));
+        if (decAs) asArc = decAs;
       }
       for (let i = 0; i < arcLimit; i++) {
         const raw = r.polarPackRead(14);
-        let t1 = raw >>> 4;
-        if (t1 > 0 && t1 <= 972) {
-          t1--;
+        const dec = unpackArc10(raw >>> 4);
+        if (dec) {
           const stIdx = raw & 15;
           const st = ccSteps[stIdx];
           if (st && st.action >= 21 && st.action <= 23) {
             st.arcActive = true;
-            st.arcBase = (t1 % 36) * 10;
-            st.arcSpan = Math.floor(t1 / 36) * 12;
+            st.arcLine = dec.line;
+            st.arcBase = dec.base;
+            st.arcSpan = dec.span;
           }
         }
       }
     } else if (schema.hasCcArcs) {
       for (let i = 0; i < 2; i++) {
         const raw = r.polarPackRead(14);
-        let t1 = raw >>> 4;
-        if (t1 > 0 && t1 <= 972) {
-          t1--;
+        const dec = unpackArc10(raw >>> 4);
+        if (dec) {
           const stIdx = raw & 15;
           const st = ccSteps[stIdx];
           if (st && st.action >= 21 && st.action <= 23) {
             st.arcActive = true;
-            st.arcBase = (t1 % 36) * 10;
-            st.arcSpan = Math.floor(t1 / 36) * 12;
+            st.arcLine = dec.line;
+            st.arcBase = dec.base;
+            st.arcSpan = dec.span;
           }
         }
       }
@@ -2762,6 +3077,7 @@
     const antiStunIdx = findCfgIdxByKey(schema.variant, "antistun_mode");
     const leftCurveIdx = findCfgIdxByKey(schema.variant, "pa_left_curve_mode");
     const adsModeIdx = findCfgIdxByKey(schema.variant, "ads_abuse_mode");
+    const radCountIdx = findCfgIdxByKey(schema.variant, "s_radial_count");
 
     const slotStats = [];
     for (let s = 0; s < 4; s++) {
@@ -2781,6 +3097,8 @@
           const raw = slot.cfg[i];
           const mapped = raw === 3 ? 2 : (raw === 2 ? 0 : clamp(raw, 0, 1));
           w.bpW(mapped, 0, 2);
+        } else if (i === radCountIdx && !schema.hasRadial8) {
+          w.bpW(clamp(slot.cfg[i], 0, 4), 0, 4);
         } else if (schema.legacy15 && (i === antiStunIdx || i === leftCurveIdx)) {
           w.bpW(clamp(slot.cfg[i], 0, 1), 0, 1);
         } else {
@@ -2947,8 +3265,16 @@
         for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) w.bpW(slot.customWeapons[i].arRelease, 100, 500);
       }
       if (schema.hasRadial) {
-        for (let i = 0; i < 6; i++) w.polarPackWrite(clamp(slot.radialAngles[i], 0, RADIAL_UNSET), 5);
-        w.bpW(slot.cwAssign[6], 0, NUM_CUSTOM_WEAPONS - 1);
+        const radSlots = schema.hasRadial8 ? 8 : 6;
+        for (let i = 0; i < radSlots; i++) w.polarPackWrite(clamp(slot.radialAngles[i] ?? RADIAL_UNSET, 0, RADIAL_UNSET), 5);
+        if (schema.hasRadial8) {
+          const a6 = clamp(slot.cwAssign[6] ?? 6, 0, 9);
+          const a7 = clamp(slot.cwAssign[7] ?? 7, 0, 9);
+          const a8 = clamp(slot.cwAssign[8] ?? 8, 0, 9);
+          w.polarPackWrite(a6 + (a7 * 10) + (a8 * 100), 10);
+        } else {
+          w.bpW(slot.cwAssign[6] ?? 6, 0, NUM_CUSTOM_WEAPONS - 1);
+        }
       }
       if (schema.hasCwOffset) {
         for (let i = 0; i < NUM_CUSTOM_WEAPONS; i++) {
@@ -2963,12 +3289,13 @@
       if (schema.hasRadialMru) {
         const radialMruBits = schema.radialMruBits || 6;
         const radialMruMask = (1 << radialMruBits) - 1;
-        w.polarPackWrite((slot.radialMruIgn ?? 0) & radialMruMask, radialMruBits);
+        w.polarPackWrite(packRadialMruFrom24(slot.radialMruIgn ?? 0, radialMruBits) & radialMruMask, radialMruBits);
       }
-      const packArc10 = (baseDeg, spanDeg) => {
+      const packArc10 = (baseDeg, spanDeg, isLine) => {
         const baseH = clamp(Math.round(clamp(baseDeg ?? 0, 0, 358) / 2), 0, 179);
-        const spanH = clamp(Math.round(clamp(spanDeg ?? 0, 0, 318) / 2), 0, 159);
         const bq = Math.floor((baseH + 2) / 5) % 36;
+        if (isLine) return 973 + bq;
+        const spanH = clamp(Math.round(clamp(spanDeg ?? 0, 0, 318) / 2), 0, 159);
         const sq = Math.min(Math.floor((spanH + 3) / 6), 26);
         return 1 + bq + (sq * 36);
       };
@@ -2983,14 +3310,14 @@
           }
           arcLimit = 2;
         } else {
-          const asVal = slot.asArc?.active ? packArc10(slot.asArc.base, slot.asArc.span) : 0;
+          const asVal = slot.asArc?.active ? packArc10(slot.asArc.base, slot.asArc.span, !!slot.asArc.line) : 0;
           w.polarPackWrite(asVal, 12);
         }
         let savedArcs = 0;
         for (let i = 0; i < 16; i++) {
           const st = flatSteps[i];
           if (savedArcs < arcLimit && st.action >= 21 && st.action <= 23 && st.arcActive) {
-            w.polarPackWrite(i | (packArc10(st.arcBase, st.arcSpan) << 4), 14);
+            w.polarPackWrite(i | (packArc10(st.arcBase, st.arcSpan, !!st.arcLine) << 4), 14);
             savedArcs++;
           }
         }
@@ -3000,7 +3327,7 @@
         for (let i = 0; i < 16; i++) {
           const st = flatSteps[i];
           if (savedArcs < 2 && st.action >= 21 && st.action <= 23 && st.arcActive) {
-            w.polarPackWrite(i | (packArc10(st.arcBase, st.arcSpan) << 4), 14);
+            w.polarPackWrite(i | (packArc10(st.arcBase, st.arcSpan, !!st.arcLine) << 4), 14);
             savedArcs++;
           }
         }
@@ -3216,6 +3543,7 @@
       dzMeasureNow: "Medir reposo (4s)",
       dzReset: "Reiniciar picos",
       dzApplyBtn: "Aplicar al Slot {n}",
+      dzUseWizard: "Usar en el asistente",
       dzNoDocApply: "Carga o crea un perfil para aplicar",
       dzAppliedMsg: "Deadzones aplicadas al Slot {n}: Deadzone P. = {rs}%, Deadzone L. = {ls}%.",
       dzAxialHint: "Drift dominante en un solo eje detectado en RS (|X|={x}% vs |Y|={y}%). Si notas micro-desvío lateral/vertical, prueba subir <strong>DZ Axial</strong>.",
@@ -3233,6 +3561,23 @@
       polarRestart: "Reiniciar",
       polarApplyBtn: "Aplicar arma al Slot {n}",
       polarAppliedMsg: "Arma #{w} ({name}) aplicada al Slot {n}.",
+      polarApplyTitle: "¿A qué arma aplicar este patrón?",
+      polarApplyNameLbl: "Nombre corto (opcional, máx. 8)",
+      polarApplySlotHint: "Se guardará en #{w} ({name})",
+      polarApplyFireType: "Tipo de disparo (Force Semi)",
+      polarFireAuto: "Automática (Full-Auto)",
+      polarFireSemi: "Semiautomática (Force Semi)",
+      polarSemiModeLbl: "Modo de Force Semi",
+      polarSemiAdsFire: "Solo al apuntar y disparar (ADS+FIRE — recomendado)",
+      polarSemiOn: "Siempre al disparar (ON — cadera y ADS)",
+      polarSemiHint: "Force Semi dispara automáticamente al mantener el gatillo en armas semiautomáticas.",
+      polarApplyBack: "← Volver a editar",
+      polarApplySaveTo: "✔ Guardar en {target}",
+      polarDoneBadge: "Guardado en {target} (#{w} {name}) · Force Semi: {semi}",
+      polarDoneAskNext: "¿Quieres dibujar o configurar el recoil de otra arma ahora?",
+      polarDoneNextBtn: "🎯 Configurar {target}",
+      polarDoneFinishBtn: "Finalizar y cerrar",
+      polarUtilTag: "Util",
       aaApplyBtn: "Aplicar AA al Slot {n}",
       aaAppliedMsg: "Ajustes de Aim Assist aplicados al Slot {n}.",
       toolsTabRadial: "Rueda Radial",
@@ -3286,6 +3631,7 @@
       polarViewLbl: "Vista",
       polarInteractLbl: "Modo",
       polarDrawTitle: "Trazo en pared → Polar",
+      polarDrawDirHint: "Dibuja hacia dónde suben las balas en la pared (de abajo hacia arriba).",
       polarDrawClear: "Limpiar",
       polarSuggestBasic: "Sugerir BASIC AR",
       polarDrawDurLbl: "Duración (ms)",
@@ -3311,7 +3657,25 @@
       userPresetDeleted: "Preset de usuario eliminado.",
       userPresetNeedName: "Escribe un nombre para guardar el preset.",
       userPresetImported: "{n} preset(s) importado(s).",
-      userPresetBadFile: "Archivo JSON de presets inválido."
+      userPresetBadFile: "Archivo JSON de presets inválido.",
+      welcomeTitle: "¿Primera vez? Configura tu primer perfil paso a paso",
+      welcomeSub: "El Asistente te hace unas preguntas cortas sobre tu juego y prepara el perfil listo para exportar a Zen Studio.",
+      welcomeFpsTitle: "OmniTool FPS",
+      welcomeFpsDesc: "Competitivo / PvP. Sin lectura de vibración (más ligero y determinista).",
+      welcomePveTitle: "OmniTool PVEPVP",
+      welcomePveDesc: "PvE, campaña o juegos con vibración. Incluye Smart Rapid Fire por vibración.",
+      welcomeWizFpsBtn: "✨ Asistente — FPS",
+      welcomeWizPveBtn: "✨ Asistente — PVEPVP",
+      welcomeFootHtml: "¿Ya tienes archivos? Arrastra tu par <code>.pvar</code> + <code>.bvar</code> arriba, o usa <strong>Nuevo FPS</strong> / <strong>Nuevo PVEPVP</strong> para editar desde fábrica.",
+      techDetailsSummary: "Opciones técnicas / Migración de versión",
+      modeBasic: "Modo: Básico",
+      modeAdvanced: "Modo: Avanzado",
+      modeHiddenCount: "{n} avanzados ocultos",
+      zenHintTitle: "Siguiente paso: cargar estos archivos en Zen Studio",
+      zenHintStep1: "Abre Zen Studio y ve a la pestaña Programmer.",
+      zenHintStep2: "Haz clic en la ranura (slot) donde tienes programado OmniTool (o arrastra el archivo .gpc ahí).",
+      zenHintStep3: "En el menú de la ranura, importa tus archivos .pvar y .bvar (o restaura el respaldo) y pulsa Program Device.",
+      zenHintDismiss: "Entendido, no volver a mostrar"
     },
     en: {
       stBad: "DAMAGED → factory",
@@ -3469,6 +3833,7 @@
       dzMeasureNow: "Measure rest (4s)",
       dzReset: "Reset peaks",
       dzApplyBtn: "Apply to Slot {n}",
+      dzUseWizard: "Use in the wizard",
       dzNoDocApply: "Load or create a profile to apply",
       dzAppliedMsg: "Deadzones applied to Slot {n}: Physical DZ = {rs}%, Left DZ = {ls}%.",
       dzAxialHint: "Axis-dominant drift detected on RS (|X|={x}% vs |Y|={y}%). If you feel micro-drift on one axis, consider raising <strong>DZ Axial</strong>.",
@@ -3486,6 +3851,23 @@
       polarRestart: "Restart",
       polarApplyBtn: "Apply weapon to Slot {n}",
       polarAppliedMsg: "Weapon #{w} ({name}) applied to Slot {n}.",
+      polarApplyTitle: "Which weapon should get this pattern?",
+      polarApplyNameLbl: "Short name (optional, max 8)",
+      polarApplySlotHint: "Will save into #{w} ({name})",
+      polarApplyFireType: "Fire type (Force Semi)",
+      polarFireAuto: "Full-Auto (Force Semi OFF)",
+      polarFireSemi: "Semi-Auto (Force Semi)",
+      polarSemiModeLbl: "Force Semi mode",
+      polarSemiAdsFire: "Aim + Fire only (ADS+FIRE — recommended)",
+      polarSemiOn: "Always while firing (ON — hip & ADS)",
+      polarSemiHint: "Force Semi auto-fires semi-auto weapons while you hold the trigger.",
+      polarApplyBack: "← Back to edit",
+      polarApplySaveTo: "✔ Save to {target}",
+      polarDoneBadge: "Saved to {target} (#{w} {name}) · Force Semi: {semi}",
+      polarDoneAskNext: "Want to draw or configure recoil for another weapon now?",
+      polarDoneNextBtn: "🎯 Configure {target}",
+      polarDoneFinishBtn: "Finish & close",
+      polarUtilTag: "Util",
       aaApplyBtn: "Apply AA to Slot {n}",
       aaAppliedMsg: "Aim Assist settings applied to Slot {n}.",
       toolsTabRadial: "Radial Wheel",
@@ -3539,6 +3921,7 @@
       polarViewLbl: "View",
       polarInteractLbl: "Mode",
       polarDrawTitle: "Wall stroke → Polar",
+      polarDrawDirHint: "Draw the direction bullets climb on the wall (bottom to top).",
       polarDrawClear: "Clear",
       polarSuggestBasic: "Suggest BASIC AR",
       polarDrawDurLbl: "Duration (ms)",
@@ -3564,7 +3947,25 @@
       userPresetDeleted: "User preset deleted.",
       userPresetNeedName: "Enter a name to save the preset.",
       userPresetImported: "{n} preset(s) imported.",
-      userPresetBadFile: "Invalid preset JSON file."
+      userPresetBadFile: "Invalid preset JSON file.",
+      welcomeTitle: "First time? Set up your first profile step by step",
+      welcomeSub: "The Wizard asks a few quick questions about your game and prepares a profile ready to export to Zen Studio.",
+      welcomeFpsTitle: "OmniTool FPS",
+      welcomeFpsDesc: "Competitive / PvP. No rumble reading (lighter and deterministic).",
+      welcomePveTitle: "OmniTool PVEPVP",
+      welcomePveDesc: "PvE, campaign or rumble-based games. Includes vibration-based Smart Rapid Fire.",
+      welcomeWizFpsBtn: "✨ Wizard — FPS",
+      welcomeWizPveBtn: "✨ Wizard — PVEPVP",
+      welcomeFootHtml: "Already have files? Drop your <code>.pvar</code> + <code>.bvar</code> pair above, or use <strong>New FPS</strong> / <strong>New PVEPVP</strong> to start from factory.",
+      techDetailsSummary: "Technical options / Version migration",
+      modeBasic: "Mode: Basic",
+      modeAdvanced: "Mode: Advanced",
+      modeHiddenCount: "{n} advanced hidden",
+      zenHintTitle: "Next step: load these files into Zen Studio",
+      zenHintStep1: "Open Zen Studio and go to the Programmer tab.",
+      zenHintStep2: "Click the slot where OmniTool is programmed (or drag the .gpc script into it).",
+      zenHintStep3: "From the slot menu, import your .pvar and .bvar files (or restore backup) and press Program Device.",
+      zenHintDismiss: "Got it, don't show again"
     }
   };
 
@@ -3602,7 +4003,12 @@
     writtenFiles: new Set(),
     saveDirHandle: null,
     lastSaveHandle: null,
-    saveFeedback: null
+    saveFeedback: null,
+    expTechOpen: false,
+    showZenHint: false,
+    zenHintDismissed: (() => { try { return localStorage.getItem("omnitool_zen_hint_dismissed") === "1"; } catch (_) { return false; } })(),
+    simpleMode: (() => { try { return localStorage.getItem("omnitool_editor_simple_mode") === "1"; } catch (_) { return false; } })(),
+    hiddenInBasic: 0
   };
 
   function tr(key, vars = {}) {
@@ -3617,7 +4023,7 @@
   // Ayuda contextual por seccion (icono "?" al pasar el puntero / tocar)
   const SECTION_HELP = {
     es: {
-      "export": "Panel general del respaldo: variante (FPS / PVEPVP), esquema destino para migrar entre versiones, slot activo y exportación.\n\n«Round-trip binario OK» confirma que lo exportado se vuelve a leer idéntico. «Máx. bits/slot» indica cuánto espacio de memoria usa el slot más lleno.\n\nPara la versión más reciente del script elige el esquema «Actual» (FPS v383 sig 185 / PVEPVP v389 sig 193).",
+      "export": "Panel general del respaldo: variante (FPS / PVEPVP), esquema destino para migrar entre versiones, slot activo y exportación.\n\n«Round-trip binario OK» confirma que lo exportado se vuelve a leer idéntico. «Máx. bits/slot» indica cuánto espacio de memoria usa el slot más lleno.\n\nPara la versión más reciente del script elige el esquema «Actual» (FPS v{fpsVer} sig {fpsSig} / PVEPVP v{pveVer} sig {pveSig}).",
       "ar-adv": "Motor ADVANCED (polar): hasta 10 Custom Weapons (A–J) con 2–5 puntos de ángulo y magnitud.\n\nBrújula de ángulos: 0° = arriba · 90° = derecha · 180° = abajo · 270° = izquierda. Para compensar retroceso vertical puro usa 180°.\n\nCada arma guarda su AR Release, Force Semi y Offset, y se asigna a Default, W1–W4, Pesada o a la Radial Wheel.",
       "ar-basic": "Motor BASIC (cartesiano por fases): perfiles Default, W1–W4 y Pesada con fuerza inicial, KICK, DECAY y SUSTAIN.\n\nAquí también están la cadencia del Rapid Fire (Hold / Rest), Hipfire AR %, AR Release global (bajo = AR firme, alto = flicks libres) y Omni-Guard, que limita tu propio stick en ADS + disparo.",
       "smart-rf": "Solo PVEPVP. Rapid Fire inteligente que detecta armas semiautomáticas por la vibración del mando, con sus umbrales, ventanas y filtros de rumble.\n\nIncluye los perfiles Progressive AR (normal y semi) que se aplican según el tipo de arma detectado.",
@@ -3625,7 +4031,7 @@
       "pa": "Precision Aim rehace la respuesta del stick derecho (curvas EXP / LINEAR y zonas muertas) para quitar recorrido muerto y afinar los micro-ajustes.\n\nModos: OFF · ADS (solo apuntando) · ON (siempre) · CLASSIC (para juegos con zona muerta cuadrada por eje).",
       "ads-auto": "ADS Abuse: apunta y desapunta muy rápido para aprovechar el aim assist.\nAutorun: corre automáticamente (TOGGLE / HOLD / SPAM).\nHair Triggers: gatillos que responden con poco recorrido.\nQuick-Loot: mantén X y luego RT para recoger todo.",
       "sync-def": "Weapon Sync detecta qué arma tienes en la mano y cambia su perfil de AR y Force Semi (el LED cambia de color por arma).\n\nDefine Buttons le dice al script qué botón del juego es ADS, disparo, cambio de arma, etc.\n\nRemapper intercambia botones. Ojo: con algún botón remapeado el slot queda con 2 CC ARC y se descarta el ARC del Anti-Stun.",
-      "cc": "Cancel Combos: hasta 4 módulos de 4 pasos cada uno para cancelar animaciones con timing exacto.\n\nCada paso puede pulsar botones, llamar a otro CC, hacer STUN (giro de stick) o HOOK.\nModos: ON (mientras mantienes) · TOGGLE · ONCE. CC Override apaga los demás combos al activarse.",
+      "cc": "Cancel Combos: hasta 4 módulos de 4 pasos cada uno para cancelar animaciones con timing exacto.\n\nCada paso puede pulsar botones, llamar a otro CC, hacer STUN (giro de stick) o HOOK (fuente de rumble: AB / A / B / ALL).\nModos: ON (mientras mantienes) · TOGGLE · ONCE (1 pasada sin bucle; al soltar se corta salvo con ForceRun). CC Override apaga los demás combos al activarse.",
       "utils": "Utilidades: Slide Cancel, Parry universal, Easy Ulti, Auto-Ping, Anti-Stun, Rumble Reducer y Stick Reducer.\n\nAnti-Stun gira el stick para salir de aturdimientos. El Anti-Stun de aquí y los pasos STUN de los Cancel Combos funcionan por separado (cada uno con su ARC, velocidad y sentido); si mueven el mismo stick, gana el del CC.",
       "turbo-fs": "Turbo por botón: da 1 o 2 toques y mantén para activarlo; sin afectar el uso normal del botón.\n\nVehículo: gas / freno máximo y botón de cruise.\n\nFailsafes: botones de pánico que apagan todos los mods al instante y te dejan en un estado seguro.",
       "raw": "Vista técnica de los valores crudos SPVAR / BVAR que se escribirán en el archivo. Sirve para depurar o comparar; no necesitas tocarla para editar.",
@@ -3637,11 +4043,11 @@
       "tool-radial": "Rueda Radial: dibuja la rueda de armas tal como la interpreta el script: cuántos sectores tiene, la tolerancia de ángulo y qué arma cae en cada posición.\n\nLa tabla avisa si dos armas se pisan (CONFLICTO) o si alguna queda sin asignar. Corrige y pulsa «Aplicar Rueda».",
       "tool-diff": "Comparador: pone dos slots lado a lado y lista solo lo que cambia.\n\nB puede ser otro slot de este archivo, los valores de fábrica o un slot de otro par .pvar/.bvar («Cargar B»). Usa «Filtrar» para buscar un ajuste y el botón «A→B» para copiar un valor concreto de A hacia B.",
       "m-import": "Importar slot: trae la configuración completa de uno de los 4 slots de otro respaldo (.pvar + .bvar) y la copia en el slot que estás editando.\n\nFunciona entre versiones y también entre FPS y PVEPVP (los ajustes que no existen en la otra variante quedan en fábrica). Marca «Copiar también el nombre» si quieres traer el nombre del slot.",
-      "m-preset": "Presets: COD, Destiny 2 y Dead Island 2 son configuraciones basadas en las opciones de fábrica, con los ajustes de cada juego. Al aplicar uno se reemplazan todos los ajustes del slot (aim assist, deadzones, Cancel Combos, Slide Cancel, Parry, Turbo…) y se conservan tus armas: Custom Weapons, perfiles BASIC, asignaciones y rueda radial. La tabla muestra exactamente qué va a cambiar.\n\nTambién puedes guardar tu configuración actual como preset de usuario (todo, solo armas o solo ajustes). Esos presets se guardan en este navegador: usa «Exportar .json» para respaldarlos o pasarlos a otro PC.",
+      "m-preset": "Presets: COD, Destiny 2 y Dead Island 2 son configuraciones basadas en las opciones de fábrica, con los ajustes de cada juego. Al aplicar uno se reemplazan todos los ajustes del slot (aim assist, deadzones, Cancel Combos, Slide Cancel, Parry, Turbo…) y se conservan tus armas: Custom Weapons, perfiles BASIC, asignaciones y rueda radial. La tabla muestra exactamente qué va a cambiar.\n\n«✨ Crear con asistente» te hace preguntas sobre tu juego (botones, armas, arma pesada, rueda radial, aim assist, drift, vehículos y pausa) y arma un preset con tus respuestas; puedes aplicarlo directo o guardarlo.\n\nTambién puedes guardar tu configuración actual como preset de usuario (todo, solo armas o solo ajustes). Esos presets se guardan en este navegador: usa «Exportar .json» para respaldarlos o pasarlos a otro PC.",
       "m-conflict": "Detector de conflictos: revisa qué botones físicos usan varios mods a la vez en este slot.\n\nVerde = compartición válida (por ejemplo, toque vs mantener). Ámbar / rojo = posible choque: dos mods se activarían con el mismo botón o uno «consume» el botón del otro."
     },
     en: {
-      "export": "Backup overview: variant (FPS / PVEPVP), target schema for migrating between versions, active slot and export.\n\n\"Binary round-trip OK\" confirms the exported files read back identically. \"Max bits/slot\" shows how much memory the fullest slot uses.\n\nFor the latest script version pick the \"Actual\" schema (FPS v383 sig 185 / PVEPVP v389 sig 193).",
+      "export": "Backup overview: variant (FPS / PVEPVP), target schema for migrating between versions, active slot and export.\n\n\"Binary round-trip OK\" confirms the exported files read back identically. \"Max bits/slot\" shows how much memory the fullest slot uses.\n\nFor the latest script version pick the \"Actual\" schema (FPS v{fpsVer} sig {fpsSig} / PVEPVP v{pveVer} sig {pveSig}).",
       "ar-adv": "ADVANCED engine (polar): up to 10 Custom Weapons (A–J) with 2–5 angle/magnitude points.\n\nAngle compass: 0° = up · 90° = right · 180° = down · 270° = left. Use 180° to counter pure vertical recoil.\n\nEach weapon keeps its own AR Release, Force Semi and Offset, and is assigned to Default, W1–W4, Heavy or the Radial Wheel.",
       "ar-basic": "BASIC engine (phased cartesian): Default, W1–W4 and Heavy profiles with initial strength, KICK, DECAY and SUSTAIN.\n\nAlso holds Rapid Fire cadence (Hold / Rest), Hipfire AR %, global AR Release (low = firm AR, high = free flicks) and Omni-Guard, which limits your own stick during ADS + fire.",
       "smart-rf": "PVEPVP only. Smart Rapid Fire that detects semi-auto weapons from controller rumble, with its thresholds, windows and rumble filters.\n\nIncludes the Progressive AR profiles (normal and semi) applied by detected weapon type.",
@@ -3649,7 +4055,7 @@
       "pa": "Precision Aim reshapes right-stick response (EXP / LINEAR curves and deadzones) to remove dead travel and refine micro-adjustments.\n\nModes: OFF · ADS (only while aiming) · ON (always) · CLASSIC (for games with a square per-axis deadzone).",
       "ads-auto": "ADS Abuse: aims in and out very fast to exploit aim assist.\nAutorun: automatic sprint (TOGGLE / HOLD / SPAM).\nHair Triggers: triggers that fire with minimal travel.\nQuick-Loot: hold X then RT to pick up everything.",
       "sync-def": "Weapon Sync tracks which weapon is in your hands and switches its AR and Force Semi profile (LED color per weapon).\n\nDefine Buttons tells the script which game button is ADS, fire, weapon swap, etc.\n\nRemapper swaps buttons. Note: with any button remapped the slot keeps only 2 CC ARCs and the Anti-Stun ARC is dropped.",
-      "cc": "Cancel Combos: up to 4 modules of 4 steps each for frame-accurate animation canceling.\n\nEach step can press buttons, call another CC, run a STUN (stick spin) or a HOOK.\nModes: ON (while held) · TOGGLE · ONCE. CC Override stops other combos when one starts.",
+      "cc": "Cancel Combos: up to 4 modules of 4 steps each for frame-accurate animation canceling.\n\nEach step can press buttons, call another CC, run a STUN (stick spin) or a HOOK (rumble source: AB / A / B / ALL).\nModes: ON (while held) · TOGGLE · ONCE (1 pass, no loop; stops on release unless ForceRun is ON). CC Override stops other combos when one starts.",
       "utils": "Utilities: Slide Cancel, universal Parry, Easy Ulti, Auto-Ping, Anti-Stun, Rumble Reducer and Stick Reducer.\n\nAnti-Stun spins the stick to break stuns. This Anti-Stun and Cancel Combo STUN steps run independently (each with its own ARC, speed and direction); if both drive the same stick, the CC wins.",
       "turbo-fs": "Per-button Turbo: tap 1 or 2 times then hold to activate it, without affecting normal use of the button.\n\nVehicle: max gas / brake and cruise button.\n\nFailsafes: panic buttons that stop every mod instantly and leave you in a safe state.",
       "raw": "Technical view of the raw SPVAR / BVAR values that will be written to the files. Useful for debugging or comparing; you don't need it to edit.",
@@ -3661,21 +4067,34 @@
       "tool-radial": "Radial Wheel: draws the weapon wheel the way the script reads it: number of sectors, angle tolerance and which weapon sits at each position.\n\nThe table warns when two weapons overlap (CONFLICT) or one is left unassigned. Fix it and press \"Apply Wheel\".",
       "tool-diff": "Compare: puts two slots side by side and lists only what differs.\n\nB can be another slot of this file, factory defaults or a slot from another .pvar/.bvar pair (\"Load B\"). Use \"Filter\" to find a setting and the \"A→B\" button to copy a single value from A to B.",
       "m-import": "Import slot: brings the full configuration of one of the 4 slots from another backup (.pvar + .bvar) into the slot you are editing.\n\nWorks across versions and between FPS and PVEPVP (settings that don't exist in the other variant stay at factory). Tick \"Also copy the name\" to bring the slot name too.",
-      "m-preset": "Presets: COD, Destiny 2 and Dead Island 2 are configurations based on factory options, with each game's tweaks. Applying one replaces every setting of the slot (aim assist, deadzones, Cancel Combos, Slide Cancel, Parry, Turbo…) and keeps your weapons: Custom Weapons, BASIC profiles, assignments and radial wheel. The table shows exactly what will change.\n\nYou can also save your current setup as a user preset (everything, weapons only or settings only). Those presets live in this browser: use \"Export .json\" to back them up or move them to another PC.",
+      "m-preset": "Presets: COD, Destiny 2 and Dead Island 2 are configurations based on factory options, with each game's tweaks. Applying one replaces every setting of the slot (aim assist, deadzones, Cancel Combos, Slide Cancel, Parry, Turbo…) and keeps your weapons: Custom Weapons, BASIC profiles, assignments and radial wheel. The table shows exactly what will change.\n\n\"✨ Build with wizard\" asks questions about your game (buttons, weapons, heavy weapon, radial wheel, aim assist, drift, vehicles and pause) and builds a preset from your answers; you can apply it right away or save it.\n\nYou can also save your current setup as a user preset (everything, weapons only or settings only). Those presets live in this browser: use \"Export .json\" to back them up or move them to another PC.",
       "m-conflict": "Conflict detector: checks which physical buttons are used by several mods at once in this slot.\n\nGreen = valid share (e.g. tap vs hold). Amber / red = possible clash: two mods would trigger on the same button, or one \"consumes\" the other's button."
     }
   };
+  function getSectionHelp(id) {
+    const dict = SECTION_HELP[state.lang] || SECTION_HELP.es;
+    let txt = dict[id] || "";
+    if (id === "export" && txt) {
+      const fps = getLatestSchema("fps");
+      const pve = getLatestSchema("pvepvp");
+      txt = txt
+        .replaceAll("{fpsVer}", String(fps.ver))
+        .replaceAll("{fpsSig}", String(fps.sig))
+        .replaceAll("{pveVer}", String(pve.ver))
+        .replaceAll("{pveSig}", String(pve.sig));
+    }
+    return txt;
+  }
   // Rellena los "?" escritos en el HTML estatico (modales / Herramientas) segun el idioma
   function refreshStaticHelpTips() {
-    const dict = SECTION_HELP[state.lang] || SECTION_HELP.es;
     const aria = state.lang === "en" ? "What does this do?" : "¿Qué hace esto?";
     for (const el of document.querySelectorAll(".help-tip[data-help-id]")) {
-      el.dataset.help = dict[el.dataset.helpId] || "";
+      el.dataset.help = getSectionHelp(el.dataset.helpId);
       el.setAttribute("aria-label", aria);
     }
   }
   function helpTipHtml(id) {
-    const txt = (SECTION_HELP[state.lang] || SECTION_HELP.es)[id];
+    const txt = getSectionHelp(id);
     if (!txt) return "";
     const aria = state.lang === "en" ? "What does this section do?" : "¿Qué hace esta sección?";
     return `<span class="help-tip" tabindex="0" role="button" aria-label="${escHtml(aria)}" data-help="${escHtml(txt)}">?</span>`;
@@ -3742,9 +4161,51 @@
     slotTabs: document.getElementById("slotTabs"),
     slotToolbar: document.getElementById("slotToolbar"),
     cardsContainer: document.getElementById("cardsContainer"),
+    modeToggleBtn: document.getElementById("modeToggleBtn"),
+    basicHiddenCount: document.getElementById("basicHiddenCount"),
     expandAllBtn: document.getElementById("expandAllBtn"),
     collapseAllBtn: document.getElementById("collapseAllBtn")
   };
+
+  function renderEmptyState() {
+    els.emptyState.innerHTML = `
+      <div class="welcome-card">
+        <h2>${escHtml(tr("welcomeTitle"))}</h2>
+        <p class="welcome-sub">${escHtml(tr("welcomeSub"))}</p>
+        <div class="welcome-grid">
+          <div class="welcome-variant">
+            <strong>${escHtml(tr("welcomeFpsTitle"))}</strong>
+            <span>${escHtml(tr("welcomeFpsDesc"))}</span>
+            <div class="welcome-actions" style="margin-top:4px;">
+              <button id="emptyWizFpsBtn" class="btn btn-preset btn-sm" type="button">${escHtml(tr("welcomeWizFpsBtn"))}</button>
+            </div>
+          </div>
+          <div class="welcome-variant">
+            <strong>${escHtml(tr("welcomePveTitle"))}</strong>
+            <span>${escHtml(tr("welcomePveDesc"))}</span>
+            <div class="welcome-actions" style="margin-top:4px;">
+              <button id="emptyWizPveBtn" class="btn btn-preset btn-sm" type="button">${escHtml(tr("welcomeWizPveBtn"))}</button>
+            </div>
+          </div>
+        </div>
+        <div class="welcome-foot">${tr("welcomeFootHtml")}</div>
+      </div>
+    `;
+  }
+
+  function updateBasicHiddenPill() {
+    if (!els.basicHiddenCount) return;
+    const show = Boolean(state.doc && state.simpleMode && state.hiddenInBasic > 0 && !els.searchInput.value.trim() && !els.onlyModified.checked);
+    els.basicHiddenCount.classList.toggle("hidden", !show);
+    if (show) els.basicHiddenCount.textContent = tr("modeHiddenCount", { n: state.hiddenInBasic });
+  }
+
+  function updateModeToggleUi() {
+    if (!els.modeToggleBtn) return;
+    els.modeToggleBtn.textContent = state.simpleMode ? tr("modeBasic") : tr("modeAdvanced");
+    els.modeToggleBtn.classList.toggle("is-basic", state.simpleMode);
+    updateBasicHiddenPill();
+  }
 
   function applyStaticI18n() {
     document.documentElement.lang = state.lang;
@@ -3765,7 +4226,8 @@
     els.pickFilesBtn.textContent = tr("pickFiles");
     els.expandAllBtn.textContent = tr("expandAll");
     els.collapseAllBtn.textContent = tr("collapseAll");
-    if (!state.doc) els.emptyState.innerHTML = tr("emptyStateHtml");
+    updateModeToggleUi();
+    if (!state.doc) renderEmptyState();
     document.getElementById("importCloseBtn").textContent = tr("impClose");
     document.getElementById("importPickBtn").textContent = tr("impPick");
     document.getElementById("importDropHint").textContent = tr("impDropHint");
@@ -3818,6 +4280,8 @@
     document.getElementById("polarOffXLbl").textContent = tr("polarOffXLbl");
     document.getElementById("polarOffYLbl").textContent = tr("polarOffYLbl");
     document.getElementById("polarDrawTitle").textContent = tr("polarDrawTitle");
+    const polarDrawDirHintEl = document.getElementById("polarDrawDirHint");
+    if (polarDrawDirHintEl) polarDrawDirHintEl.textContent = tr("polarDrawDirHint");
     document.getElementById("polarDrawClearBtn").textContent = tr("polarDrawClear");
     document.getElementById("polarSuggestBasicBtn").textContent = tr("polarSuggestBasic");
     document.getElementById("polarDrawDurLbl").textContent = tr("polarDrawDurLbl");
@@ -3851,6 +4315,7 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   }
   const CC_STUN_SPD_LABELS = ["DEF", "2°", "4°", "8°", "12°", "16°", "22°", "30°"];
+  const CC_HOOK_SRC_LABELS = ["AB", "A", "B", "ALL"];
   function ccStepActName(act) {
     if (act === 0) return "N/A";
     if (act >= 1 && act <= 16) return btn16(act);
@@ -3953,6 +4418,20 @@
       ? `<span class="pill ok">${escHtml(tr("folderSelected", { name: state.saveDirHandle.name }))} <button id="clearFolderBtn" type="button" title="${escHtml(tr("clearFolderTitle"))}" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;padding:0 2px;">×</button></span>`
       : "";
 
+    const zenHintHtml = state.showZenHint && !state.zenHintDismissed
+      ? `<div id="zenImportHint" class="zen-hint-box">
+          <div class="zen-hint-head">
+            <strong>${escHtml(tr("zenHintTitle"))}</strong>
+            <button id="dismissZenHintBtn" class="btn btn-sm" type="button">${escHtml(tr("zenHintDismiss"))}</button>
+          </div>
+          <ol>
+            <li>${escHtml(tr("zenHintStep1"))}</li>
+            <li>${escHtml(tr("zenHintStep2"))}</li>
+            <li>${escHtml(tr("zenHintStep3"))}</li>
+          </ol>
+        </div>`
+      : "";
+
     els.exportPanel.innerHTML = `
       <div class="panel-title">
         <h2>${escHtml(tr("exportPanelTitle"))} (${d.variant === "pvepvp" ? "OmniTool PVEPVP" : "OmniTool FPS"})${helpTipHtml("export")}</h2>
@@ -3961,32 +4440,13 @@
         </div>
       </div>
       ${healthHtml ? `<div id="healthBanner" class="rule-warn-bar" style="margin-bottom:10px;">${healthHtml}</div>` : ""}
+      ${outdatedBannerHtml}
       <div class="export-grid">
         <div class="field">
           <label>${escHtml(tr("lblTargetVariant"))}</label>
           <select id="expVariant">
             <option value="fps"${d.variant === "fps" ? " selected" : ""}>OmniTool FPS</option>
             <option value="pvepvp"${d.variant === "pvepvp" ? " selected" : ""}>OmniTool PVEPVP</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>${escHtml(tr("lblTargetSchema"))}</label>
-          <select id="expSchema">
-            ${schemasForVariant.map((s) => `<option value="${s.id}"${s.id === d.targetSchemaId ? " selected" : ""}>${escHtml(s.label)}</option>`).join("")}
-          </select>
-        </div>
-        <div class="field">
-          <label>${escHtml(tr("lblTargetVer"))}</label>
-          <input id="expVer" type="number" min="1" max="4095" value="${d.targetVer}" />
-        </div>
-        <div class="field">
-          <label>${escHtml(tr("lblTargetSig"))}</label>
-          <input id="expSig" type="number" min="0" max="255" value="${d.targetSig}" />
-        </div>
-        <div class="field">
-          <label>${escHtml(tr("lblTargetHeader"))}</label>
-          <select id="expHeader">
-            ${[15, 16, 17, 18, 19].map((h) => `<option value="${h}"${h === d.targetHeader ? " selected" : ""}>${h}</option>`).join("")}
           </select>
         </div>
         <div class="field">
@@ -4006,7 +4466,36 @@
           <input id="expFileName" type="text" class="mono" value="${escHtml(defaultBase)}" />
         </div>
       </div>
-      ${outdatedBannerHtml}
+      <details id="expTechDetails" class="tech-details"${state.expTechOpen ? " open" : ""}>
+        <summary>
+          <span><span class="tech-chev">▶</span>${escHtml(tr("techDetailsSummary"))}</span>
+          <span class="pill muted mono">v${d.targetVer} · sig ${d.targetSig} · hdr ${d.targetHeader}</span>
+        </summary>
+        <div class="tech-inner">
+          <div class="export-grid">
+            <div class="field">
+              <label>${escHtml(tr("lblTargetSchema"))}</label>
+              <select id="expSchema">
+                ${schemasForVariant.map((s) => `<option value="${s.id}"${s.id === d.targetSchemaId ? " selected" : ""}>${escHtml(s.label)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>${escHtml(tr("lblTargetVer"))}</label>
+              <input id="expVer" type="number" min="1" max="4095" value="${d.targetVer}" />
+            </div>
+            <div class="field">
+              <label>${escHtml(tr("lblTargetSig"))}</label>
+              <input id="expSig" type="number" min="0" max="255" value="${d.targetSig}" />
+            </div>
+            <div class="field">
+              <label>${escHtml(tr("lblTargetHeader"))}</label>
+              <select id="expHeader">
+                ${[15, 16, 17, 18, 19].map((h) => `<option value="${h}"${h === d.targetHeader ? " selected" : ""}>${h}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
       <div class="export-actions">
         <div id="exportStatusPills" class="file-status"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -4017,7 +4506,23 @@
           <button id="dlBothBtn" class="btn btn-success btn-sm" type="button">${escHtml(tr("dlBoth"))}</button>
         </div>
       </div>
+      ${zenHintHtml}
     `;
+
+    const expTechDetails = document.getElementById("expTechDetails");
+    if (expTechDetails) {
+      expTechDetails.addEventListener("toggle", () => { state.expTechOpen = expTechDetails.open; });
+    }
+    const dismissZenHintBtn = document.getElementById("dismissZenHintBtn");
+    if (dismissZenHintBtn) {
+      dismissZenHintBtn.addEventListener("click", () => {
+        state.zenHintDismissed = true;
+        state.showZenHint = false;
+        try { localStorage.setItem("omnitool_zen_hint_dismissed", "1"); } catch (_) {}
+        renderExportPanel();
+        refreshExportCheck();
+      });
+    }
 
     document.getElementById("expVariant").addEventListener("change", (e) => {
       state.doc = convertDocumentVariant(state.doc, e.target.value);
@@ -4035,7 +4540,7 @@
       for (const sl of d.slots) {
         if (sc.noAdsDyn && sl.cfg[adsModeIdx] === 2) sl.cfg[adsModeIdx] = 0;
         for (const cc of sl.ccMods) for (const st of cc.steps) {
-          if (st.action > maxCcAct) { st.action = 0; st.arcActive = false; st.rep = 0; }
+          if (st.action > maxCcAct) { st.action = 0; st.arcActive = false; st.arcLine = false; st.rep = 0; }
         }
       }
       renderExportPanel();
@@ -4076,7 +4581,7 @@
         for (const sl of d.slots) {
           if (latestSchema.noAdsDyn && sl.cfg[adsModeIdx] === 2) sl.cfg[adsModeIdx] = 0;
           for (const cc of sl.ccMods) for (const st of cc.steps) {
-            if (st.action > maxCcAct) { st.action = 0; st.arcActive = false; st.rep = 0; }
+            if (st.action > maxCcAct) { st.action = 0; st.arcActive = false; st.arcLine = false; st.rep = 0; }
           }
         }
         renderExportPanel();
@@ -4484,8 +4989,61 @@
     return [lo, hi];
   }
 
+  const BASIC_HIDDEN_KEYS = new Set([
+    "of_friction", "of_timer", "bs_threshold", "bs_power", "aa_morphing", "aa_trk_mode",
+    "aa_trk_hip_radius", "aa_trk_ads_radius", "aa_trk_ads_fire_radius", "aa_track_threshold",
+    "aim_assist_vortex_wait", "aa_ads_snap", "ar_yguard_radius", "ar_yguard_power",
+    "pa_axial_dz", "pa_outer_dz", "pa_left_tension", "pa_left_curve_mode", "global_heavy_vm",
+    "s_weapon_view_time", "ads_abuse_activation_zone", "ads_abuse_maintenance_zone",
+    "ads_abuse_activation_time_ms", "ads_abuse_sprint_pause", "ads_abuse_initial_delay",
+    "rf_noise_floor", "rf_early_drop_pct", "rf_auto_baseline", "rf_rumble_filter_enabled",
+    "rf_rumble_filter_value", "rf_silence_time", "rf_charge_threshold",
+    "charge_weapon_time_threshold", "rf_taps_to_semi", "ar_smart_threshold",
+    "cc_global_override", "antistun_consume", "antistun_dir", "s_radial_tol", "s_lethal_shield"
+  ]);
+
+  const CFG_HINTS = {
+    es: {
+      pa_stick_deadzone: "Debe coincidir con la deadzone DENTRO del juego",
+      pa_physical_dz: "Drift real de tu stick derecho (RS)",
+      pa_left_dz: "Drift real de tu stick izquierdo (LS)",
+      pa_zone1_end: "Curva del stick derecho (100 = lineal 1:1)",
+      ar_yguard_power: "Fuerza del límite al mover tu stick disparando",
+      ar_yguard_radius: "Radio donde Omni-Guard protege el anti-recoil",
+      aa_morphing: "Aplana el círculo verticalmente al disparar (100 = línea)",
+      aa_ads_snap: "Tiempo límite del AA al apuntar (0 = siempre)",
+      aa_track_threshold: "Desde qué % de stick empieza a suavizarse el AA",
+      bs_threshold: "Desde qué % de stick inicia el impulso de giro",
+      bs_power: "Impulso horizontal al girar rápido (0 = apagado)",
+      of_friction: "Freno horizontal tras un flick rápido (evita pasarse)",
+      of_timer: "Duración del freno Overaim tras el flick (ms)",
+      global_heavy_vm: "Velocidad del motor (VM) para mods pesados",
+      rf_early_drop_pct: "Recorte temprano de vibración para armas semi",
+      rf_noise_floor: "Ignora vibraciones mínimas de fondo"
+    },
+    en: {
+      pa_stick_deadzone: "Must match your IN-GAME deadzone setting",
+      pa_physical_dz: "Physical rest drift of your right stick (RS)",
+      pa_left_dz: "Physical rest drift of your left stick (LS)",
+      pa_zone1_end: "Right-stick curve tension (100 = 1:1 linear)",
+      ar_yguard_power: "Limit strength on stick input while firing",
+      ar_yguard_radius: "Radius where Omni-Guard protects anti-recoil",
+      aa_morphing: "Flattens vertical AA while firing (100 = flat line)",
+      aa_ads_snap: "AA duration cap when aiming (0 = infinite)",
+      aa_track_threshold: "Stick % where AA fadeout / tracking begins",
+      bs_threshold: "Stick % where horizontal turn boost starts",
+      bs_power: "Horizontal acceleration on fast turns (0 = off)",
+      of_friction: "Horizontal brake after a fast flick (less overshoot)",
+      of_timer: "Overaim brake duration after flick (ms)",
+      global_heavy_vm: "Engine tick speed (VM) for heavy mods",
+      rf_early_drop_pct: "Early rumble drop threshold for semi-auto detection",
+      rf_noise_floor: "Ignores minimal background vibration"
+    }
+  };
+
   function cfgControlHtml(slot, idx) {
     const v = state.doc.variant;
+    const key = getCfgKey(v, idx);
     const val = slot.cfg[idx];
     const def = getCfgDefault(v, idx);
     const mod = val !== def;
@@ -4493,7 +5051,11 @@
     const kind = getCfgKind(v, idx);
     const q = els.searchInput.value.trim().toLowerCase();
     if (els.onlyModified.checked && !mod) return "";
-    if (q && !(`${label} ${getCfgKey(v, idx)} ${val}`.toLowerCase().includes(q))) return "";
+    if (q && !(`${label} ${key} ${val}`.toLowerCase().includes(q))) return "";
+    if (state.simpleMode && !q && !els.onlyModified.checked && BASIC_HIDDEN_KEYS.has(key)) {
+      state.hiddenInBasic++;
+      return "";
+    }
 
     let inputHtml = "";
     let unit = "";
@@ -4507,7 +5069,10 @@
       inputHtml = `<input type="number" data-cfg="${idx}" min="0" max="10" value="${val}" class="narrow" />`;
       unit = val === 0 ? "OFF" : "thr";
     } else if (kind === "radial_count") {
-      inputHtml = selectHtml(`data-cfg="${idx}"`, [2, 3, 4, 5, 6].map((n) => tr("weaponsCountFmt", { n })), val);
+      const targetScRc = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+      const maxW = targetScRc?.hasRadial8 ? 8 : 6;
+      const cntArr = Array.from({ length: maxW - 1 }, (_, k) => k + 2);
+      inputHtml = selectHtml(`data-cfg="${idx}"`, cntArr.map((n) => tr("weaponsCountFmt", { n })), clamp(val, 0, maxW - 2));
     } else if (kind === "axial_dz") {
       inputHtml = `<input type="number" data-cfg="${idx}" min="0" max="40" value="${val}" class="narrow" />`;
       unit = val === 0 ? "OFF" : "%";
@@ -4528,8 +5093,11 @@
     }
 
     const storedWarn = slot.cfgStored[idx] ? "" : tr("schemaDefaultNote");
+    const hintTxt = (CFG_HINTS[state.lang] || CFG_HINTS.es)[key] || "";
+    const metaTxt = mod ? escHtml(tr("factoryLabel", { val: def })) : `ID #${idx}`;
+    const subTxt = hintTxt ? `${escHtml(hintTxt)} · ${metaTxt}` : metaTxt;
     return `<div class="kv${mod ? " modified" : ""}">
-      <div class="kv-k"><strong>${escHtml(label)}</strong><small>${mod ? escHtml(tr("factoryLabel", { val: def })) : `ID #${idx}`}${escHtml(storedWarn)}</small></div>
+      <div class="kv-k"><strong>${escHtml(label)}</strong><small>${subTxt}${escHtml(storedWarn)}</small></div>
       <div class="kv-editor">${inputHtml}${unit ? `<span class="kv-unit">${escHtml(unit)}</span>` : ""}</div>
     </div>`;
   }
@@ -4557,6 +5125,7 @@
 
     const q = els.searchInput.value.trim().toLowerCase();
     const onlyMod = els.onlyModified.checked;
+    state.hiddenInBasic = 0;
     const matchText = (txt) => !q || txt.toLowerCase().includes(q);
     const cards = [];
     // Conservar que tarjetas estaban abiertas y el campo con foco; al buscar/filtrar se abren todas.
@@ -4580,11 +5149,12 @@
 
       const targetSc = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
       const showRadAutoDraw = (targetSc?.radialMruBits ?? 0) >= 18;
+      const radMaxSlots = targetSc?.hasRadial8 ? 8 : 6;
       let assignRows = "";
-      for (let i = 0; i < 7; i++) {
-        const cwIdx = slot.cwAssign[i];
+      for (let i = 0; i <= radMaxSlots; i++) {
+        const cwIdx = slot.cwAssign[i] ?? i;
         const noMru = i >= 1 ? (((slot.radialMruIgn ?? 0) >> (i - 1)) & 1) : 0;
-        const autoDraw = i >= 1 ? (((slot.radialMruIgn ?? 0) >> (6 + ((i - 1) << 1))) & 3) : 0;
+        const autoDraw = i >= 1 ? (((slot.radialMruIgn ?? 0) >> (8 + ((i - 1) << 1))) & 3) : 0;
         const mod = cwIdx !== i || (i >= 1 && (slot.radialAngles[i - 1] !== RADIAL_UNSET || noMru || (showRadAutoDraw && autoDraw !== 0)));
         if ((onlyMod && !mod) || !matchText(`${CW_ASSIGN_LABELS[i]} ${slot.customWeapons[cwIdx].name}`)) continue;
         const cwSel = `<select data-cwassign="${i}">${slot.customWeapons.map((cw, idx) => `<option value="${idx}"${idx === cwIdx ? " selected" : ""}>#${idx + 1} ${escHtml(cw.name)}</option>`).join("")}</select>`;
@@ -4870,15 +5440,17 @@
           const isHook = st.action === 24;
           const isOverArc = isStun && st.arcActive && (++seenArcs > maxArcs);
           const arcCell = isStun
-            ? `<label style="font-size:11px;cursor:pointer;${isOverArc ? "color:#fca5a5;font-weight:700;" : ""}"><input type="checkbox" data-ccarc="${i}:${sIdx}:active" ${st.arcActive ? "checked" : ""} /> ARC${isOverArc ? ` (✕ >${maxArcs})` : ""}</label>`
-              + (st.arcActive ? ` <input type="number" class="narrow" min="0" max="350" step="10" value="${st.arcBase ?? 0}" data-ccarc="${i}:${sIdx}:base" title="Base (0..350°)" />° / <input type="number" class="narrow" min="0" max="312" step="12" value="${st.arcSpan ?? 0}" data-ccarc="${i}:${sIdx}:span" title="Span (0°=fixed..312°)" />°` : "")
+            ? `<label style="font-size:11px;cursor:pointer;${isOverArc ? "color:#fca5a5;font-weight:700;" : ""}"><input type="checkbox" data-ccarc="${i}:${sIdx}:active" ${st.arcActive ? "checked" : ""} /> ${st.arcActive && st.arcLine ? "LIN" : "ARC"}${isOverArc ? ` (✕ >${maxArcs})` : ""}</label>`
+              + (st.arcActive ? ` <select data-ccarc="${i}:${sIdx}:line" title="Modo ARC o LIN"><option value="0"${st.arcLine ? "" : " selected"}>ARC</option><option value="1"${st.arcLine ? " selected" : ""}>LIN</option></select> <input type="number" class="narrow" min="0" max="350" step="10" value="${st.arcBase ?? 0}" data-ccarc="${i}:${sIdx}:base" title="Base (0..350°)" />°${st.arcLine ? "" : ` / <input type="number" class="narrow" min="0" max="312" step="12" value="${st.arcSpan ?? 0}" data-ccarc="${i}:${sIdx}:span" title="Span (0°=fixed..312°)" />°`}` : "")
             : "—";
           const holdCell = isHook
             ? `<input type="number" class="narrow" min="1" max="100" value="${clamp(st.hold || 50, 1, 100)}" data-ccstep="${i}:${sIdx}:hold" title="Rumble threshold (1..100)" /> % rumble`
             : `<input type="number" class="narrow" min="0" max="5000" value="${st.hold}" data-ccstep="${i}:${sIdx}:hold" /> ms`;
           const repCell = isStun
             ? `<select data-ccstun="${i}:${sIdx}:spd" title="STUN Speed">${CC_STUN_SPD_LABELS.map((lbl, idx) => `<option value="${idx}"${idx === (st.rep & 7) ? " selected" : ""}>${escHtml(lbl)}</option>`).join("")}</select> <select data-ccstun="${i}:${sIdx}:dir" title="STUN Direction"${st.arcActive ? " disabled" : ""}>${["CW", "CCW"].map((lbl, idx) => `<option value="${idx}"${idx === ((st.rep >> 3) & 1) ? " selected" : ""}>${lbl}</option>`).join("")}</select>`
-            : (isHook || isChain ? "N/A" : `<input type="number" class="narrow" min="0" max="15" value="${st.rep}" data-ccstep="${i}:${sIdx}:rep" />`);
+            : (isHook
+              ? `<select data-ccstun="${i}:${sIdx}:src" title="HOOK rumble source">${CC_HOOK_SRC_LABELS.map((lbl, idx) => `<option value="${idx}"${idx === (st.rep & 3) ? " selected" : ""}>${lbl}</option>`).join("")}</select>`
+              : (isChain ? "N/A" : `<input type="number" class="narrow" min="0" max="15" value="${st.rep}" data-ccstep="${i}:${sIdx}:rep" />`));
           const stepActions = (ccTargetSc?.cc25 || isHook) ? [...stepActionsBase, "HOOK"] : stepActionsBase;
           const stepActSel = `<select data-ccstep="${i}:${sIdx}:action">${stepActions.map((lbl, aIdx) => `<option value="${aIdx}"${aIdx === st.action ? " selected" : ""}${aIdx === 17 + i ? " disabled" : ""}>${escHtml(lbl)}</option>`).join("")}</select>`;
           stepRows += `<tr>
@@ -4934,15 +5506,15 @@
       ];
       const util = kvs(utilKeys);
       let asArcHtml = "";
-      const asA = slot.asArc || { active: false, base: 0, span: 0 };
+      const asA = slot.asArc || { active: false, line: false, base: 0, span: 0 };
       const asMod = !!asA.active;
       if (curTargetSc?.hasRemapArcUnion && (!onlyMod || asMod) && matchText("Anti-Stun ARC")) {
         const blockedByRemap = hasSlotCustomRemap(slot);
         asArcHtml = `<div class="kv${asMod ? " modified" : ""}">
-          <div class="kv-k"><strong>Anti-Stun Directional ARC</strong><small>${blockedByRemap ? "⚠ Remapper activo (solo sin remap)" : "Base 0..350° / Span 0..312°"}</small></div>
+          <div class="kv-k"><strong>Anti-Stun Directional ARC</strong><small>${blockedByRemap ? "⚠ Remapper activo (solo sin remap)" : "Base 0..350° / Span 0..312° o LIN"}</small></div>
           <div class="kv-editor" style="gap:4px;">
-            <label style="font-size:11.5px;cursor:pointer;"><input type="checkbox" data-asarc="active" ${asA.active ? "checked" : ""} /> ARC</label>
-            ${asA.active ? `<input type="number" class="narrow" min="0" max="350" step="10" value="${asA.base ?? 0}" data-asarc="base" />° / <input type="number" class="narrow" min="0" max="312" step="12" value="${asA.span ?? 0}" data-asarc="span" />°` : ""}
+            <label style="font-size:11.5px;cursor:pointer;"><input type="checkbox" data-asarc="active" ${asA.active ? "checked" : ""} /> ${asA.active && asA.line ? "LIN" : "ARC"}</label>
+            ${asA.active ? `<select data-asarc="line" title="Modo ARC o LIN"><option value="0"${asA.line ? "" : " selected"}>ARC</option><option value="1"${asA.line ? " selected" : ""}>LIN</option></select> <input type="number" class="narrow" min="0" max="350" step="10" value="${asA.base ?? 0}" data-asarc="base" />°${asA.line ? "" : ` / <input type="number" class="narrow" min="0" max="312" step="12" value="${asA.span ?? 0}" data-asarc="span" />°`}` : ""}
           </div>
         </div>`;
       }
@@ -5029,11 +5601,12 @@
     }
 
     // 11. Inspector Crudo
-    if (!onlyMod && matchText("inspector crudo spvar bvar raw")) {
+    if (!onlyMod && (!state.simpleMode || q) && matchText("inspector crudo spvar bvar raw")) {
       cards.push(renderCard("raw", tr("cardRaw"), `<pre id="rawPreBox" class="raw-pre">${escHtml(buildRawText(slot))}</pre>`, false));
     }
 
     els.cardsContainer.innerHTML = cards.filter(Boolean).join("") || `<div class="empty-state">${escHtml(tr("noMatch"))}</div>`;
+    updateBasicHiddenPill();
     bindSlotEditorEvents(slot);
     if (focusAttr) els.cardsContainer.querySelector(`[${focusAttr.name}="${CSS.escape(focusAttr.value)}"]`)?.focus({ preventScroll: true });
   }
@@ -5077,8 +5650,8 @@
           const sm = slot.cfg[idx];
           if (sm > 0) {
             const nSec = RADIAL_SLOT_CNT[sm] || 24;
-            for (let j = 0; j < 6; j++) {
-              if (slot.radialAngles[j] < RADIAL_UNSET && slot.radialAngles[j] >= nSec) slot.radialAngles[j] = RADIAL_UNSET;
+            for (let j = 0; j < 8; j++) {
+              if ((slot.radialAngles[j] ?? RADIAL_UNSET) < RADIAL_UNSET && slot.radialAngles[j] >= nSec) slot.radialAngles[j] = RADIAL_UNSET;
             }
           }
           renderSlotEditor(slot);
@@ -5158,7 +5731,7 @@
         const bit = Number(el.dataset.radmru);
         let v = slot.radialMruIgn ?? 0;
         if (el.checked) v |= (1 << bit);
-        else v &= ~((1 << bit) | (3 << (6 + (bit << 1))));
+        else v &= ~((1 << bit) | (3 << (8 + (bit << 1))));
         slot.radialMruIgn = v;
         onCommit();
       });
@@ -5166,7 +5739,7 @@
     for (const el of els.cardsContainer.querySelectorAll("[data-raddraw]")) {
       el.addEventListener("change", () => {
         const bit = Number(el.dataset.raddraw);
-        const shift = 6 + (bit << 1);
+        const shift = 8 + (bit << 1);
         const mode = Number(el.value) & 3;
         let v = ((slot.radialMruIgn ?? 0) & ~(3 << shift)) | (mode << shift);
         if (mode > 0) v |= (1 << bit);
@@ -5270,7 +5843,7 @@
           const prevAct = st.action;
           if (val === 17 + Number(i)) val = 0;
           st.action = val;
-          if (val < 21 || val > 23) st.arcActive = false;
+          if (val < 21 || val > 23) { st.arcActive = false; st.arcLine = false; }
           if ((prevAct >= 21 && prevAct <= 23) !== (val >= 21 && val <= 23) || val === 24) st.rep = 0;
           if (val === 24) st.hold = st.hold ? clamp(st.hold, 1, 100) : 50;
           el.value = val;
@@ -5291,7 +5864,8 @@
         const [i, s, f] = el.dataset.ccstun.split(":");
         const st = slot.ccMods[Number(i)].steps[Number(s)];
         const val = parseInt(el.value, 10) || 0;
-        if (f === "spd") st.rep = (st.rep & 8) | (clamp(val, 0, 7) & 7);
+        if (f === "src") st.rep = clamp(val, 0, 3);
+        else if (f === "spd") st.rep = (st.rep & 8) | (clamp(val, 0, 7) & 7);
         else st.rep = (st.rep & 7) | ((val ? 1 : 0) << 3);
         onCommit();
       });
@@ -5306,6 +5880,12 @@
           onCommit();
           return;
         }
+        if (f === "line") {
+          st.arcLine = el.value === "1";
+          renderSlotEditor(slot);
+          onCommit();
+          return;
+        }
         let val = parseInt(el.value, 10) || 0;
         if (f === "base") val = clamp(Math.round(val / 10) * 10, 0, 350);
         else val = clamp(Math.round(val / 12) * 12, 0, 312);
@@ -5316,13 +5896,19 @@
     }
     for (const el of els.cardsContainer.querySelectorAll("[data-asarc]")) {
       el.addEventListener("change", () => {
-        if (!slot.asArc) slot.asArc = { active: false, base: 0, span: 0 };
+        if (!slot.asArc) slot.asArc = { active: false, line: false, base: 0, span: 0 };
         const f = el.dataset.asarc;
         if (f === "active") {
           slot.asArc.active = el.checked;
           renderSlotEditor(slot);
           renderSlotToolbar(slot);
           refreshExportCheck();
+          return;
+        }
+        if (f === "line") {
+          slot.asArc.line = el.value === "1";
+          renderSlotEditor(slot);
+          onCommit();
           return;
         }
         let val = parseInt(el.value, 10) || 0;
@@ -5378,19 +5964,19 @@
 
   const GUIDE = {
     es: { btn: "Guía", title: "Cómo usar OmniTool Studio", more: "README y más información", readme: "#espa%C3%B1ol", steps: [
-      "Carga juntos tus archivos .pvar y .bvar exportados desde Zen Studio, o empieza con «Nuevo FPS» / «Nuevo PVEPVP». La versión del script se detecta sola.",
-      "Antes de editar, guarda una copia de tus .pvar y .bvar originales en otra carpeta.",
-      "Elige uno de los 4 slots y ajusta armas, botones y mods. ¿No sabes qué hace una sección? Pasa el puntero por su «?».",
-      "Atajos: «★ Presets de juego» aplica una configuración lista (COD, Destiny 2, Dead Island 2) sin tocar tus armas; «Importar 1 slot» copia un slot de otro respaldo; «Herramientas» trae el lector de deadzone, gráficas de curva y recoil, y el comparador.",
-      "Pulsa «Guardar .PVAR + .BVAR» e impórtalos en Zen Studio, en el slot de tu script."],
+      "¿Primera vez? Pulsa «✨ Asistente» en la pantalla inicial para crear tu perfil, o carga juntos tus .pvar y .bvar exportados desde Zen Studio.",
+      "Antes de editar un respaldo real, guarda una copia de tus .pvar y .bvar originales en otra carpeta.",
+      "Elige uno de los 4 slots y ajusta armas, botones y mods. Cambia entre «Modo: Básico / Avanzado» si quieres ocultar ajustes finos, o pasa el puntero por «?».",
+      "Pulsa «Guardar .PVAR + .BVAR» para bajar ambos archivos actualizados.",
+      "En Zen Studio (3 pasos): (1) Abre la pestaña Programmer. (2) Haz clic en la ranura donde tienes programado OmniTool (o arrastra el .gpc ahí). (3) Desde el menú de la ranura, importa tus archivos .pvar y .bvar (o restaura el respaldo) y pulsa Program Device."],
       privacy: "Todo funciona en tu navegador: tus archivos no se suben a ningún servidor.",
       note: "Ojo: en las versiones con Remapper/ARC compartido, al remapear un botón el slot pasa de 6 a 2 CC ARC y se descarta el ARC de Anti-Stun al exportar." },
     en: { btn: "Guide", title: "How to use OmniTool Studio", more: "README and more information", readme: "#english", steps: [
-      "Load your .pvar and .bvar files exported from Zen Studio together, or start with “New FPS” / “New PVEPVP”. The script version is detected automatically.",
-      "Before editing, keep a copy of your original .pvar and .bvar files in another folder.",
-      "Pick one of the 4 slots and adjust weapons, buttons and mods. Not sure what a section does? Hover its “?”.",
-      "Shortcuts: “★ Game presets” applies a ready-made setup (COD, Destiny 2, Dead Island 2) without touching your weapons; “Import 1 slot” copies a slot from another backup; “Tools” has the deadzone reader, curve and recoil charts, and the comparer.",
-      "Press “Save .PVAR + .BVAR” and import them into Zen Studio on your script’s slot."],
+      "First time? Click \"✨ Wizard\" on the start screen to build your profile, or load your .pvar and .bvar exported from Zen Studio together.",
+      "Before editing a real backup, keep a copy of your original .pvar and .bvar files in another folder.",
+      "Pick one of the 4 slots and adjust weapons, buttons and mods. Toggle \"Mode: Basic / Advanced\" to hide fine-tuning controls, or hover any \"?\".",
+      "Click \"Save .PVAR + .BVAR\" to download both updated files.",
+      "In Zen Studio (3 steps): (1) Open the Programmer tab. (2) Click the slot where OmniTool is programmed (or drag the .gpc script there). (3) From the slot menu, import your .pvar and .bvar files (or restore backup) and press Program Device."],
       privacy: "Everything runs in your browser: your files are never uploaded to any server.",
       note: "Note: on versions with a shared Remapper/ARC area, remapping a button drops the slot from 6 to 2 CC ARCs and discards the Anti-Stun ARC on export." }
   };
@@ -5413,6 +5999,7 @@
     if (!d) {
       els.appContent.classList.add("hidden");
       els.emptyState.classList.remove("hidden");
+      renderEmptyState();
       els.dropZone.classList.remove("compact");
       els.dropPrompt.classList.remove("hidden");
       els.exportTxtBtn.disabled = true;
@@ -5427,6 +6014,7 @@
     els.exportTxtBtn.disabled = false;
     els.exportJsonBtn.disabled = false;
 
+    updateModeToggleUi();
     renderExportPanel();
     renderSlotTabs();
     const slot = d.slots[state.selectedSlot];
@@ -5519,6 +6107,15 @@
     refreshExportCheck();
   }
 
+  function showZenImportHint() {
+    if (state.zenHintDismissed || !state.doc) return;
+    if (!state.showZenHint) {
+      state.showZenHint = true;
+      renderExportPanel();
+      refreshExportCheck();
+    }
+  }
+
   function confirmExportHealth() {
     const bad = state.doc.slots.filter((s) => !s.valid || isSlotSuspect(s));
     if (!bad.length) return true;
@@ -5583,6 +6180,7 @@
       try {
         await writeFileToDir(state.saveDirHandle, filename, data);
         setSaveFeedback("ok", tr("savedInFolder", { folder: state.saveDirHandle.name, files: filename }));
+        if (isBinary) showZenImportHint();
         return "dir";
       } catch (_) {}
     }
@@ -5607,6 +6205,7 @@
         await wr.write(data);
         await wr.close();
         setSaveFeedback("ok", tr("savedInFolder", { folder: "OK", files: handle.name || filename }));
+        if (isBinary) showZenImportHint();
         return "picker";
       } catch (err) {
         if (err && err.name === "AbortError") return "cancelled";
@@ -5615,6 +6214,7 @@
     if (isBinary) downloadBytes(filename, data);
     else downloadText(filename, data, ext === ".json" ? "application/json;charset=utf-8" : "text/plain;charset=utf-8");
     setSaveFeedback("info", tr("downloadedFiles", { files: filename }));
+    if (isBinary) showZenImportHint();
     return "download";
   }
 
@@ -5643,6 +6243,7 @@
         await writeFileToDir(state.saveDirHandle, pName, pvarBytes);
         await writeFileToDir(state.saveDirHandle, bName, bvarBytes);
         setSaveFeedback("ok", tr("savedInFolder", { folder: state.saveDirHandle.name, files: `${pName} + ${bName}` }));
+        showZenImportHint();
         return;
       } catch (_) {
         // fallback below
@@ -5655,17 +6256,20 @@
         const r2 = await saveSingleFile(bName, bvarBytes, true, ".bvar", "Cronus Zen BVAR", true);
         if (r2 === "picker") {
           setSaveFeedback("ok", tr("savedInFolder", { folder: "OK", files: `${pName} + ${bName}` }));
+          showZenImportHint();
         }
         return;
       }
       // r1 already triggered downloadBytes(pName); only trigger bName now
       setTimeout(() => downloadBytes(bName, bvarBytes), 180);
       setSaveFeedback("info", tr("downloadedFiles", { files: `${pName} + ${bName}` }));
+      showZenImportHint();
       return;
     }
     downloadBytes(pName, pvarBytes);
     setTimeout(() => downloadBytes(bName, bvarBytes), 180);
     setSaveFeedback("info", tr("downloadedFiles", { files: `${pName} + ${bName}` }));
+    showZenImportHint();
   }
 
   // --- Herramientas Fase 1: Lector de Deadzone (Gamepad API) + Gráfica de Curva (exact test7 math) ---
@@ -5732,6 +6336,7 @@
   const polarOffXRange = document.getElementById("polarOffXRange");
   const polarOffYRange = document.getElementById("polarOffYRange");
   const polarPtsTable = document.getElementById("polarPtsTable");
+  const polarApplyFlow = document.getElementById("polarApplyFlow");
   const polarApplyBtn = document.getElementById("polarApplyBtn");
   const aaCanvasRs = document.getElementById("aaCanvasRs");
   const aaCanvasLs = document.getElementById("aaCanvasLs");
@@ -5839,6 +6444,7 @@
       pa_left_curve_mode: 0
     },
     polarCwIdx: 0,
+    polarApply: { stage: "idle", profileIdx: 1, cwIdx: 1, name: "", semi: 0, lastApplied: null, appliedProfiles: [] },
     polarPlaying: true,
     polarTimeMs: 0,
     polarLastNow: 0,
@@ -5850,6 +6456,7 @@
     polarDrawing: false,
     polarCw: {
       name: "WEAPON A",
+      semi: 0,
       pointsCount: 3,
       offX: 0,
       offY: 0,
@@ -5905,12 +6512,12 @@
     radParams: {
       slotsMode: 0,
       tolIdx: 1,
-      countIdx: 2, // 2..6 => idx + 2
-      angles: [0, 6, 12, 18, 24, 24],
+      countIdx: 2, // 2..8 => idx + 2
+      angles: [0, 6, 12, 18, 24, 24, 24, 24],
       mruIgn: 0,
-      cwAssign: [0, 1, 2, 3, 4, 5, 6],
+      cwAssign: [0, 1, 2, 3, 4, 5, 6, 7, 8],
       cwNames: [],
-      names: ["WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "WEAPON 5", "WEAPON 6"],
+      names: ["WEAPON 1", "WEAPON 2", "WEAPON 3", "WEAPON 4", "WEAPON 5", "WEAPON 6", "WEAPON 7", "WEAPON 8"],
       dragIdx: -1
     },
     diffExtDoc: null,
@@ -5992,7 +6599,7 @@
     const hasDoc = Boolean(state.doc);
     const n = hasDoc ? state.selectedSlot + 1 : 1;
     dzApplyBtn.disabled = !hasDoc || !toolsState.dzMeasured;
-    dzApplyBtn.textContent = !hasDoc ? tr("dzNoDocApply") : (toolsState.dzMeasured ? tr("dzApplyBtn", { n }) : tr("dzNeedMeasure"));
+    dzApplyBtn.textContent = !hasDoc ? tr("dzNoDocApply") : (toolsState.dzMeasured ? (toolsState.wizardReturn ? tr("dzUseWizard") : tr("dzApplyBtn", { n })) : tr("dzNeedMeasure"));
     curveLoadSlotBtn.disabled = !hasDoc;
     curveApplyBtn.disabled = !hasDoc;
     curveApplyBtn.textContent = hasDoc ? tr("curveApplyBtn", { n }) : tr("dzNoDocApply");
@@ -6700,7 +7307,18 @@
   function populatePolarCwSelect() {
     if (state.doc) {
       const slot = state.doc.slots[state.selectedSlot];
-      polarCwSelect.innerHTML = slot.customWeapons.map((w, i) => `<option value="${i}"${i === toolsState.polarCwIdx ? " selected" : ""}>#${i + 1} ${escHtml(w.name)}</option>`).join("");
+      const sc = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
+      const maxProf = sc?.hasRadial8 ? 8 : 6;
+      const assignedLabels = Array.from({ length: 10 }, () => []);
+      for (let p = 0; p <= maxProf; p++) {
+        const cwIdx = clamp(slot.cwAssign[p] ?? p, 0, 9);
+        const lbl = CW_ASSIGN_LABELS[p];
+        if (lbl) assignedLabels[cwIdx].push(lbl);
+      }
+      polarCwSelect.innerHTML = slot.customWeapons.map((w, i) => {
+        const tags = assignedLabels[i].length ? ` (${assignedLabels[i].join(", ")})` : "";
+        return `<option value="${i}"${i === toolsState.polarCwIdx ? " selected" : ""}>#${i + 1} ${escHtml(w.name)}${escHtml(tags)}</option>`;
+      }).join("");
     } else {
       polarCwSelect.innerHTML = `<option value="0">#1 ${escHtml(toolsState.polarCw.name)}</option>`;
     }
@@ -6713,6 +7331,7 @@
     toolsState.polarCwIdx = cw.index;
     toolsState.polarCw = {
       name: cw.name,
+      semi: cw.semi ?? 0,
       pointsCount: clamp(cw.pointsCount, 2, 5),
       offX: cw.offX ?? 0,
       offY: cw.offY ?? 0,
@@ -6720,6 +7339,152 @@
     };
     toolsState.polarTimeMs = 0;
     syncPolarControls();
+  }
+
+  function getPolarTargetProfiles(slot) {
+    const v = state.doc.variant;
+    const g = (key) => { const idx = findCfgIdxByKey(v, key); return idx >= 0 ? slot.cfg[idx] : 0; };
+    const wMode = g("s_weapon_mode");
+    const radMode = g("s_radial_mode");
+    const sc = SCHEMAS.find((s) => s.id === state.doc.targetSchemaId);
+    const maxRad = sc?.hasRadial8 ? 8 : 6;
+    const mru = slot.radialMruIgn ?? 0;
+    const mk = (profileIdx, isUtil = false) => ({
+      profileIdx,
+      label: CW_ASSIGN_LABELS[profileIdx] || `WEAPON ${profileIdx}`,
+      cwIdx: clamp(slot.cwAssign[profileIdx] ?? profileIdx, 0, 9),
+      isUtil
+    });
+    if (wMode === 0) {
+      return [0, 1, 2, 3, 4].map((p) => mk(p, false));
+    }
+    if (radMode > 0) {
+      const cnt = clamp(g("s_radial_count") + 2, 2, maxRad);
+      const out = [];
+      for (let i = 1; i <= cnt; i++) out.push(mk(i, Boolean((mru >> (i - 1)) & 1)));
+      out.push(mk(0, false));
+      return out;
+    }
+    const list = [1, 2, 3, 4].map((p) => mk(p, false));
+    if (g("heavy_btn_idx") > 0) list.push(mk(5, false));
+    list.push(mk(0, false));
+    return list;
+  }
+
+  function resetPolarApplyFlow(clearSession = false) {
+    const pa = toolsState.polarApply;
+    pa.stage = "idle";
+    if (clearSession) {
+      pa.appliedProfiles = [];
+      pa.lastApplied = null;
+    }
+    polarApplyFlow.classList.add("hidden");
+    polarApplyFlow.classList.remove("is-done");
+    polarApplyFlow.innerHTML = "";
+    polarApplyBtn.classList.remove("hidden");
+  }
+
+  function openPolarApplyConfirm() {
+    if (!state.doc) return;
+    const slot = state.doc.slots[state.selectedSlot];
+    const targets = getPolarTargetProfiles(slot);
+    const pa = toolsState.polarApply;
+    let picked = targets.find((t) => t.cwIdx === toolsState.polarCwIdx && !t.isUtil)
+      || targets.find((t) => t.cwIdx === toolsState.polarCwIdx)
+      || targets.find((t) => !t.isUtil)
+      || targets[0];
+    const cw = slot.customWeapons[picked.cwIdx];
+    pa.stage = "confirm";
+    pa.profileIdx = picked.profileIdx;
+    pa.cwIdx = picked.cwIdx;
+    pa.name = cw.name;
+    pa.semi = cw.semi ?? 0;
+    renderPolarApplyFlow();
+    polarApplyFlow.scrollIntoView({ block: "nearest" });
+  }
+
+  function renderPolarApplyFlow() {
+    const pa = toolsState.polarApply;
+    if (pa.stage === "idle" || !state.doc) {
+      resetPolarApplyFlow(false);
+      return;
+    }
+    const slot = state.doc.slots[state.selectedSlot];
+    const targets = getPolarTargetProfiles(slot);
+    polarApplyBtn.classList.add("hidden");
+    polarApplyFlow.classList.remove("hidden");
+
+    if (pa.stage === "confirm") {
+      polarApplyFlow.classList.remove("is-done");
+      const curTarget = targets.find((t) => t.profileIdx === pa.profileIdx) || targets[0];
+      const cw = slot.customWeapons[pa.cwIdx];
+      const targetChips = targets.map((t) => {
+        const done = pa.appliedProfiles.includes(t.profileIdx);
+        const cls = `wiz-chip${t.profileIdx === pa.profileIdx ? " on" : ""}`;
+        const tag = t.isUtil ? ` (${tr("polarUtilTag")})` : "";
+        return `<button type="button" class="${cls}" data-pa-prof="${t.profileIdx}">${done ? "✓ " : ""}${escHtml(t.label + tag)}</button>`;
+      }).join("");
+      const semiModes = pa.semi > 0
+        ? `<div class="wiz-sub" style="margin-top:4px;">
+            <div style="font-weight:600;font-size:12px;margin-bottom:5px;">${escHtml(tr("polarSemiModeLbl"))}</div>
+            <div class="wiz-opts">
+              <button type="button" class="wiz-chip${pa.semi === 2 ? " on" : ""}" data-pa-semi="2">${escHtml(tr("polarSemiAdsFire"))}</button>
+              <button type="button" class="wiz-chip${pa.semi === 1 ? " on" : ""}" data-pa-semi="1">${escHtml(tr("polarSemiOn"))}</button>
+            </div>
+            <div class="pa-hint" style="margin-top:5px;">${escHtml(tr("polarSemiHint"))}</div>
+          </div>`
+        : "";
+      polarApplyFlow.innerHTML = `
+        <div class="pa-title">${escHtml(tr("polarApplyTitle"))}</div>
+        <div class="wiz-opts">${targetChips}</div>
+        <div class="pa-row">
+          <div class="ctrl">
+            <label for="paNameInp">${escHtml(tr("polarApplyNameLbl"))}</label>
+            <input id="paNameInp" type="text" maxlength="8" class="mono" data-pa-name="1" value="${escHtml(pa.name)}" style="width:130px;" />
+          </div>
+          <span class="pa-hint">${escHtml(tr("polarApplySlotHint", { w: cw.index + 1, name: cw.name }))}</span>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:12px;margin-bottom:5px;">${escHtml(tr("polarApplyFireType"))}</div>
+          <div class="wiz-opts">
+            <button type="button" class="wiz-chip${pa.semi === 0 ? " on" : ""}" data-pa-fire="auto">${escHtml(tr("polarFireAuto"))}</button>
+            <button type="button" class="wiz-chip${pa.semi > 0 ? " on" : ""}" data-pa-fire="semi">${escHtml(tr("polarFireSemi"))}</button>
+          </div>
+          ${semiModes}
+        </div>
+        <div class="pa-foot">
+          <button type="button" class="btn btn-sm" data-pa-act="cancel">${escHtml(tr("polarApplyBack"))}</button>
+          <button type="button" class="btn btn-success btn-sm" data-pa-act="commit">${escHtml(tr("polarApplySaveTo", { target: curTarget.label }))}</button>
+        </div>
+      `;
+      return;
+    }
+
+    // stage === "done"
+    polarApplyFlow.classList.add("is-done");
+    const last = pa.lastApplied || { target: "WEAPON 1", w: 1, name: "WEAPON A", semi: "OFF" };
+    const remaining = targets.filter((t) => !pa.appliedProfiles.includes(t.profileIdx) && !t.isUtil);
+    const others = targets.filter((t) => t.profileIdx !== pa.profileIdx && !remaining.some((r) => r.profileIdx === t.profileIdx));
+    const primaryNext = remaining[0] || null;
+    const moreChips = [
+      ...remaining.slice(1),
+      ...others.filter((t) => !t.isUtil).slice(0, 3)
+    ].map((t) => {
+      const done = pa.appliedProfiles.includes(t.profileIdx);
+      return `<button type="button" class="wiz-chip" data-pa-next="${t.profileIdx}">${done ? "✓ " : ""}${escHtml(t.label)}</button>`;
+    }).join("");
+    polarApplyFlow.innerHTML = `
+      <div class="pill ok" style="align-self:flex-start;font-size:12px;">✔ ${escHtml(tr("polarDoneBadge", last))}</div>
+      <div class="pa-title">${escHtml(tr("polarDoneAskNext"))}</div>
+      <div class="pa-row">
+        ${primaryNext ? `<button type="button" class="btn btn-preset btn-sm" data-pa-next="${primaryNext.profileIdx}">${escHtml(tr("polarDoneNextBtn", { target: primaryNext.label }))}</button>` : ""}
+        ${moreChips}
+      </div>
+      <div class="pa-foot">
+        <span></span>
+        <button type="button" class="btn btn-success btn-sm" data-pa-act="finish">${escHtml(tr("polarDoneFinishBtn"))}</button>
+      </div>
+    `;
   }
 
   function getPolarTimeStep() {
@@ -7546,7 +8311,11 @@
   function populateRadialSelects() {
     radSlotsSel.innerHTML = ENUMS.RADIAL_SLOTS.map((s, i) => `<option value="${i}"${i === toolsState.radParams.slotsMode ? " selected" : ""}>${s}</option>`).join("");
     radTolSel.innerHTML = ENUMS.RADIAL_TOL.map((s, i) => `<option value="${i}"${i === toolsState.radParams.tolIdx ? " selected" : ""}>${s}</option>`).join("");
-    radCntSel.innerHTML = [2, 3, 4, 5, 6].map((n, i) => `<option value="${i}"${i === toolsState.radParams.countIdx ? " selected" : ""}>${tr("weaponsCountFmt", { n })}</option>`).join("");
+    const curScRad = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    const maxW = curScRad ? (curScRad.hasRadial8 ? 8 : 6) : 8;
+    toolsState.radParams.countIdx = clamp(toolsState.radParams.countIdx, 0, maxW - 2);
+    const cntList = Array.from({ length: maxW - 1 }, (_, k) => k + 2);
+    radCntSel.innerHTML = cntList.map((n, i) => `<option value="${i}"${i === toolsState.radParams.countIdx ? " selected" : ""}>${tr("weaponsCountFmt", { n })}</option>`).join("");
     radTolSel.disabled = toolsState.radParams.slotsMode > 0;
   }
 
@@ -7560,12 +8329,12 @@
     toolsState.radParams.slotsMode = smIdx >= 0 ? slot.cfg[smIdx] : 0;
     toolsState.radParams.tolIdx = tlIdx >= 0 ? slot.cfg[tlIdx] : 1;
     toolsState.radParams.countIdx = ctIdx >= 0 ? slot.cfg[ctIdx] : 0;
-    toolsState.radParams.angles = slot.radialAngles.slice(0, 6);
+    toolsState.radParams.angles = Array.from({ length: 8 }, (_, k) => slot.radialAngles[k] ?? RADIAL_UNSET);
     toolsState.radParams.mruIgn = slot.radialMruIgn ?? 0;
-    toolsState.radParams.cwAssign = slot.cwAssign.slice(0, 7);
+    toolsState.radParams.cwAssign = Array.from({ length: 9 }, (_, k) => slot.cwAssign[k] ?? k);
     toolsState.radParams.cwNames = slot.customWeapons.map((w, i) => `#${i + 1} ${w.name}`);
-    toolsState.radParams.names = [1, 2, 3, 4, 5, 6].map((i) => {
-      const cwIdx = slot.cwAssign[i];
+    toolsState.radParams.names = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+      const cwIdx = toolsState.radParams.cwAssign[i];
       return slot.customWeapons[cwIdx]?.name || `W${i}`;
     });
     populateRadialSelects();
@@ -7576,10 +8345,12 @@
     const rp = toolsState.radParams;
     const sm = clamp(rp.slotsMode, 0, 9);
     const nSec = RADIAL_SLOT_CNT[sm];
-    const activeCnt = clamp(rp.countIdx, 0, 4) + 2;
+    const curScRadWheel = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    const maxCntIdxWheel = curScRadWheel ? (curScRadWheel.hasRadial8 ? 6 : 4) : 6;
+    const activeCnt = clamp(rp.countIdx, 0, maxCntIdxWheel) + 2;
     const tolDeg = RADIAL_TOL_DEG[clamp(rp.tolIdx, 0, 2)];
     const isDiag = (sm === 2 || sm === 5); // 4X or 6X
-    const segColors = ["#60a5fa", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb7185"];
+    const segColors = ["#60a5fa", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb7185", "#22d3ee", "#a3e635"];
 
     // Detect conflicts
     const conflicts = new Set();
@@ -7707,7 +8478,7 @@
     for (let i = 0; i < activeCnt; i++) {
       const v = rp.angles[i];
       const noMru = (rp.mruIgn >> i) & 1;
-      const draw = (rp.mruIgn >> (6 + (i << 1))) & 3;
+      const draw = (rp.mruIgn >> (8 + (i << 1))) & 3;
       const bad = conflicts.has(i);
       const unset = v >= RADIAL_UNSET;
       const statusHtml = bad
@@ -7750,14 +8521,14 @@
       el.addEventListener("change", () => {
         const bit = Number(el.dataset.radmruT);
         if (el.checked) toolsState.radParams.mruIgn |= (1 << bit);
-        else toolsState.radParams.mruIgn &= ~((1 << bit) | (3 << (6 + (bit << 1))));
+        else toolsState.radParams.mruIgn &= ~((1 << bit) | (3 << (8 + (bit << 1))));
         drawRadialWheel();
       });
     }
     for (const el of radTableWrap.querySelectorAll("[data-raddraw-t]")) {
       el.addEventListener("change", () => {
         const bit = Number(el.dataset.raddrawT);
-        const shift = 6 + (bit << 1);
+        const shift = 8 + (bit << 1);
         const mode = Number(el.value) & 3;
         toolsState.radParams.mruIgn = (toolsState.radParams.mruIgn & ~(3 << shift)) | (mode << shift);
         if (mode > 0) toolsState.radParams.mruIgn |= (1 << bit);
@@ -7828,8 +8599,8 @@
     push("General", "Autorun Btn", btn16(a.autorunBtn ?? 0), btn16(b.autorunBtn ?? 0), () => { b.autorunBtn = a.autorunBtn ?? 0; });
     push("General", "ADS Alt. Time", (a.adsAltTime ?? ADS_ALT_TIME_INF) >= ADS_ALT_TIME_INF ? "INF" : `${a.adsAltTime} ms`, (b.adsAltTime ?? ADS_ALT_TIME_INF) >= ADS_ALT_TIME_INF ? "INF" : `${b.adsAltTime} ms`, () => { b.adsAltTime = a.adsAltTime; });
     push("General", "CC Visible Count", a.ccVisibleCount ?? 1, b.ccVisibleCount ?? 1, () => { b.ccVisibleCount = a.ccVisibleCount ?? 1; });
-    const asSig = (sl) => sl.asArc?.active ? `ARC ${sl.asArc.base ?? 0}°+${sl.asArc.span ?? 0}°` : "OFF";
-    push("General", "Anti-Stun ARC", asSig(a), asSig(b), () => { b.asArc = JSON.parse(JSON.stringify(a.asArc || { active: false, base: 0, span: 0 })); });
+    const asSig = (sl) => sl.asArc?.active ? (sl.asArc.line ? `LIN ${sl.asArc.base ?? 0}°` : `ARC ${sl.asArc.base ?? 0}°+${sl.asArc.span ?? 0}°`) : "OFF";
+    push("General", "Anti-Stun ARC", asSig(a), asSig(b), () => { b.asArc = JSON.parse(JSON.stringify(a.asArc || { active: false, line: false, base: 0, span: 0 })); });
 
     for (let i = 0; i < 4; i++) {
       push("Sync Btn", `Weapon ${i + 1}`, btn16(a.weaponBtn?.[i] ?? 0), btn16(b.weaponBtn?.[i] ?? 0), () => { b.weaponBtn[i] = a.weaponBtn[i]; });
@@ -7840,21 +8611,23 @@
     for (let i = 0; i < t.numCfg; i++) {
       push("CFG", getCfgLabel(v, i), formatCfgValForPreview(v, i, a.cfg[i]), formatCfgValForPreview(v, i, b.cfg[i]), () => { b.cfg[i] = a.cfg[i]; });
     }
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 9; i++) {
       const mruSig = (sl, idx) => {
         if (idx < 1) return "";
         const nm = ((sl.radialMruIgn ?? 0) >> (idx - 1)) & 1;
-        const dr = ((sl.radialMruIgn ?? 0) >> (6 + ((idx - 1) << 1))) & 3;
+        const dr = ((sl.radialMruIgn ?? 0) >> (8 + ((idx - 1) << 1))) & 3;
         return `${nm ? " NO_MRU" : ""}${dr ? ` DRAW:${ENUMS.HOLSTER_DRAW[dr]}` : ""}`;
       };
-      const radA = i >= 1 ? ` • rad=${a.radialAngles[i - 1] === 24 ? "---" : a.radialAngles[i - 1]}${mruSig(a, i)}` : "";
-      const radB = i >= 1 ? ` • rad=${b.radialAngles[i - 1] === 24 ? "---" : b.radialAngles[i - 1]}${mruSig(b, i)}` : "";
-      push("Assign", CW_ASSIGN_LABELS[i], `#${a.cwAssign[i] + 1} ${a.customWeapons[a.cwAssign[i]].name}${radA}`, `#${b.cwAssign[i] + 1} ${b.customWeapons[b.cwAssign[i]].name}${radB}`, () => {
-        b.cwAssign[i] = a.cwAssign[i];
+      const caI = a.cwAssign[i] ?? i, cbI = b.cwAssign[i] ?? i;
+      const raI = a.radialAngles[i - 1] ?? RADIAL_UNSET, rbI = b.radialAngles[i - 1] ?? RADIAL_UNSET;
+      const radA = i >= 1 ? ` • rad=${raI === 24 ? "---" : raI}${mruSig(a, i)}` : "";
+      const radB = i >= 1 ? ` • rad=${rbI === 24 ? "---" : rbI}${mruSig(b, i)}` : "";
+      push("Assign", CW_ASSIGN_LABELS[i], `#${caI + 1} ${a.customWeapons[caI].name}${radA}`, `#${cbI + 1} ${b.customWeapons[cbI].name}${radB}`, () => {
+        b.cwAssign[i] = caI;
         if (i >= 1) {
-          b.radialAngles[i - 1] = a.radialAngles[i - 1];
+          b.radialAngles[i - 1] = raI;
           const bit = i - 1;
-          const shift = 6 + (bit << 1);
+          const shift = 8 + (bit << 1);
           const am = ((a.radialMruIgn ?? 0) >> bit) & 1;
           const ad = ((a.radialMruIgn ?? 0) >> shift) & 3;
           let nv = (b.radialMruIgn ?? 0) & ~((1 << bit) | (3 << shift));
@@ -7881,8 +8654,8 @@
     for (let i = 0; i < NUM_CC_MODS; i++) {
       const ca = a.ccMods[i], cb = b.ccMods[i];
       const stepSig = (st) => {
-        if (st.action === 24) return `${ccStepActName(st.action)}(rumble:${st.hold}/${st.rest}/${ENUMS.CC_REL[st.rel]})`;
-        if (st.action >= 21 && st.action <= 23) return `${ccStepActName(st.action)}(${st.hold}/${st.rest}/${ENUMS.CC_REL[st.rel]}/spd:${CC_STUN_SPD_LABELS[st.rep & 7]}${st.arcActive ? `/ARC:${st.arcBase}°+${st.arcSpan}°` : `/${(st.rep >> 3) & 1 ? "CCW" : "CW"}`})`;
+        if (st.action === 24) return `${ccStepActName(st.action)}(rumble:${st.hold}/${st.rest}/${ENUMS.CC_REL[st.rel]}/src:${CC_HOOK_SRC_LABELS[st.rep & 3]})`;
+        if (st.action >= 21 && st.action <= 23) return `${ccStepActName(st.action)}(${st.hold}/${st.rest}/${ENUMS.CC_REL[st.rel]}/spd:${CC_STUN_SPD_LABELS[st.rep & 7]}${st.arcActive ? (st.arcLine ? `/LIN:${st.arcBase}°` : `/ARC:${st.arcBase}°+${st.arcSpan}°`) : `/${(st.rep >> 3) & 1 ? "CCW" : "CW"}`})`;
         return `${ccStepActName(st.action)}(${st.hold}/${st.rest}/${ENUMS.CC_REL[st.rel]}/r${st.rep})`;
       };
       const fs = (c) => `${ENUMS.CC_MODE[c.mode]} ${btn16(c.b1)}+${btn16(c.b2)} vm=${c.vm} hold=${c.actHold} cons=${c.cons} rnd=${ENUMS.CC_RND_MODE[c.rndMode]}/${c.rndVal}${c.vmSync ? " VMSYNC" : ""}${c.forceRun ? " FORCERUN" : ""} | ${c.steps.map(stepSig).join(", ")}`;
@@ -7951,6 +8724,7 @@
     toolsPaneAa.classList.toggle("hidden", tab !== "aa");
     toolsPaneRadial.classList.toggle("hidden", tab !== "radial");
     toolsPaneDiff.classList.toggle("hidden", tab !== "diff");
+    if (tab !== "polar") resetPolarApplyFlow(false);
     if (tab === "curve") {
       renderCurveControls();
       drawCurveGraph();
@@ -7975,6 +8749,7 @@
     state.toolsSeen = true;
     document.getElementById("toolsBtn")?.classList.remove("pulse");
     toolsState.open = true;
+    resetPolarApplyFlow(true);
     updateDzButtons();
     if (toolsState.phase === "idle") dzGuideText.innerHTML = tr("dzIdleHint");
     if (state.doc) {
@@ -7998,8 +8773,15 @@
 
   function closeToolsModal() {
     toolsState.open = false;
+    resetPolarApplyFlow(true);
     cancelAnimationFrame(toolsState.rafId);
     toolsModal.classList.add("hidden");
+    if (toolsState.wizardReturn) {
+      const back = toolsState.wizardReturn;
+      toolsState.wizardReturn = null;
+      updateDzButtons();
+      back.onClose();
+    }
   }
 
   document.getElementById("toolsBtn").addEventListener("click", openToolsModal);
@@ -8012,14 +8794,14 @@
   toolsTabRadial.addEventListener("click", () => setToolsTab("radial"));
   toolsTabDiff.addEventListener("click", () => setToolsTab("diff"));
 
-  // Radial Wheel events (including drag-and-drop W1..W6 on canvas!)
+  // Radial Wheel events (including drag-and-drop W1..W8 on canvas!)
   radSlotsSel.addEventListener("change", () => {
     const sm = clamp(Number(radSlotsSel.value), 0, 9);
     toolsState.radParams.slotsMode = sm;
     radTolSel.disabled = sm > 0;
     if (sm > 0) {
       const nSec = RADIAL_SLOT_CNT[sm];
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 8; i++) {
         const a = toolsState.radParams.angles[i];
         if (a < RADIAL_UNSET && a >= nSec) toolsState.radParams.angles[i] = RADIAL_UNSET;
       }
@@ -8061,7 +8843,9 @@
     const sm = clamp(rp.slotsMode, 0, 9);
     const nSec = RADIAL_SLOT_CNT[sm];
     const isDiag = (sm === 2 || sm === 5);
-    const activeCnt = clamp(rp.countIdx, 0, 4) + 2;
+    const curScRadHit = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    const maxCntIdxHit = curScRadHit ? (curScRadHit.hasRadial8 ? 6 : 4) : 6;
+    const activeCnt = clamp(rp.countIdx, 0, maxCntIdxHit) + 2;
     let hit = -1, bestD = 22;
     for (let i = 0; i < activeCnt; i++) {
       const v = rp.angles[i];
@@ -8108,10 +8892,12 @@
     const ctIdx = findCfgIdxByKey(v, "s_radial_count");
     if (smIdx >= 0) slot.cfg[smIdx] = clamp(toolsState.radParams.slotsMode, 0, 9);
     if (tlIdx >= 0) slot.cfg[tlIdx] = clamp(toolsState.radParams.tolIdx, 0, 2);
-    if (ctIdx >= 0) slot.cfg[ctIdx] = clamp(toolsState.radParams.countIdx, 0, 4);
-    for (let i = 0; i < 6; i++) {
-      slot.radialAngles[i] = clamp(toolsState.radParams.angles[i], 0, RADIAL_UNSET);
-      slot.cwAssign[i + 1] = clamp(toolsState.radParams.cwAssign[i + 1] ?? slot.cwAssign[i + 1], 0, NUM_CUSTOM_WEAPONS - 1);
+    const curScRadApp = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    const maxCntIdxApp = curScRadApp ? (curScRadApp.hasRadial8 ? 6 : 4) : 6;
+    if (ctIdx >= 0) slot.cfg[ctIdx] = clamp(toolsState.radParams.countIdx, 0, maxCntIdxApp);
+    for (let i = 0; i < 8; i++) {
+      slot.radialAngles[i] = clamp(toolsState.radParams.angles[i] ?? RADIAL_UNSET, 0, RADIAL_UNSET);
+      slot.cwAssign[i + 1] = clamp(toolsState.radParams.cwAssign[i + 1] ?? slot.cwAssign[i + 1] ?? (i + 1), 0, NUM_CUSTOM_WEAPONS - 1);
     }
     slot.radialMruIgn = toolsState.radParams.mruIgn ?? 0;
     setSaveFeedback("ok", tr("radAppliedMsg", { n: state.selectedSlot + 1 }));
@@ -8163,8 +8949,8 @@
   });
 
   // Polar Animator + Wall Draw / Draggable Nodes events
-  polarCwSelect.addEventListener("change", () => loadPolarFromSlot(Number(polarCwSelect.value)));
-  polarLoadBtn.addEventListener("click", () => loadPolarFromSlot(Number(polarCwSelect.value)));
+  polarCwSelect.addEventListener("change", () => { resetPolarApplyFlow(false); loadPolarFromSlot(Number(polarCwSelect.value)); });
+  polarLoadBtn.addEventListener("click", () => { resetPolarApplyFlow(false); loadPolarFromSlot(Number(polarCwSelect.value)); });
   polarSustainChk.addEventListener("change", syncPolarControls);
   polarInteractSel.addEventListener("change", () => {
     const mode = polarInteractSel.value;
@@ -8341,21 +9127,91 @@
     toolsState.polarCw.offY = Number(polarOffYRange.value);
     document.getElementById("polarOffYVal").textContent = polarOffYRange.value;
   });
-  polarApplyBtn.addEventListener("click", () => {
+  polarApplyBtn.addEventListener("click", openPolarApplyConfirm);
+
+  polarApplyFlow.addEventListener("input", (e) => {
+    const inp = e.target.closest("[data-pa-name]");
+    if (inp) toolsState.polarApply.name = applySanitizedInput(inp);
+  });
+
+  polarApplyFlow.addEventListener("click", (e) => {
     if (!state.doc) return;
     const slot = state.doc.slots[state.selectedSlot];
-    const cw = slot.customWeapons[clamp(toolsState.polarCwIdx, 0, 9)];
-    cw.pointsCount = clamp(toolsState.polarCw.pointsCount, 2, 5);
-    cw.offX = clamp(toolsState.polarCw.offX, -100, 100);
-    cw.offY = clamp(toolsState.polarCw.offY, -100, 100);
-    for (let i = 0; i < 5; i++) {
-      cw.points[i].angle = polarWrap(toolsState.polarCw.points[i].angle);
-      cw.points[i].mag = clamp(toolsState.polarCw.points[i].mag, 0, 100);
-      cw.points[i].time = clamp(toolsState.polarCw.points[i].time, 50, 3000);
+    const pa = toolsState.polarApply;
+
+    const profBtn = e.target.closest("[data-pa-prof]");
+    if (profBtn) {
+      const pIdx = Number(profBtn.dataset.paProf);
+      const cwIdx = clamp(slot.cwAssign[pIdx] ?? pIdx, 0, 9);
+      const cw = slot.customWeapons[cwIdx];
+      pa.profileIdx = pIdx;
+      pa.cwIdx = cwIdx;
+      pa.name = cw.name;
+      pa.semi = cw.semi ?? 0;
+      renderPolarApplyFlow();
+      return;
     }
-    setSaveFeedback("ok", tr("polarAppliedMsg", { w: cw.index + 1, name: cw.name, n: state.selectedSlot + 1 }));
-    closeToolsModal();
-    renderAll();
+
+    const fireBtn = e.target.closest("[data-pa-fire]");
+    if (fireBtn) {
+      if (fireBtn.dataset.paFire === "auto") pa.semi = 0;
+      else if (pa.semi === 0) pa.semi = 2; // ADS+FIRE recommended
+      renderPolarApplyFlow();
+      return;
+    }
+
+    const semiBtn = e.target.closest("[data-pa-semi]");
+    if (semiBtn) {
+      pa.semi = clamp(Number(semiBtn.dataset.paSemi), 1, 2);
+      renderPolarApplyFlow();
+      return;
+    }
+
+    const nextBtn = e.target.closest("[data-pa-next]");
+    if (nextBtn) {
+      const nextProf = Number(nextBtn.dataset.paNext);
+      toolsState.polarCwIdx = clamp(slot.cwAssign[nextProf] ?? nextProf, 0, 9);
+      loadPolarFromSlot(toolsState.polarCwIdx);
+      populatePolarCwSelect();
+      toolsState.polarStroke = [];
+      toolsState.polarStrokeResults = {};
+      polarDrawErrRow.innerHTML = "";
+      polarBasicSuggestOut.classList.add("hidden");
+      resetPolarApplyFlow(false);
+      return;
+    }
+
+    const actBtn = e.target.closest("[data-pa-act]");
+    if (!actBtn) return;
+    const act = actBtn.dataset.paAct;
+    if (act === "cancel") {
+      resetPolarApplyFlow(false);
+    } else if (act === "finish") {
+      closeToolsModal();
+    } else if (act === "commit") {
+      const cwIdx = clamp(pa.cwIdx, 0, 9);
+      const cw = slot.customWeapons[cwIdx];
+      cw.pointsCount = clamp(toolsState.polarCw.pointsCount, 2, 5);
+      cw.offX = clamp(toolsState.polarCw.offX, -100, 100);
+      cw.offY = clamp(toolsState.polarCw.offY, -100, 100);
+      cw.semi = clamp(pa.semi, 0, 2);
+      if (pa.name.trim()) cw.name = sanitizeOmniName(pa.name);
+      for (let i = 0; i < 5; i++) {
+        cw.points[i].angle = polarWrap(toolsState.polarCw.points[i].angle);
+        cw.points[i].mag = clamp(toolsState.polarCw.points[i].mag, 0, 100);
+        cw.points[i].time = clamp(toolsState.polarCw.points[i].time, 50, 3000);
+      }
+      toolsState.polarCwIdx = cwIdx;
+      if (!pa.appliedProfiles.includes(pa.profileIdx)) pa.appliedProfiles.push(pa.profileIdx);
+      const targetLabel = CW_ASSIGN_LABELS[pa.profileIdx] || `WEAPON ${pa.profileIdx}`;
+      pa.lastApplied = { target: targetLabel, w: cw.index + 1, name: cw.name, semi: ENUMS.SEMI_MODE[cw.semi] };
+      setSaveFeedback("ok", tr("polarAppliedMsg", { w: cw.index + 1, name: cw.name, n: state.selectedSlot + 1 }));
+      populatePolarCwSelect();
+      renderAll();
+      pa.stage = "done";
+      renderPolarApplyFlow();
+      polarApplyFlow.scrollIntoView({ block: "nearest" });
+    }
   });
 
   // Aim Assist / Vortex simulator events
@@ -8415,6 +9271,12 @@
   dzApplyBtn.addEventListener("click", () => {
     if (!state.doc || !toolsState.dzMeasured) return;
     const { lsRec, rsRec } = getRecommendedDeadzones();
+    if (toolsState.wizardReturn) {
+      // Abierto desde el asistente: el resultado vuelve al asistente, no al slot
+      toolsState.wizardReturn.onApply({ lsRec, rsRec });
+      closeToolsModal();
+      return;
+    }
     const slot = state.doc.slots[state.selectedSlot];
     const v = state.doc.variant;
     const rsIdx = findCfgIdxByKey(v, "pa_physical_dz");
@@ -8532,11 +9394,22 @@
     presetConfirmBtn.textContent = tr("presetConfirmBtn", { n: targetIdx + 1 });
 
     if (preset.isUser) {
-      const scopeLbl = preset.scope === "weapons" ? "Solo armas" : (preset.scope === "settings" ? "Solo ajustes" : "Todo el slot");
+      const en0 = state.lang === "en";
+      const scopeLbl = preset.wizard ? (en0 ? "Wizard" : "Asistente")
+        : (preset.scope === "weapons" ? (en0 ? "Weapons only" : "Solo armas") : (preset.scope === "settings" ? (en0 ? "Settings only" : "Solo ajustes") : (en0 ? "Whole slot" : "Todo el slot")));
+      const uNote = preset.wizard ? (en0 ? preset.noteEn : preset.noteEs) : "";
       presetInfo.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-        <span class="pill info">★ USER (${escHtml(scopeLbl)})</span>
+        <span class="pill info">★ ${escHtml(scopeLbl)}</span>
         <span class="pill muted">${escHtml((preset.variant || d.variant).toUpperCase())}</span>
-      </div>`;
+        ${preset.scope === "settings" ? `<span class="pill ok">${escHtml(presetKeepKeysFor(preset) === PRESET_KEEP_KEYS ? tr("presetNoWeaponsPill") : (en0 ? "Keeps your Custom Weapons and BASIC profiles (sets up the radial wheel)" : "Conserva tus Custom Weapons y perfiles BASIC (configura la rueda radial)"))}</span>` : ""}
+      </div>${uNote ? `<div style="font-size:12px;color:var(--text-muted);line-height:1.45;white-space:pre-line;">${escHtml(uNote)}</div>` : ""}`;
+      if (preset.scope !== "weapons" && preset.data) {
+        const nextU = computePresetSlot(preset, slot, d, targetIdx);
+        const diffU = presetDiffRows(slot, nextU, d);
+        presetInfo.insertAdjacentHTML("beforeend", `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"><span class="pill info">${diffU.n} ${en0 ? "change(s)" : "cambio(s)"}</span></div>`);
+        presetPreview.innerHTML = `<table><thead><tr><th>${escHtml(tr("presetThParam"))}</th><th>${escHtml(tr("presetThCur"))}</th><th>${escHtml(tr("presetThNew"))}</th></tr></thead><tbody>${diffU.rows}</tbody></table>`;
+        return;
+      }
       const summaryRows = [];
       if (preset.data?.customWeapons && preset.scope !== "settings") {
         summaryRows.push(`<tr class="modified-row"><td><strong>Custom Weapons</strong></td><td class="mono">10</td><td class="mono"><strong>${preset.data.customWeapons.map((w) => escHtml(w.name)).slice(0, 4).join(", ")}...</strong></td></tr>`);
@@ -8560,13 +9433,30 @@
     // Vista previa = diferencias reales entre el slot actual y el resultado de aplicar el preset
     const next = buildGamePresetSlot(preset, slot, d.variant);
     const en = state.lang === "en";
+    const diffG = presetDiffRows(slot, next, d);
+    const rows = diffG.rows;
+    const nChanges = diffG.n;
+    const srcVar = (preset.variant || d.variant);
+    presetInfo.insertAdjacentHTML("beforeend", `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+        <span class="pill info">${nChanges} ${en ? "change(s)" : "cambio(s)"}</span>
+        ${srcVar !== d.variant ? `<span class="pill warn">${escHtml(srcVar.toUpperCase())} → ${escHtml(d.variant.toUpperCase())}: ${en ? "settings that only exist in " + srcVar.toUpperCase() + " are skipped" : "los ajustes que solo existen en " + srcVar.toUpperCase() + " se omiten"}</span>` : ""}
+      </div>`);
+    presetPreview.innerHTML = `<table>
+      <thead><tr><th>${escHtml(tr("presetThParam"))}</th><th>${escHtml(tr("presetThCur"))}</th><th>${escHtml(tr("presetThNew"))}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  }
+
+  // Filas de diferencias (cfg uno a uno + bloques) entre `slot` y `next`
+  function presetDiffRows(slot, next, d) {
+    const en = state.lang === "en";
     let rows = "";
-    let nChanges = 0;
+    let n = 0;
     for (let idx = 0; idx < next.cfg.length; idx++) {
       const curVal = slot.cfg[idx];
       const nextVal = next.cfg[idx];
       if (curVal === nextVal) continue;
-      nChanges++;
+      n++;
       rows += `<tr class="modified-row">
         <td><strong>${escHtml(getCfgLabel(d.variant, idx))}</strong></td>
         <td class="mono">${escHtml(formatCfgValForPreview(d.variant, idx, curVal))}</td>
@@ -8579,15 +9469,16 @@
       [["slideCancelSteps"], "Slide Cancel"],
       [["parries"], "Parry"],
       [["turboModes"], "Turbo"],
-      [["failsafes"], "Failsafes"],
-      [["buttonMap", "weaponBtn"], en ? "Remapper / Define Buttons" : "Remapper / Define Buttons"],
+      [["failsafes"], en ? "Failsafes / Vehicle Mode" : "Failsafes / Modo vehículo"],
+      [["buttonMap", "weaponBtn"], "Remapper / Define Buttons"],
       [["holsterBtn", "holsterDraw"], "Holster"],
       [["asArc"], "Anti-Stun ARC"],
-      [["autorunDir", "autorunBtn", "adsAltTime"], en ? "Autorun / ADS Alt Time" : "Autorun / ADS Alt Time"]
+      [["radialAngles", "radialMruIgn"], en ? "Radial wheel (sectors / utilities)" : "Rueda radial (sectores / utilidades)"],
+      [["autorunDir", "autorunBtn", "adsAltTime"], "Autorun / ADS Alt Time"]
     ];
     for (const [keys, label] of groups) {
       if (keys.every((k) => sortedJson(slot[k]) === sortedJson(next[k]))) continue;
-      nChanges++;
+      n++;
       rows += `<tr class="modified-row">
         <td><strong>${escHtml(label)}</strong></td>
         <td class="mono">${en ? "current" : "actual"}</td>
@@ -8595,19 +9486,52 @@
       </tr>`;
     }
     if (!rows) rows = `<tr><td colspan="3" style="color:var(--text-muted);">${en ? "This slot already matches the preset." : "Este slot ya coincide con el preset."}</td></tr>`;
-    const srcVar = (preset.variant || d.variant);
-    presetInfo.insertAdjacentHTML("beforeend", `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
-        <span class="pill info">${nChanges} ${en ? "change(s)" : "cambio(s)"}</span>
-        ${srcVar !== d.variant ? `<span class="pill warn">${escHtml(srcVar.toUpperCase())} → ${escHtml(d.variant.toUpperCase())}: ${en ? "settings that only exist in " + srcVar.toUpperCase() + " are skipped" : "los ajustes que solo existen en " + srcVar.toUpperCase() + " se omiten"}</span>` : ""}
-      </div>`);
-    presetPreview.innerHTML = `<table>
-      <thead><tr><th>${escHtml(tr("presetThParam"))}</th><th>${escHtml(tr("presetThCur"))}</th><th>${escHtml(tr("presetThNew"))}</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>`;
+    return { rows, n };
+  }
+
+  // Campos que un preset de usuario «Solo ajustes» deja como están en el slot destino.
+  // Los presets del asistente con rueda radial sí traen sus sectores y utilidades.
+  function presetKeepKeysFor(preset) {
+    return (preset.wizard && preset.data && Array.isArray(preset.data.radialAngles))
+      ? PRESET_KEEP_KEYS.filter((k) => k !== "radialAngles" && k !== "radialMruIgn")
+      : PRESET_KEEP_KEYS;
+  }
+
+  // Slot resultante de aplicar cualquier preset (integrado o de usuario) sobre `slot`
+  function computePresetSlot(preset, slot, d, targetIdx) {
+    if (!preset.isUser) return buildGamePresetSlot(preset, slot, d.variant);
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+    const srcV = preset.variant || d.variant;
+    if (preset.scope === "all") {
+      const next = convertSlotVariant(clone(preset.data), srcV, d.variant, targetIdx + 1);
+      next.slotName = slot.slotName;
+      return next;
+    }
+    if (preset.scope === "weapons") {
+      const next = clone(slot);
+      const tmpW = normalizeSlotRadial(clone(preset.data));
+      for (const k of PRESET_KEEP_KEYS) {
+        if (tmpW[k] !== undefined) next[k] = tmpW[k];
+      }
+      return next;
+    }
+    const dummy = { ...clone(slot), ...clone(preset.data) };
+    const conv = convertSlotVariant(dummy, srcV, d.variant, targetIdx + 1);
+    for (const k of presetKeepKeysFor(preset)) {
+      if (slot[k] !== undefined) conv[k] = clone(slot[k]);
+    }
+    conv.slotName = slot.slotName;
+    conv.header = slot.header;
+    return conv;
   }
 
   function openPresetModal() {
     if (!state.doc) return;
+    const enW = state.lang === "en";
+    document.getElementById("wizEntryTxt").textContent = enW
+      ? "Game not on the list? Answer a few questions and build your own preset."
+      : "¿Tu juego no está en la lista? Responde unas preguntas y crea tu propio preset.";
+    document.getElementById("wizOpenBtn").textContent = enW ? "✨ Build with wizard" : "✨ Crear con asistente";
     state.presetSeen = true;
     document.getElementById("presetBtn")?.classList.remove("pulse");
     rebuildPresetDropdown();
@@ -8695,25 +9619,9 @@
     state.selectedSlot = targetIdx;
     const slot = d.slots[targetIdx];
     if (preset.isUser && preset.data) {
-      const srcV = preset.variant || d.variant;
-      if (preset.scope === "all") {
-        const keepName = slot.slotName;
-        const next = convertSlotVariant(JSON.parse(JSON.stringify(preset.data)), srcV, d.variant, targetIdx + 1);
-        next.slotName = presetKeepName.checked ? sanitizeOmniName(preset.name) : keepName;
-        d.slots[targetIdx] = next;
-      } else if (preset.scope === "weapons") {
-        for (const k of PRESET_KEEP_KEYS) {
-          if (preset.data[k] !== undefined) slot[k] = JSON.parse(JSON.stringify(preset.data[k]));
-        }
-      } else if (preset.scope === "settings") {
-        const dummy = { ...JSON.parse(JSON.stringify(slot)), ...JSON.parse(JSON.stringify(preset.data)) };
-        const conv = convertSlotVariant(dummy, srcV, d.variant, targetIdx + 1);
-        for (const k of PRESET_KEEP_KEYS) {
-          if (slot[k] !== undefined) conv[k] = JSON.parse(JSON.stringify(slot[k]));
-        }
-        conv.slotName = presetKeepName.checked ? sanitizeOmniName(preset.name) : slot.slotName;
-        d.slots[targetIdx] = conv;
-      }
+      const nextU = computePresetSlot(preset, slot, d, targetIdx);
+      if (presetKeepName.checked && preset.scope !== "weapons") nextU.slotName = sanitizeOmniName(preset.name);
+      d.slots[targetIdx] = nextU;
       setSaveFeedback("ok", tr("presetApplied", { name: preset.name, n: targetIdx + 1 }));
       closePresetModal();
       renderAll();
@@ -8725,6 +9633,1005 @@
     setSaveFeedback("ok", tr("presetApplied", { name: preset.name, n: targetIdx + 1 }));
     closePresetModal();
     renderAll();
+  });
+
+  // ============================================================
+  // --- Asistente de presets: preguntas sobre el juego → preset ---
+  // ============================================================
+  const wizardModal = document.getElementById("wizardModal");
+  const wizBody = document.getElementById("wizBody");
+  const wizProgress = document.getElementById("wizProgress");
+  const wizFoot = document.getElementById("wizFoot");
+  const wizBackBtn = document.getElementById("wizBackBtn");
+  const WIZ_COLORS = ["#60a5fa", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb7185", "#22d3ee", "#a3e635"];
+  const wiz = { step: 0, a: null, err: "", done: false };
+
+  const WIZ_TXT = {
+    es: {
+      title: "✨ Asistente de presets", close: "Cerrar", back: "← Atrás", next: "Siguiente →",
+      yes: "Sí", no: "No", changes: "cambio(s)", holdMs: "Mantener (ms)",
+      s_start: "Inicio", s_aim: "Apuntar", s_weapons: "Armas", s_heavy: "Arma pesada", s_radial: "Rueda radial",
+      s_aa: "Aim Assist", s_dz: "Drift", s_veh: "Vehículos", s_pause: "Pausa", s_sum: "Resumen",
+      intro: "Responde unas preguntas sobre tu juego. Al final verás exactamente qué cambia y podrás guardarlo como preset o aplicarlo a un slot.",
+      qTarget: "¿En qué slot lo vas a usar?", hintTarget: "Puedes cambiarlo al final.",
+      qBase: "¿Desde dónde empezamos?", baseFactory: "Valores de fábrica (recomendado)", baseCurrent: "Los ajustes actuales del slot",
+      hintBase: "Tus armas (Custom Weapons, perfiles BASIC y recoil) nunca se tocan.",
+      qAim: "¿Apuntas con LT / L2 y disparas con RT / R2?", aimNo: "No, uso otros botones",
+      lblAds: "Botón de apuntar", lblFire: "Botón de disparar",
+      qWeapons: "¿Con cuántas armas juegas?", w1: "Una sola", w2: "Dos o más",
+      hintW1: "Con una sola arma, Weapon Sync queda apagado y no hace falta configurar cambios de arma.",
+      qSwap: "¿Cómo cambias de arma?", swBtn: "Con un botón (toque para alternar)", swRadial: "Con una rueda radial", swDirect: "Con un botón por arma",
+      lblSwapBtn: "Botón de cambio de arma",
+      qSwapHold: "¿Mantener ese botón hace otra acción en el juego?",
+      hintSwapHold: "Por ejemplo meter placas, recoger o interactuar. Si dices que sí, mantenerlo no contará como cambio de arma.",
+      hintDirect: "Elige el botón que equipa cada arma (por ejemplo la cruceta). Deja N/A en las que no uses.",
+      hintRadialNext: "En el siguiente paso dibujas la rueda y marcas tus armas.",
+      qGrenade: "¿Cocinas o apuntas granadas manteniendo un botón?", lblGrenade: "Botón de granada",
+      hintGrenade: "Así, si cancelas la granada con el botón de cambio, el script no cambia de perfil de arma.",
+      qHeavy: "¿Tu juego tiene arma pesada (una tercera arma especial)?",
+      qHeavyMode: "¿Cómo se saca?", hmHold: "Manteniendo un botón", hmDbl: "Con doble pulsación",
+      lblHeavyBtn: "Botón del arma pesada", hintHeavyBtn: "Puede ser el mismo botón de cambio de arma: los toques cortos siguen cambiando de arma.",
+      qHeavyRet: "Al guardarla, ¿a qué arma vuelves?",
+      retOpts: ["A la que tenías antes", "Siempre a W1", "A la siguiente", "Siempre a W2", "Siempre a W3", "Siempre a W4"],
+      qRadStick: "¿Con qué stick apuntas en la rueda?", rs: "Stick derecho (RS)", ls: "Stick izquierdo (LS)",
+      lblRadBtn: "Botón que abre la rueda", lblRadSafe: "Botón para cancelar (opcional)",
+      qRadLayout: "¿Cuántos sectores tiene la rueda de tu juego?", free: "Libre",
+      hintRadLayout: "Elige el dibujo que más se parezca. 4X y 6X son ruedas giradas, con un sector en cada diagonal.",
+      qRadPick: "Haz clic en los sectores que usas (máximo {max})",
+      hintRadPick: "Cada clic crea W1, W2, W3… Haz clic otra vez en un sector para quitarlo.",
+      radFreeHint: "En modo libre, cada clic marca el ángulo más cercano (pasos de 15°). Deja al menos 45° entre armas.",
+      noPicks: "Aún no has marcado ningún sector.",
+      typeWeapon: "Arma", typeUtil: "Utilidad", lblDraw: "Volver al arma",
+      drawOpts: ["No", "Al apuntar", "Al apuntar y disparar", "Al disparar"],
+      hintUtil: "Las utilidades (botiquín, granada, herramienta…) no cuentan como arma principal ni activan los mods de combate, y pueden devolverte solas a tu arma.",
+      warnRadMin: "Marca al menos 2 sectores en la rueda.", warnRadClose: "Hay armas a menos de 45° entre sí: el script podría confundirlas.",
+      qAa: "¿Quieres Aim Assist?", aaPolar: "Sí, Polar (recomendado)", aaVortex: "Sí, Vortex", aaOff: "No",
+      hintAa: "Polar hace pequeños círculos y Vortex una espiral. Puedes afinarlo luego en la sección Aim Assist.",
+      qAaStick: "¿En qué stick quieres Aim Assist?", aaStickBoth: "Ambos (RS + LS, recomendado)", aaStickRs: "Solo derecho (RS)", aaStickLs: "Solo izquierdo (LS)", aaStickOff: "No (apagado)",
+      hintAaStick: "RS mueve ligeramente la mira; LS añade un micro-vaivén lateral para activar el aim assist rotacional del juego.",
+      qAaRsMode: "Modo del stick derecho (RS)",
+      qAaRsWhen: "¿Cuándo se activa en el stick derecho (RS)?",
+      aaRsAll: "En todos los casos (recomendado)", aaRsAdsAll: "Al apuntar (ADS y ADS+Disparo)", aaRsAdsOnly: "Solo al apuntar (sin disparar)", aaRsFireAll: "Solo al disparar (Cadera y ADS+Disparo)", aaRsAdsFire: "Solo al apuntar y disparar",
+      qAaLsShape: "Patrón del stick izquierdo (LS)", aaLsStrafe: "Strafe (vaivén lateral suave)", aaLsWave: "Wave (movimiento complejo)",
+      qAaLsAct: "¿Cuándo se activa en el stick izquierdo (LS)?",
+      aaLsActs: ["En todos los casos (ANY)", "Al apuntar (ADS)", "Al apuntar y disparar (ADS+FIRE)", "Solo al disparar (FIRE)"],
+      qRadCycle: "¿También alternas/ciclas entre armas con un botón?",
+      radCycleNone: "No, solo con la rueda", radCycleTap: "Sí, pulsando un botón", radCycleAds: "Sí, apuntando + botón (ej. State of Decay 2, GTA)",
+      lblRadCycleBtn: "Botón para alternar arma",
+      hintRadCycleBtn: "Puede ser un botón aparte (ej. Y / TRI) o el mismo botón de la rueda (toque corto).",
+      qRadCycleHold: "¿Mantener ese botón hace otra acción en el juego?",
+      hintRadCycleHold: "Si dices que sí, mantenerlo pulsado no contará como cambio de arma.",
+      qGameDz: "1. ¿Qué zona muerta (Deadzone) tienes configurada DENTRO del juego?",
+      gameDzKnown: "Sí, sé el valor", gameDzUnknown: "No la sé (dejar en 10 y usar Calibrator)",
+      hintGameDz: "Requisito #1 del script: Precision Aim y el Aim Assist izquierdo usan este valor para saltar la deadzone real del juego. Si no lo sabes, déjalo en 10 y calibra en el Zen.",
+      lblGameDz: "Deadzone dentro del juego (%)",
+      qDz: "2. ¿Conoces el drift físico de tus sticks (mando)?", dzKnown: "Sí, sé cuánto es", dzMeasure: "No, quiero medirlo", dzSkip: "Dejar el de fábrica",
+      hintDzKnown: "Es el % mínimo para que el stick no se mueva solo.", lblDzRs: "Stick derecho (RS) %", lblDzLs: "Stick izquierdo (LS) %",
+      btnMeasure: "Abrir el lector de deadzone", hintMeasure: "Necesita Chrome o Edge y el mando conectado al PC. Al terminar la medición, pulsa «Usar en el asistente».",
+      dzResult: "Medido: RS {rs}% · LS {ls}%", warnDz: "Todavía no has medido. Abre el lector o elige otra opción.",
+      qVeh: "¿Tu juego tiene conducción?", hintVeh: "El Modo vehículo pausa los mods de combate mientras conduces y te deja limitar acelerador y freno.",
+      lblVehB1: "Botón para entrar al vehículo", lblVehB2: "Segundo botón (opcional)",
+      hintVehHold: "Si ese botón también cambia de arma o hace otra cosa, usa un tiempo de mantener (por ejemplo 300 ms).",
+      qVehExit: "¿Cómo sales del modo vehículo?", exitByBtn: "Con un botón de salida", exitAgain: "Volviendo a pulsar el de entrada",
+      lblVehExit: "Botón de salida", qGas: "¿Aceleras con RT / R2 y frenas con LT / L2?", lblGas: "Acelerar", lblBrk: "Frenar",
+      lblCruise: "Control de crucero (opcional)", warnVeh: "Elige el botón para entrar al vehículo.",
+      qPause: "¿Quieres un atajo para pausar los mods?", hintPause: "Útil para arcos, torretas, menús o minijuegos.",
+      qPauseWhat: "¿Qué quieres pausar?", pCombat: "Solo los mods de combate", pAll: "Todos los mods",
+      hintPauseWhat: "Combate = anti-recoil, rapid fire, aim assist… Precision Aim, Cancel Combos y Turbo siguen activos.",
+      lblPauseB1: "Botón 1", lblPauseB2: "Botón 2 (opcional)", hintPauseBtns: "Con 2 botones, pulsa primero el 1 y luego el 2 (por ejemplo VIEW + X).",
+      qPauseHow: "¿Cómo funciona?", phHold: "Solo mientras lo mantengo", phToggle: "Como interruptor (pulsar para activar y desactivar)",
+      lblPauseExit: "Botón de salida (opcional)", hintPauseExit: "Si lo dejas en N/A, se sale volviendo a pulsar el atajo.",
+      warnPause: "Elige al menos el botón 1.", warnDirect: "Elige el botón de al menos un arma.",
+      lblName: "Nombre del preset", namePh: "Mi juego", lblSumTarget: "Aplicar al slot", lblRename: "Cambiar también el nombre del slot",
+      btnSave: "Guardar como preset", btnApply: "Aplicar al slot {n}",
+      savedMsg: "Preset «{name}» guardado: ya está en la lista de presets.", appliedMsg: "Asistente aplicado al slot {n}.",
+      needName: "Ponle un nombre al preset para guardarlo.",
+      doneTitle: "¡Perfil aplicado al Slot {n}!",
+      doneSub: "Tus ajustes ya están cargados en el editor. Antes de exportar, mira estos pasos opcionales:",
+      donePolarTitle: "1. Anti-Recoil (opcional ahora)",
+      donePolarBody: "¿Ya sabes el patrón del arma o quieres dibujarlo? Abre Recoil Polar listo en modo «Dibujar pared».",
+      donePolarBtn: "🎯 Dibujar patrón de recoil",
+      doneLiveTitle: "2. Ajustar recoil en vivo en consola",
+      doneLiveSync: "• Offset Polar (X/Y) en vivo: {view} + mantener {rb}\n• Quick AR Edit / elegir arma: {view} + tocar {rb}\n• Cambiar Aim Assist (OFF / POLAR / VORTEX): {view} + {lb}",
+      doneLiveNoSync: "Con una sola arma (Weapon Sync apagado), los atajos con {view} + {rb} no están activos. Ajusta el recoil desde el menú OLED ({lt} + {menu}) o usando Recoil Polar aquí en la web.",
+      doneCalibTitle: "⚠ Recordatorio de Deadzone del juego",
+      doneCalibBody: "Como dejaste la deadzone del juego en 10%, recuerda abrir en el Zen OLED: Precision Aim → Calibrator para detectar el valor exacto de tu juego.",
+      doneExportTitle: "3. Guardar e importar en Zen Studio",
+      doneExportBody: "Pulsa «Guardar .PVAR + .BVAR» en el panel superior y cárgalos en la ranura de tu script en Zen Studio → Programmer.",
+      doneFinishBtn: "Terminar y ver mi perfil"
+    },
+    en: {
+      title: "✨ Preset wizard", close: "Close", back: "← Back", next: "Next →",
+      yes: "Yes", no: "No", changes: "change(s)", holdMs: "Hold (ms)",
+      s_start: "Start", s_aim: "Aim", s_weapons: "Weapons", s_heavy: "Heavy weapon", s_radial: "Radial wheel",
+      s_aa: "Aim Assist", s_dz: "Drift", s_veh: "Vehicles", s_pause: "Pause", s_sum: "Summary",
+      intro: "Answer a few questions about your game. At the end you'll see exactly what changes and can save it as a preset or apply it to a slot.",
+      qTarget: "Which slot will you use it on?", hintTarget: "You can change it at the end.",
+      qBase: "Where do we start from?", baseFactory: "Factory values (recommended)", baseCurrent: "The slot's current settings",
+      hintBase: "Your weapons (Custom Weapons, BASIC profiles and recoil) are never touched.",
+      qAim: "Do you aim with LT / L2 and fire with RT / R2?", aimNo: "No, I use other buttons",
+      lblAds: "Aim button", lblFire: "Fire button",
+      qWeapons: "How many weapons do you play with?", w1: "Just one", w2: "Two or more",
+      hintW1: "With a single weapon, Weapon Sync stays off and there's no weapon swap to set up.",
+      qSwap: "How do you switch weapons?", swBtn: "With a button (tap to alternate)", swRadial: "With a radial wheel", swDirect: "With one button per weapon",
+      lblSwapBtn: "Weapon swap button",
+      qSwapHold: "Does holding that button do something else in the game?",
+      hintSwapHold: "For example plating up, picking up or interacting. If yes, holding it won't count as a weapon swap.",
+      hintDirect: "Pick the button that equips each weapon (for example the D-pad). Leave N/A on the ones you don't use.",
+      hintRadialNext: "In the next step you draw the wheel and mark your weapons.",
+      qGrenade: "Do you cook or aim grenades by holding a button?", lblGrenade: "Grenade button",
+      hintGrenade: "That way, if you cancel the grenade with the swap button, the script won't switch weapon profile.",
+      qHeavy: "Does your game have a heavy weapon (a special third weapon)?",
+      qHeavyMode: "How do you equip it?", hmHold: "Holding a button", hmDbl: "Double-tapping",
+      lblHeavyBtn: "Heavy weapon button", hintHeavyBtn: "It can be the same as the swap button: short taps still swap weapons.",
+      qHeavyRet: "When you put it away, which weapon do you go back to?",
+      retOpts: ["The one you had before", "Always W1", "The next one", "Always W2", "Always W3", "Always W4"],
+      qRadStick: "Which stick do you aim with in the wheel?", rs: "Right stick (RS)", ls: "Left stick (LS)",
+      lblRadBtn: "Button that opens the wheel", lblRadSafe: "Cancel button (optional)",
+      qRadLayout: "How many sectors does your game's wheel have?", free: "Free",
+      hintRadLayout: "Pick the drawing that looks most like it. 4X and 6X are rotated wheels, with a sector on each diagonal.",
+      qRadPick: "Click the sectors you use (up to {max})",
+      hintRadPick: "Each click creates W1, W2, W3… Click a sector again to remove it.",
+      radFreeHint: "In free mode, each click marks the nearest angle (15° steps). Keep at least 45° between weapons.",
+      noPicks: "You haven't marked any sector yet.",
+      typeWeapon: "Weapon", typeUtil: "Utility", lblDraw: "Back to weapon",
+      drawOpts: ["No", "On aim", "On aim + fire", "On fire"],
+      hintUtil: "Utilities (medkit, grenade, tool…) don't count as your main weapon or trigger combat mods, and can bring you back to your weapon automatically.",
+      warnRadMin: "Mark at least 2 sectors on the wheel.", warnRadClose: "Some weapons are less than 45° apart: the script could mix them up.",
+      qAa: "Do you want Aim Assist?", aaPolar: "Yes, Polar (recommended)", aaVortex: "Yes, Vortex", aaOff: "No",
+      hintAa: "Polar makes small circles and Vortex a spiral. You can fine-tune it later in the Aim Assist section.",
+      qAaStick: "Which stick should Aim Assist use?", aaStickBoth: "Both (RS + LS, recommended)", aaStickRs: "Right stick only (RS)", aaStickLs: "Left stick only (LS)", aaStickOff: "No (off)",
+      hintAaStick: "RS adds a tiny aim motion; LS adds a subtle side sway to engage the game's rotational aim assist.",
+      qAaRsMode: "Right stick (RS) mode",
+      qAaRsWhen: "When should right-stick (RS) assist run?",
+      aaRsAll: "Always (recommended)", aaRsAdsAll: "While aiming (ADS & ADS+Fire)", aaRsAdsOnly: "ADS only (no fire)", aaRsFireAll: "While firing (Hip & ADS+Fire)", aaRsAdsFire: "ADS + Fire only",
+      qAaLsShape: "Left stick (LS) pattern", aaLsStrafe: "Strafe (smooth side-to-side)", aaLsWave: "Wave (complex pattern)",
+      qAaLsAct: "When should left-stick (LS) assist run?",
+      aaLsActs: ["Always (ANY)", "While aiming (ADS)", "ADS + Fire", "While firing (FIRE)"],
+      qRadCycle: "Do you also cycle weapons with a button?",
+      radCycleNone: "No, wheel only", radCycleTap: "Yes, pressing a button", radCycleAds: "Yes, aiming + button (e.g. State of Decay 2, GTA)",
+      lblRadCycleBtn: "Weapon cycle button",
+      hintRadCycleBtn: "Can be a separate button (e.g. Y / TRI) or the same button as the wheel (short tap).",
+      qRadCycleHold: "Does holding that button do something else in the game?",
+      hintRadCycleHold: "If yes, holding it won't count as a weapon swap.",
+      qGameDz: "1. What Deadzone is set INSIDE your game?",
+      gameDzKnown: "Yes, I know the value", gameDzUnknown: "I don't know (keep 10 and use Calibrator)",
+      hintGameDz: "Script requirement #1: Precision Aim and Left-Stick Aim Assist use this value to bypass the game's deadzone. If unsure, keep 10 and calibrate on the Zen.",
+      lblGameDz: "In-game deadzone (%)",
+      qDz: "2. Do you know your controller's physical drift?", dzKnown: "Yes, I know the value", dzMeasure: "No, I want to measure it", dzSkip: "Keep the factory value",
+      hintDzKnown: "It's the minimum % so the stick doesn't move on its own.", lblDzRs: "Right stick (RS) %", lblDzLs: "Left stick (LS) %",
+      btnMeasure: "Open the deadzone reader", hintMeasure: "Needs Chrome or Edge and the controller connected to the PC. When the measurement is done, press \"Use in the wizard\".",
+      dzResult: "Measured: RS {rs}% · LS {ls}%", warnDz: "You haven't measured yet. Open the reader or pick another option.",
+      qVeh: "Does your game have driving?", hintVeh: "Vehicle Mode pauses combat mods while you drive and lets you cap gas and brake.",
+      lblVehB1: "Button to enter the vehicle", lblVehB2: "Second button (optional)",
+      hintVehHold: "If that button also swaps weapons or does something else, use a hold time (for example 300 ms).",
+      qVehExit: "How do you leave Vehicle Mode?", exitByBtn: "With an exit button", exitAgain: "Pressing the enter button again",
+      lblVehExit: "Exit button", qGas: "Do you accelerate with RT / R2 and brake with LT / L2?", lblGas: "Gas", lblBrk: "Brake",
+      lblCruise: "Cruise control (optional)", warnVeh: "Pick the button to enter the vehicle.",
+      qPause: "Do you want a shortcut to pause mods?", hintPause: "Handy for bows, turrets, menus or minigames.",
+      qPauseWhat: "What do you want to pause?", pCombat: "Combat mods only", pAll: "All mods",
+      hintPauseWhat: "Combat = anti-recoil, rapid fire, aim assist… Precision Aim, Cancel Combos and Turbo stay active.",
+      lblPauseB1: "Button 1", lblPauseB2: "Button 2 (optional)", hintPauseBtns: "With 2 buttons, press 1 first and then 2 (for example VIEW + X).",
+      qPauseHow: "How does it work?", phHold: "Only while I hold it", phToggle: "As a toggle (press to turn on and off)",
+      lblPauseExit: "Exit button (optional)", hintPauseExit: "If you leave it at N/A, you exit by pressing the shortcut again.",
+      warnPause: "Pick at least button 1.", warnDirect: "Pick the button for at least one weapon.",
+      lblName: "Preset name", namePh: "My game", lblSumTarget: "Apply to slot", lblRename: "Also rename the slot",
+      btnSave: "Save as preset", btnApply: "Apply to slot {n}",
+      savedMsg: "Preset \"{name}\" saved: it's now in the preset list.", appliedMsg: "Wizard applied to slot {n}.",
+      needName: "Give the preset a name to save it.",
+      doneTitle: "Profile applied to Slot {n}!",
+      doneSub: "Your settings are now loaded in the editor. Before exporting, check these optional next steps:",
+      donePolarTitle: "1. Anti-Recoil (optional now)",
+      donePolarBody: "Want to trace a weapon's wall pattern right now? Open Polar Recoil preset to \"Draw wall\" mode.",
+      donePolarBtn: "🎯 Draw recoil pattern",
+      doneLiveTitle: "2. Tune recoil live on console",
+      doneLiveSync: "• Live Polar Offset (X/Y): {view} + hold {rb}\n• Quick AR Edit / pick weapon: {view} + tap {rb}\n• Cycle Aim Assist (OFF / POLAR / VORTEX): {view} + {lb}",
+      doneLiveNoSync: "With a single weapon (Weapon Sync off), the {view} + {rb} shortcuts are inactive. Adjust recoil in the OLED menu ({lt} + {menu}) or with Polar Recoil right here.",
+      doneCalibTitle: "⚠ In-game Deadzone reminder",
+      doneCalibBody: "Since you left the in-game deadzone at 10%, remember to open on the Zen OLED: Precision Aim → Calibrator to measure your game's exact value.",
+      doneExportTitle: "3. Save & import into Zen Studio",
+      doneExportBody: "Click \"Save .PVAR + .BVAR\" in the top panel and import them into your script slot in Zen Studio → Programmer.",
+      doneFinishBtn: "Done & view my profile"
+    }
+  };
+  function wt(key, vars) {
+    const s = (WIZ_TXT[state.lang] || WIZ_TXT.es)[key] ?? WIZ_TXT.es[key] ?? key;
+    if (typeof s !== "string" || !vars) return s;
+    return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
+  }
+
+  function wizDefaults(target) {
+    return {
+      target, base: "factory",
+      defaultAim: true, adsBtn: 0, fireBtn: 1,
+      weapons: 2, swapMethod: "button", swapBtn: 7, swapHoldAction: false, directBtns: [0, 0, 0, 0],
+      grenade: false, grenadeBtn: 4,
+      heavy: false, heavyMode: 0, heavyBtn: 8, heavyRet: 0,
+      radial: { stick: 1, btn: 3, safeBtn: 4, layout: 4, picks: [], cycleMode: "none", cycleBtn: 7, cycleHoldSafe: false },
+      aaStick: "both", aa: 1, aaRsWhen: "all", aaLsShape: 0, aaLsAct: 2,
+      gameDzMode: "unknown", gameDz: 10,
+      dz: "skip", dzRs: 10, dzLs: 0, dzMeasured: false,
+      veh: false, vehB1: 0, vehH1: 40, vehB2: 0, vehExitMode: "btn", vehExit: 0, vehExitHold: 0,
+      gasDefault: true, gasBtn: 1, brkBtn: 0, cruiseBtn: 0,
+      pause: false, pausePartial: 1, pauseB1: 0, pauseB2: 0, pauseHold: 0, pauseExit: 0,
+      name: "", rename: true
+    };
+  }
+  function wzGet(path) { return path.split(".").reduce((o, k) => (o == null ? o : o[k]), wiz.a); }
+  function wzSet(path, val) {
+    const parts = path.split(".");
+    const last = parts.pop();
+    const obj = parts.reduce((o, k) => o[k], wiz.a);
+    obj[last] = val;
+    if (path === "radial.layout") wiz.a.radial.picks = [];
+  }
+  function wizMaxRadial() {
+    const sc = state.doc ? SCHEMAS.find((s) => s.id === state.doc.targetSchemaId) : null;
+    return sc?.hasRadial8 ? 8 : 6;
+  }
+  function wizSteps() {
+    const a = wiz.a;
+    const s = ["start", "aim", "weapons"];
+    if (a.weapons >= 2) s.push(a.swapMethod === "radial" ? "radial" : "heavy");
+    s.push("aa", "dz", "veh", "pause", "sum");
+    return s;
+  }
+  function wizRadialConflict() {
+    const a = wiz.a;
+    if (a.radial.layout !== 0) return false;
+    const p = a.radial.picks;
+    for (let i = 0; i < p.length; i++) {
+      for (let j = i + 1; j < p.length; j++) {
+        if (Math.abs(polarShortestDelta(p[i].sec * 15, p[j].sec * 15)) < 44) return true;
+      }
+    }
+    return false;
+  }
+
+  // --- Piezas de la interfaz ---
+  function wzQ(label, inner, hint) {
+    return `<div class="wiz-q"><span class="wiz-label">${escHtml(label)}</span>${hint ? `<div class="wiz-hint">${escHtml(hint)}</div>` : ""}${inner}</div>`;
+  }
+  function wzCtrl(label, inner) { return `<div class="ctrl"><label>${escHtml(label)}</label>${inner}</div>`; }
+  function wzChips(path, options) {
+    const cur = JSON.stringify(wzGet(path));
+    return `<div class="wiz-opts">${options.map(([v, l]) => `<button type="button" class="wiz-chip${JSON.stringify(v) === cur ? " on" : ""}" data-wz-set="${escHtml(path)}" data-wz-val="${escHtml(JSON.stringify(v))}">${escHtml(l)}</button>`).join("")}</div>`;
+  }
+  function wzYesNo(path) { return wzChips(path, [[true, wt("yes")], [false, wt("no")]]); }
+  function wzBtn(path, kind) {
+    const names = kind === 15 ? getBtnNames().slice(1) : getBtnNames();
+    const cur = wzGet(path);
+    return `<select data-wz="${escHtml(path)}">${names.map((n, i) => `<option value="${i}"${i === cur ? " selected" : ""}>${escHtml(n)}</option>`).join("")}</select>`;
+  }
+  function wzNum(path, min, max) {
+    return `<input type="number" class="narrow" min="${min}" max="${max}" value="${wzGet(path)}" data-wz="${escHtml(path)}" data-wz-num="${min},${max}" />`;
+  }
+  function wzSlotSelect() {
+    return `<select data-wz="target">${state.doc.slots.map((s, i) => `<option value="${i}"${i === wiz.a.target ? " selected" : ""}>Slot ${s.slotIndex}: ${escHtml(s.slotName)}</option>`).join("")}</select>`;
+  }
+
+  // --- Pasos ---
+  const WIZ_RENDER = {
+    start() {
+      return `<p style="font-size:12.5px;color:var(--text-muted);margin:0 0 12px;">${escHtml(wt("intro"))}</p>`
+        + wzQ(wt("qTarget"), wzSlotSelect(), wt("hintTarget"))
+        + wzQ(wt("qBase"), wzChips("base", [["factory", wt("baseFactory")], ["current", wt("baseCurrent")]]), wt("hintBase"));
+    },
+    aim() {
+      const a = wiz.a;
+      return wzQ(wt("qAim"), wzChips("defaultAim", [[true, wt("yes")], [false, wt("aimNo")]])
+        + (!a.defaultAim ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblAds"), wzBtn("adsBtn", 15))}${wzCtrl(wt("lblFire"), wzBtn("fireBtn", 15))}</div>` : ""));
+    },
+    weapons() {
+      const a = wiz.a;
+      let html = wzQ(wt("qWeapons"), wzChips("weapons", [[1, wt("w1")], [2, wt("w2")]]), a.weapons === 1 ? wt("hintW1") : "");
+      if (a.weapons < 2) return html;
+      let sub = "";
+      if (a.swapMethod === "button") {
+        sub = `<div class="wiz-sub"><div class="wiz-row">${wzCtrl(wt("lblSwapBtn"), wzBtn("swapBtn", 15))}</div>`
+          + `<div style="margin-top:10px;">${wzQ(wt("qSwapHold"), wzYesNo("swapHoldAction"), wt("hintSwapHold"))}</div></div>`;
+      } else if (a.swapMethod === "direct") {
+        sub = `<div class="wiz-sub"><div class="wiz-hint">${escHtml(wt("hintDirect"))}</div><div class="wiz-row">${[0, 1, 2, 3].map((i) => wzCtrl(`W${i + 1}`, wzBtn(`directBtns.${i}`, 16))).join("")}</div></div>`;
+      } else {
+        sub = `<div class="wiz-sub wiz-hint">${escHtml(wt("hintRadialNext"))}</div>`;
+      }
+      html += wzQ(wt("qSwap"), wzChips("swapMethod", [["button", wt("swBtn")], ["radial", wt("swRadial")], ["direct", wt("swDirect")]]) + sub);
+      html += wzQ(wt("qGrenade"), wzYesNo("grenade") + (a.grenade ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblGrenade"), wzBtn("grenadeBtn", 16))}</div>` : ""), wt("hintGrenade"));
+      return html;
+    },
+    heavy() {
+      const a = wiz.a;
+      let html = wzQ(wt("qHeavy"), wzYesNo("heavy"));
+      if (!a.heavy) return html;
+      const ret = `<select data-wz="heavyRet">${wt("retOpts").map((l, i) => `<option value="${i}"${i === a.heavyRet ? " selected" : ""}>${escHtml(l)}</option>`).join("")}</select>`;
+      return html + `<div class="wiz-sub">${wzQ(wt("qHeavyMode"), wzChips("heavyMode", [[0, wt("hmHold")], [1, wt("hmDbl")]]))}`
+        + `${wzQ(wt("lblHeavyBtn"), wzBtn("heavyBtn", 16), wt("hintHeavyBtn"))}${wzQ(wt("qHeavyRet"), ret)}</div>`;
+    },
+    radial() {
+      const a = wiz.a;
+      const r = a.radial;
+      const maxW = wizMaxRadial();
+      const drawOpts = wt("drawOpts");
+      const picksHtml = r.picks.length ? r.picks.map((p, i) => {
+        const pos = r.layout > 0 ? `S${p.sec + 1}` : `${p.sec * 15}°`;
+        return `<div class="wiz-pick"><span class="wiz-sw" style="background:${WIZ_COLORS[i]}"></span><strong>W${i + 1}</strong><span class="mono" style="color:var(--text-muted);">${pos}</span>`
+          + wzChips(`radial.picks.${i}.util`, [[false, wt("typeWeapon")], [true, wt("typeUtil")]])
+          + (p.util ? `<label style="font-size:11.5px;display:inline-flex;gap:4px;align-items:center;">${escHtml(wt("lblDraw"))} <select data-wz="radial.picks.${i}.draw">${drawOpts.map((l, k) => `<option value="${k}"${k === p.draw ? " selected" : ""}>${escHtml(l)}</option>`).join("")}</select></label>` : "")
+          + `<button type="button" class="btn btn-sm" data-wz-del="${i}" style="margin-left:auto;" aria-label="✕">✕</button></div>`;
+      }).join("") : `<div class="wiz-hint">${escHtml(wt("noPicks"))}</div>`;
+      let warn = "";
+      if (wizRadialConflict()) warn = `<div class="wiz-warn">⚠ ${escHtml(wt("warnRadClose"))}</div>`;
+      return wzQ(wt("qRadStick"), wzChips("radial.stick", [[1, wt("rs")], [2, wt("ls")]]))
+        + `<div class="wiz-row" style="margin:-4px 0 14px;">${wzCtrl(wt("lblRadBtn"), wzBtn("radial.btn", 16))}${wzCtrl(wt("lblRadSafe"), wzBtn("radial.safeBtn", 16))}</div>`
+        + wzQ(wt("qRadLayout"), wzChips("radial.layout", ENUMS.RADIAL_SLOTS.map((s, i) => [i, i === 0 ? wt("free") : s])), wt("hintRadLayout"))
+        + wzQ(wt("qRadPick", { max: maxW }),
+          `<div class="wiz-wheel-wrap"><canvas id="wizWheel" width="300" height="300"></canvas><div class="wiz-picks">${picksHtml}<div class="wiz-hint">${escHtml(wt("hintUtil"))}</div></div></div>${warn}`,
+          wt(r.layout === 0 ? "radFreeHint" : "hintRadPick"))
+        + wzQ(wt("qRadCycle"), wzChips("radial.cycleMode", [["none", wt("radCycleNone")], ["tap", wt("radCycleTap")], ["ads", wt("radCycleAds")]])
+          + (r.cycleMode !== "none"
+            ? `<div class="wiz-sub"><div class="wiz-row">${wzCtrl(wt("lblRadCycleBtn"), wzBtn("radial.cycleBtn", 15))}</div>`
+              + `<div class="wiz-hint" style="margin:6px 0 0;">${escHtml(wt("hintRadCycleBtn"))}</div>`
+              + (r.cycleBtn + 1 !== r.btn ? `<div style="margin-top:10px;">${wzQ(wt("qRadCycleHold"), wzYesNo("radial.cycleHoldSafe"), wt("hintRadCycleHold"))}</div>` : "")
+              + `</div>`
+            : ""));
+    },
+    aa() {
+      const a = wiz.a;
+      let html = wzQ(wt("qAaStick"), wzChips("aaStick", [
+        ["both", wt("aaStickBoth")],
+        ["rs", wt("aaStickRs")],
+        ["ls", wt("aaStickLs")],
+        ["off", wt("aaStickOff")]
+      ]), wt("hintAaStick"));
+      if (a.aaStick === "both" || a.aaStick === "rs") {
+        html += `<div class="wiz-sub">`
+          + wzQ(wt("qAaRsMode"), wzChips("aa", [[1, wt("aaPolar")], [2, wt("aaVortex")]]), wt("hintAa"))
+          + wzQ(wt("qAaRsWhen"), wzChips("aaRsWhen", [
+            ["all", wt("aaRsAll")],
+            ["ads_all", wt("aaRsAdsAll")],
+            ["ads_only", wt("aaRsAdsOnly")],
+            ["fire_all", wt("aaRsFireAll")],
+            ["ads_fire", wt("aaRsAdsFire")]
+          ]))
+          + `</div>`;
+      }
+      if (a.aaStick === "both" || a.aaStick === "ls") {
+        const lsActs = wt("aaLsActs");
+        html += `<div class="wiz-sub" style="margin-top:10px;">`
+          + wzQ(wt("qAaLsShape"), wzChips("aaLsShape", [[0, wt("aaLsStrafe")], [1, wt("aaLsWave")]]))
+          + wzQ(wt("qAaLsAct"), wzChips("aaLsAct", lsActs.map((lbl, i) => [i, lbl])))
+          + `</div>`;
+      }
+      return html;
+    },
+    dz() {
+      const a = wiz.a;
+      let html = wzQ(wt("qGameDz"), wzChips("gameDzMode", [["known", wt("gameDzKnown")], ["unknown", wt("gameDzUnknown")]])
+        + (a.gameDzMode === "known" ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblGameDz"), wzNum("gameDz", 0, 40))}</div>` : ""),
+        wt("hintGameDz"));
+      html += wzQ(wt("qDz"), wzChips("dz", [["known", wt("dzKnown")], ["measure", wt("dzMeasure")], ["skip", wt("dzSkip")]]));
+      if (a.dz === "known") {
+        html += `<div class="wiz-sub"><div class="wiz-hint">${escHtml(wt("hintDzKnown"))}</div><div class="wiz-row">${wzCtrl(wt("lblDzRs"), wzNum("dzRs", 1, 40))}${wzCtrl(wt("lblDzLs"), wzNum("dzLs", 0, 40))}</div></div>`;
+      } else if (a.dz === "measure") {
+        html += `<div class="wiz-sub"><div class="wiz-hint">${escHtml(wt("hintMeasure"))}</div><button type="button" class="btn btn-primary btn-sm" data-wz-action="measure">${escHtml(wt("btnMeasure"))}</button>`
+          + (a.dzMeasured ? ` <span class="pill ok">${escHtml(wt("dzResult", { rs: a.dzRs, ls: a.dzLs }))}</span>` : "") + `</div>`;
+      }
+      return html;
+    },
+    veh() {
+      const a = wiz.a;
+      let html = wzQ(wt("qVeh"), wzYesNo("veh"), wt("hintVeh"));
+      if (!a.veh) return html;
+      return html + `<div class="wiz-sub">
+        <div class="wiz-row">${wzCtrl(wt("lblVehB1"), wzBtn("vehB1", 16))}${wzCtrl(wt("holdMs"), wzNum("vehH1", 0, 5000))}${wzCtrl(wt("lblVehB2"), wzBtn("vehB2", 16))}</div>
+        <div class="wiz-hint" style="margin:6px 0 10px;">${escHtml(wt("hintVehHold"))}</div>
+        ${wzQ(wt("qVehExit"), wzChips("vehExitMode", [["btn", wt("exitByBtn")], ["again", wt("exitAgain")]])
+          + (a.vehExitMode === "btn" ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblVehExit"), wzBtn("vehExit", 16))}${wzCtrl(wt("holdMs"), wzNum("vehExitHold", 0, 5000))}</div>` : ""))}
+        ${wzQ(wt("qGas"), wzYesNo("gasDefault") + (!a.gasDefault ? `<div class="wiz-sub wiz-row">${wzCtrl(wt("lblGas"), wzBtn("gasBtn", 15))}${wzCtrl(wt("lblBrk"), wzBtn("brkBtn", 15))}</div>` : ""))}
+        <div class="wiz-row">${wzCtrl(wt("lblCruise"), wzBtn("cruiseBtn", 16))}</div>
+      </div>`;
+    },
+    pause() {
+      const a = wiz.a;
+      let html = wzQ(wt("qPause"), wzYesNo("pause"), wt("hintPause"));
+      if (!a.pause) return html;
+      return html + `<div class="wiz-sub">
+        ${wzQ(wt("qPauseWhat"), wzChips("pausePartial", [[1, wt("pCombat")], [0, wt("pAll")]]), wt("hintPauseWhat"))}
+        <div class="wiz-row">${wzCtrl(wt("lblPauseB1"), wzBtn("pauseB1", 16))}${wzCtrl(wt("lblPauseB2"), wzBtn("pauseB2", 16))}</div>
+        <div class="wiz-hint" style="margin:6px 0 10px;">${escHtml(wt("hintPauseBtns"))}</div>
+        ${wzQ(wt("qPauseHow"), wzChips("pauseHold", [[0, wt("phToggle")], [1, wt("phHold")]])
+          + (!a.pauseHold ? `<div class="wiz-sub"><div class="wiz-row">${wzCtrl(wt("lblPauseExit"), wzBtn("pauseExit", 16))}</div><div class="wiz-hint" style="margin-top:6px;">${escHtml(wt("hintPauseExit"))}</div></div>` : ""))}
+      </div>`;
+    },
+    sum() {
+      const a = wiz.a;
+      const d = state.doc;
+      const slot = d.slots[a.target];
+      const next = buildWizardSlot(a, slot, d.variant);
+      const diff = presetDiffRows(slot, next, d);
+      return `<div class="wiz-note">${escHtml(wizardNote(a, state.lang, d.variant))}</div>
+        <div class="wiz-row">
+          ${wzCtrl(wt("lblName"), `<input type="text" maxlength="20" data-wz="name" data-wz-text="1" value="${escHtml(a.name)}" placeholder="${escHtml(wt("namePh"))}" style="width:180px;" />`)}
+          ${wzCtrl(wt("lblSumTarget"), wzSlotSelect())}
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;margin-top:8px;">
+          <input type="checkbox" data-wz="rename" data-wz-bool="1" ${a.rename ? "checked" : ""} /> ${escHtml(wt("lblRename"))}
+        </label>
+        <div style="margin:10px 0 6px;"><span class="pill info">${diff.n} ${escHtml(wt("changes"))}</span></div>
+        <div class="table-wrap" style="max-height:260px;overflow:auto;"><table>
+          <thead><tr><th>${escHtml(tr("presetThParam"))}</th><th>${escHtml(tr("presetThCur"))}</th><th>${escHtml(tr("presetThNew"))}</th></tr></thead>
+          <tbody>${diff.rows}</tbody>
+        </table></div>`;
+    }
+  };
+
+  function wizValidate(id) {
+    const a = wiz.a;
+    if (id === "weapons" && a.weapons >= 2 && a.swapMethod === "direct" && !a.directBtns.some(Boolean)) return wt("warnDirect");
+    if (id === "radial" && a.radial.picks.length < 2) return wt("warnRadMin");
+    if (id === "dz" && a.dz === "measure" && !a.dzMeasured) return wt("warnDz");
+    if (id === "veh" && a.veh && !a.vehB1) return wt("warnVeh");
+    if (id === "pause" && a.pause && !a.pauseB1) return wt("warnPause");
+    return "";
+  }
+
+  // --- Respuestas → slot ---
+  function buildWizardSlot(a, targetSlot, variant) {
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+    const base = a.base === "current" ? clone(targetSlot) : createDefaultSlot(variant, targetSlot.slotIndex);
+    normalizeSlotRadial(base);
+    const set = (key, val) => {
+      const i = findCfgIdxByKey(variant, key);
+      if (i < 0) return;
+      const [lo, hi] = getCfgRange(variant, i);
+      base.cfg[i] = clamp(val, lo, hi);
+    };
+    const get = (key) => { const i = findCfgIdxByKey(variant, key); return i < 0 ? 0 : base.cfg[i]; };
+
+    set("ads_btn_idx", a.defaultAim ? 0 : a.adsBtn);
+    set("fire_btn_idx", a.defaultAim ? 1 : a.fireBtn);
+
+    const radialOn = a.weapons >= 2 && a.swapMethod === "radial";
+    if (a.weapons < 2) {
+      set("s_weapon_mode", 0);
+      set("s_radial_mode", 0);
+    } else {
+      set("s_weapon_mode", 2);
+      if (a.swapMethod === "button") {
+        set("swap_btn_disabled", 0);
+        set("swap_btn_idx", a.swapBtn);
+        set("s_swap_hold_safe", a.swapHoldAction ? 1 : 0);
+        set("s_radial_mode", 0);
+      } else if (a.swapMethod === "direct") {
+        set("swap_btn_disabled", 1);
+        base.weaponBtn = a.directBtns.slice(0, 4).map((v) => clamp(v, 0, 16));
+        set("s_radial_mode", 0);
+      } else {
+        const r = a.radial;
+        const maxW = wizMaxRadial();
+        const picks = r.picks.slice(0, maxW);
+        set("s_weapon_mode", r.cycleMode === "ads" ? 1 : 2);
+        if (r.cycleMode === "none") {
+          set("swap_btn_disabled", 1);
+        } else {
+          set("swap_btn_disabled", 0);
+          set("swap_btn_idx", r.cycleBtn);
+          set("s_swap_hold_safe", (r.cycleBtn + 1 !== r.btn && r.cycleHoldSafe) ? 1 : 0);
+        }
+        set("s_radial_mode", r.stick);
+        set("s_radial_btn", r.btn);
+        set("s_radial_safe_btn", r.safeBtn);
+        set("s_radial_slots", r.layout);
+        set("s_radial_count", clamp(picks.length, 2, maxW) - 2);
+        set("profile_ar_engine", 1);
+        base.radialAngles = Array.from({ length: 8 }, (_, i) => (picks[i] ? picks[i].sec : RADIAL_UNSET));
+        let mru = 0;
+        picks.forEach((p, i) => {
+          if (!p.util) return;
+          mru |= (1 << i);
+          mru |= ((p.draw & 3) << (8 + (i << 1)));
+        });
+        base.radialMruIgn = mru;
+      }
+      if (a.grenade) { set("grenade_btn_idx", a.grenadeBtn); set("s_lethal_shield", 1); }
+      else set("s_lethal_shield", 0);
+      if (!radialOn) {
+        if (a.heavy) {
+          set("heavy_btn_idx", a.heavyBtn);
+          set("s_heavy_mode", a.heavyMode);
+          set("s_heavy_return_policy", a.heavyRet);
+        } else {
+          set("heavy_btn_idx", 0);
+        }
+      }
+    }
+
+    if (a.aaStick === "off") {
+      set("aim_assist_mode", 0);
+    } else {
+      // GPC requirement: aim_assist_mode must be > 0 for Left-Stick Aim Assist to execute
+      set("aim_assist_mode", a.aaStick === "ls" ? 1 : a.aa);
+      const rHip = (a.base === "current" && get("aa_hip_radius") > 0) ? get("aa_hip_radius") : 5;
+      const rAds = (a.base === "current" && get("aa_ads_radius") > 0) ? get("aa_ads_radius") : 5;
+      const rAf  = (a.base === "current" && get("aa_ads_fire_radius") > 0) ? get("aa_ads_fire_radius") : 5;
+      if (a.aaStick === "ls") {
+        set("aa_hip_radius", 0);
+        set("aa_ads_radius", 0);
+        set("aa_ads_fire_radius", 0);
+      } else {
+        const rsMap = {
+          all:      [rHip, rAds, rAf],
+          ads_all:  [0, rAds, rAf],
+          ads_only: [0, rAds, 0],
+          fire_all: [rHip, 0, rAf],
+          ads_fire: [0, 0, rAf]
+        };
+        const [vh, va, vf] = rsMap[a.aaRsWhen] || rsMap.all;
+        set("aa_hip_radius", vh);
+        set("aa_ads_radius", va);
+        set("aa_ads_fire_radius", vf);
+      }
+      if (a.aaStick === "rs") {
+        set("aim_assist_ls_size", 0);
+      } else {
+        set("aim_assist_ls_size", (a.base === "current" && get("aim_assist_ls_size") > 0) ? get("aim_assist_ls_size") : 10);
+        set("aa_ls_shape", a.aaLsShape);
+        set("aa_ls_activation", a.aaLsAct);
+      }
+    }
+
+    if (a.gameDzMode === "known") {
+      set("pa_stick_deadzone", a.gameDz);
+      if (get("precision_aim_enabled") === 0) set("precision_aim_enabled", 2);
+    }
+
+    if (a.dz === "known" || (a.dz === "measure" && a.dzMeasured)) {
+      set("pa_physical_dz", a.dzRs);
+      set("pa_left_dz", a.dzLs);
+      if (get("precision_aim_enabled") === 0) set("precision_aim_enabled", 2);
+    }
+
+    if (a.veh && base.failsafes[3]) {
+      const fs = base.failsafes[3];
+      fs.mode = a.vehB2 ? 2 : 1;
+      fs.b1 = a.vehB1;
+      fs.h1 = a.vehH1;
+      fs.b2 = a.vehB2;
+      if (a.vehB2) fs.h2 = a.vehH1;
+      fs.exitBtn = a.vehExitMode === "btn" ? a.vehExit : 0;
+      fs.exitHold = a.vehExitMode === "btn" ? a.vehExitHold : 0;
+      fs.holdMode = 0;
+      set("gas_btn_idx", a.gasDefault ? 1 : a.gasBtn);
+      set("brk_btn_idx", a.gasDefault ? 0 : a.brkBtn);
+      set("veh_cruise_btn", a.cruiseBtn);
+    }
+
+    if (a.pause && base.failsafes[0]) {
+      const fs = base.failsafes[0];
+      fs.mode = a.pauseB2 ? 2 : 1;
+      fs.b1 = a.pauseB1;
+      fs.b2 = a.pauseB2;
+      fs.holdMode = a.pauseHold ? 1 : 0;
+      fs.exitBtn = a.pauseHold ? 0 : a.pauseExit;
+      fs.exitHold = 0;
+      fs.pausePartial = a.pausePartial ? 1 : 0;
+    }
+
+    // Las armas del usuario no se tocan (salvo los sectores de la rueda que define el asistente)
+    for (const k of PRESET_KEEP_KEYS) {
+      if (radialOn && (k === "radialAngles" || k === "radialMruIgn")) continue;
+      if (targetSlot[k] !== undefined) base[k] = clone(targetSlot[k]);
+    }
+    base.slotIndex = targetSlot.slotIndex;
+    base.slotName = targetSlot.slotName;
+    base.header = targetSlot.header;
+    base.valid = true;
+    return base;
+  }
+
+  // Descripción legible de lo que hace el preset (se guarda en los dos idiomas)
+  function wizardNote(a, lang, variant = state.doc?.variant) {
+    const es = lang !== "en";
+    const XB = REMAP_BUTTON_NAMES_XB;
+    const PS = REMAP_BUTTON_NAMES_PS;
+    const b16 = (i) => (i ? `${XB[i]} / ${PS[i]}` : "N/A");
+    const b15 = (i) => b16(i + 1);
+    const L = [];
+    L.push(es
+      ? `Configuración creada con el asistente, basada en ${a.base === "current" ? "los ajustes de tu slot" : "las opciones de fábrica"}.`
+      : `Configuration built with the wizard, based on ${a.base === "current" ? "your slot's settings" : "factory options"}.`);
+    const ads = a.defaultAim ? 0 : a.adsBtn;
+    const fire = a.defaultAim ? 1 : a.fireBtn;
+    L.push(es ? `• Apuntas con ${b15(ads)} y disparas con ${b15(fire)}.` : `• Aim with ${b15(ads)} and fire with ${b15(fire)}.`);
+    if (a.weapons < 2) {
+      L.push(es ? "• Una sola arma: Weapon Sync apagado." : "• Single weapon: Weapon Sync off.");
+    } else if (a.swapMethod === "button") {
+      L.push(es
+        ? `• Cambias de arma con ${b15(a.swapBtn)}${a.swapHoldAction ? "; mantenerlo hace una acción del juego y no cuenta como cambio" : ""}.`
+        : `• Swap weapons with ${b15(a.swapBtn)}${a.swapHoldAction ? "; holding it does a game action and doesn't count as a swap" : ""}.`);
+    } else if (a.swapMethod === "direct") {
+      const list = a.directBtns.map((b, i) => (b ? `W${i + 1} = ${b16(b)}` : "")).filter(Boolean).join(", ");
+      L.push(es ? `• Un botón por arma: ${list}.` : `• One button per weapon: ${list}.`);
+    } else {
+      const r = a.radial;
+      const stick = r.stick === 2 ? "LS" : "RS";
+      const layout = r.layout === 0 ? (es ? "rueda libre" : "free wheel") : `${ENUMS.RADIAL_SLOTS[r.layout]} ${es ? "sectores" : "sectors"}`;
+      L.push(es
+        ? `• Rueda radial (${layout}) con ${stick}; se abre con ${b16(r.btn)}${r.safeBtn ? ` y se cancela con ${b16(r.safeBtn)}` : ""}:`
+        : `• Radial wheel (${layout}) with ${stick}; opens with ${b16(r.btn)}${r.safeBtn ? ` and cancels with ${b16(r.safeBtn)}` : ""}:`);
+      const drawEs = ["", ", vuelve al arma al apuntar", ", vuelve al arma al apuntar y disparar", ", vuelve al arma al disparar"];
+      const drawEn = ["", ", back to weapon on aim", ", back to weapon on aim + fire", ", back to weapon on fire"];
+      r.picks.slice(0, wizMaxRadial()).forEach((p, i) => {
+        const pos = r.layout > 0 ? `S${p.sec + 1}` : `${p.sec * 15}°`;
+        L.push(`   W${i + 1} (${pos}): ${p.util ? (es ? "utilidad" : "utility") + (es ? drawEs : drawEn)[p.draw] : (es ? "arma" : "weapon")}`);
+      });
+      if (r.cycleMode === "tap") {
+        L.push(es
+          ? `• Además alternas armas con ${b15(r.cycleBtn)}${r.cycleBtn + 1 !== r.btn && r.cycleHoldSafe ? " (mantenerlo no cambia de perfil)" : ""}.`
+          : `• Also cycles weapons with ${b15(r.cycleBtn)}${r.cycleBtn + 1 !== r.btn && r.cycleHoldSafe ? " (holding it doesn't swap profile)" : ""}.`);
+      } else if (r.cycleMode === "ads") {
+        L.push(es
+          ? `• Además alternas armas apuntando + ${b15(r.cycleBtn)}${r.cycleBtn + 1 !== r.btn && r.cycleHoldSafe ? " (mantenerlo no cambia de perfil)" : ""}.`
+          : `• Also cycles weapons while aiming + ${b15(r.cycleBtn)}${r.cycleBtn + 1 !== r.btn && r.cycleHoldSafe ? " (holding it doesn't swap profile)" : ""}.`);
+      }
+    }
+    if (a.weapons >= 2 && a.grenade) {
+      L.push(es ? `• Granadas en ${b16(a.grenadeBtn)}: cancelarlas con el botón de cambio no cambia el perfil.` : `• Grenades on ${b16(a.grenadeBtn)}: canceling them with the swap button doesn't change profile.`);
+    }
+    if (a.weapons >= 2 && a.swapMethod !== "radial" && a.heavy) {
+      const retEs = ["a la anterior", "a W1", "a la siguiente", "a W2", "a W3", "a W4"];
+      const retEn = ["to the previous one", "to W1", "to the next one", "to W2", "to W3", "to W4"];
+      L.push(es
+        ? `• Arma pesada: ${a.heavyMode ? "doble toque en" : "mantener"} ${b16(a.heavyBtn)}; al guardarla vuelve ${retEs[a.heavyRet]}.`
+        : `• Heavy weapon: ${a.heavyMode ? "double-tap" : "hold"} ${b16(a.heavyBtn)}; putting it away goes back ${retEn[a.heavyRet]}.`);
+    }
+    if (a.aaStick === "off") {
+      L.push(es ? "• Aim Assist: apagado." : "• Aim Assist: off.");
+    } else {
+      const parts = [];
+      if (a.aaStick === "both" || a.aaStick === "rs") {
+        const mode = a.aa === 2 ? "Vortex" : "Polar";
+        const rsWhenEs = { all: "siempre", ads_all: "ADS y ADS+disparo", ads_only: "solo ADS", fire_all: "al disparar", ads_fire: "solo ADS+disparo" };
+        const rsWhenEn = { all: "always", ads_all: "ADS & ADS+fire", ads_only: "ADS only", fire_all: "while firing", ads_fire: "ADS+fire only" };
+        parts.push(`RS ${mode} (${(es ? rsWhenEs : rsWhenEn)[a.aaRsWhen] || ""})`);
+      }
+      if (a.aaStick === "both" || a.aaStick === "ls") {
+        const shp = a.aaLsShape ? "Wave" : "Strafe";
+        const actLbl = ["ANY", "ADS", "ADS+FIRE", "FIRE"][a.aaLsAct] || "ADS+FIRE";
+        parts.push(`LS ${shp} (${actLbl})`);
+      }
+      L.push(`• Aim Assist: ${parts.join(" + ")}.`);
+    }
+    if (a.gameDzMode === "known") {
+      L.push(es ? `• Deadzone del juego: ${a.gameDz}%.` : `• In-game deadzone: ${a.gameDz}%.`);
+    }
+    if (a.dz === "known" || (a.dz === "measure" && a.dzMeasured)) {
+      L.push(es ? `• Drift físico del mando: RS ${a.dzRs}% · LS ${a.dzLs}%.` : `• Controller physical drift: RS ${a.dzRs}% · LS ${a.dzLs}%.`);
+    }
+    if (a.veh) {
+      const enter = `${b16(a.vehB1)}${a.vehB2 ? ` + ${b16(a.vehB2)}` : ""}${a.vehH1 > 40 ? (es ? ` (mantener ${a.vehH1} ms)` : ` (hold ${a.vehH1} ms)`) : ""}`;
+      const exit = a.vehExitMode === "btn" && a.vehExit
+        ? `${es ? "con" : "with"} ${b16(a.vehExit)}${a.vehExitHold ? (es ? ` (mantener ${a.vehExitHold} ms)` : ` (hold ${a.vehExitHold} ms)`) : ""}`
+        : (es ? "volviendo a pulsar el botón de entrada" : "by pressing the enter button again");
+      const gas = a.gasDefault ? 1 : a.gasBtn;
+      const brk = a.gasDefault ? 0 : a.brkBtn;
+      L.push(es
+        ? `• Modo vehículo: entras con ${enter} y sales ${exit}. Aceleras con ${b15(gas)} y frenas con ${b15(brk)}${a.cruiseBtn ? `; crucero con ${b16(a.cruiseBtn)}` : ""}.`
+        : `• Vehicle Mode: enter with ${enter} and exit ${exit}. Gas on ${b15(gas)}, brake on ${b15(brk)}${a.cruiseBtn ? `; cruise on ${b16(a.cruiseBtn)}` : ""}.`);
+    }
+    if (a.pause) {
+      const keys = `${b16(a.pauseB1)}${a.pauseB2 ? ` + ${b16(a.pauseB2)}` : ""}`;
+      const how = a.pauseHold
+        ? (es ? "mientras lo mantienes" : "while held")
+        : (es ? `como interruptor${a.pauseExit ? `, sales con ${b16(a.pauseExit)}` : ""}` : `as a toggle${a.pauseExit ? `, exit with ${b16(a.pauseExit)}` : ""}`);
+      L.push(es
+        ? `• Pausa de ${a.pausePartial ? "los mods de combate" : "todos los mods"} con ${keys} (${how}).`
+        : `• Pause ${a.pausePartial ? "combat mods" : "all mods"} with ${keys} (${how}).`);
+    }
+    const hasQuickShortcuts = a.weapons >= 2 || variant === "pvepvp";
+    L.push(hasQuickShortcuts
+      ? (es
+        ? "• Recoil sin ajustar: ajústalo con el offset (VIEW + mantener RB / SHARE + mantener R1) o elige un preset de arma (VIEW + tocar RB / SHARE + tocar R1)."
+        : "• Recoil not tuned: adjust it with the offset (VIEW + hold RB / SHARE + hold R1) or pick a weapon preset (VIEW + tap RB / SHARE + tap R1).")
+      : (es
+        ? "• Recoil sin ajustar (1 arma): ajústalo en el menú OLED (LT + MENU / L2 + OPT) o dibuja el patrón en Recoil Polar."
+        : "• Recoil not tuned (1 weapon): adjust it in the OLED menu (LT + MENU / L2 + OPT) or draw the pattern in Polar Recoil."));
+    return L.join("\n");
+  }
+
+  // --- Rueda radial clicable ---
+  function wizHexA(hex, alpha) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  }
+  function drawWizWheel() {
+    const cv = document.getElementById("wizWheel");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
+    const R = Math.min(W, H) / 2 - 16, r0 = R * 0.34;
+    const r = wiz.a.radial;
+    const picks = r.picks;
+    ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    if (r.layout > 0) {
+      const n = RADIAL_SLOT_CNT[r.layout];
+      const sec = 360 / n;
+      const diag = r.layout === 2 || r.layout === 5;
+      for (let s = 0; s < n; s++) {
+        const st = diag ? s * sec : (s - 0.5) * sec;
+        const a0 = (st - 90) * Math.PI / 180;
+        const a1 = (st + sec - 90) * Math.PI / 180;
+        const pi = picks.findIndex((p) => p.sec === s);
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, a0, a1);
+        ctx.arc(cx, cy, r0, a1, a0, true);
+        ctx.closePath();
+        ctx.fillStyle = pi >= 0 ? wizHexA(WIZ_COLORS[pi], picks[pi].util ? 0.32 : 0.62) : "rgba(148,163,184,0.07)";
+        ctx.fill();
+        ctx.strokeStyle = pi >= 0 ? WIZ_COLORS[pi] : "rgba(148,163,184,0.35)";
+        ctx.lineWidth = pi >= 0 ? 2 : 1;
+        ctx.stroke();
+        const mid = (st + sec / 2 - 90) * Math.PI / 180;
+        const lr = (R + r0) / 2;
+        ctx.fillStyle = pi >= 0 ? "#fff" : "rgba(148,163,184,0.75)";
+        ctx.font = pi >= 0 ? "bold 13px system-ui, sans-serif" : "11px ui-monospace, Menlo, Consolas, monospace";
+        ctx.fillText(pi >= 0 ? `W${pi + 1}${picks[pi].util ? " U" : ""}` : `S${s + 1}`, cx + Math.cos(mid) * lr, cy + Math.sin(mid) * lr);
+      }
+    } else {
+      ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, r0, 0, Math.PI * 2); ctx.stroke();
+      for (let k = 0; k < 24; k++) {
+        const ang = k * 15 * Math.PI / 180;
+        const len = k % 6 === 0 ? 10 : 5;
+        ctx.strokeStyle = k % 6 === 0 ? "rgba(148,163,184,0.45)" : "rgba(148,163,184,0.18)";
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * (R - len), cy + Math.sin(ang) * (R - len));
+        ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
+        ctx.stroke();
+      }
+      const tol = RADIAL_TOL_DEG[1];
+      picks.forEach((p, i) => {
+        const c = p.sec * 15;
+        const a0 = (c - tol) * Math.PI / 180;
+        const a1 = (c + tol) * Math.PI / 180;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, a0, a1);
+        ctx.arc(cx, cy, r0, a1, a0, true);
+        ctx.closePath();
+        ctx.fillStyle = wizHexA(WIZ_COLORS[i], p.util ? 0.3 : 0.55);
+        ctx.fill();
+        const m = c * Math.PI / 180;
+        const lr = (R + r0) / 2;
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 13px system-ui, sans-serif";
+        ctx.fillText(`W${i + 1}${p.util ? " U" : ""}`, cx + Math.cos(m) * lr, cy + Math.sin(m) * lr);
+      });
+    }
+    ctx.fillStyle = "rgba(226,232,240,0.85)";
+    ctx.font = "bold 14px system-ui, sans-serif";
+    ctx.fillText(`${picks.length}/${wizMaxRadial()}`, cx, cy);
+  }
+  function wizWheelHit(ev) {
+    const cv = ev.target;
+    const rect = cv.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) * (cv.width / rect.width) - cv.width / 2;
+    const y = (ev.clientY - rect.top) * (cv.height / rect.height) - cv.height / 2;
+    const R = Math.min(cv.width, cv.height) / 2 - 16;
+    const dist = Math.hypot(x, y);
+    if (dist < R * 0.2 || dist > R + 12) return null;
+    const layout = wiz.a.radial.layout;
+    if (layout > 0) {
+      const n = RADIAL_SLOT_CNT[layout];
+      const sec = 360 / n;
+      const diag = layout === 2 || layout === 5;
+      const ang = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; // 0° arriba, sentido horario
+      return diag ? Math.floor(ang / sec) % n : Math.floor((ang + sec / 2) / sec) % n;
+    }
+    const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; // modo libre: 0° a la derecha, 90° abajo
+    return Math.round(deg / 15) % 24;
+  }
+  function wizTogglePick(sec) {
+    const r = wiz.a.radial;
+    const near = r.layout > 0
+      ? r.picks.findIndex((p) => p.sec === sec)
+      : r.picks.findIndex((p) => Math.abs(polarShortestDelta(p.sec * 15, sec * 15)) <= 15);
+    if (near >= 0) r.picks.splice(near, 1);
+    else if (r.picks.length < wizMaxRadial()) r.picks.push({ sec, util: false, draw: 0 });
+  }
+
+  function renderWizardDone() {
+    const a = wiz.a;
+    const isPs = els.btnPlatform.value === "ps" || (els.btnPlatform.value === "auto" && state.doc?.uiMode === 2);
+    const view = isPs ? "SHARE" : "VIEW";
+    const rb = isPs ? "R1" : "RB";
+    const lb = isPs ? "L1" : "LB";
+    const lt = isPs ? "L2" : "LT";
+    const menu = isPs ? "OPT" : "MENU";
+    const hasQuickShortcuts = a.weapons >= 2 || state.doc?.variant === "pvepvp";
+    const liveBody = hasQuickShortcuts
+      ? `<div style="white-space:pre-line;">${escHtml(wt("doneLiveSync", { view, rb, lb }))}</div>`
+      : `<div>${escHtml(wt("doneLiveNoSync", { view, rb, lt, menu }))}</div>`;
+    const calibHtml = a.gameDzMode === "unknown"
+      ? `<div class="wiz-step-box warn"><strong class="box-title">${escHtml(wt("doneCalibTitle"))}</strong><div>${escHtml(wt("doneCalibBody"))}</div></div>`
+      : "";
+    return `<div class="wiz-done-card">
+      <div class="pill ok" style="align-self:flex-start;font-size:12.5px;padding:5px 11px;">✔ ${escHtml(wt("doneTitle", { n: a.target + 1 }))}</div>
+      <div style="font-size:12.5px;color:var(--text-muted);">${escHtml(wt("doneSub"))}</div>
+      <div class="wiz-done-grid">
+        <div class="wiz-step-box highlight">
+          <strong class="box-title">${escHtml(wt("donePolarTitle"))}</strong>
+          <div>${escHtml(wt("donePolarBody"))}</div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn btn-preset btn-sm" data-wz-action="openPolarDraw">${escHtml(wt("donePolarBtn"))}</button>
+          </div>
+        </div>
+        <div class="wiz-step-box">
+          <strong class="box-title">${escHtml(wt("doneLiveTitle"))}</strong>
+          ${liveBody}
+        </div>
+      </div>
+      ${calibHtml}
+      <div class="wiz-step-box">
+        <strong class="box-title">${escHtml(wt("doneExportTitle"))}</strong>
+        <div>${escHtml(wt("doneExportBody"))}</div>
+      </div>
+    </div>`;
+  }
+
+  // --- Flujo ---
+  function renderWizard() {
+    const steps = wizSteps();
+    document.getElementById("wizTitle").textContent = wt("title");
+    document.getElementById("wizCloseBtn").textContent = wt("close");
+    if (wiz.done) {
+      wizBackBtn.style.visibility = "hidden";
+      wizProgress.innerHTML = steps.map((s, i) => `<span class="wiz-dot done">${i + 1}. ${escHtml(wt(`s_${s}`))}</span>`).join("");
+      wizBody.innerHTML = renderWizardDone();
+      wizFoot.innerHTML = `<button type="button" class="btn btn-primary btn-sm" data-wz-action="openPolarDraw">${escHtml(wt("donePolarBtn"))}</button><button type="button" class="btn btn-success btn-sm" data-wz-foot="finish">${escHtml(wt("doneFinishBtn"))}</button>`;
+      return;
+    }
+    wiz.step = clamp(wiz.step, 0, steps.length - 1);
+    const id = steps[wiz.step];
+    wizBackBtn.textContent = wt("back");
+    wizBackBtn.style.visibility = wiz.step === 0 ? "hidden" : "visible";
+    wizProgress.innerHTML = steps.map((s, i) => `<span class="wiz-dot${i < wiz.step ? " done" : ""}${i === wiz.step ? " cur" : ""}">${i + 1}. ${escHtml(wt(`s_${s}`))}</span>`).join("");
+    wizBody.innerHTML = WIZ_RENDER[id]() + (wiz.err ? `<div class="wiz-warn">⚠ ${escHtml(wiz.err)}</div>` : "");
+    if (id === "radial") drawWizWheel();
+    wizFoot.innerHTML = id === "sum"
+      ? `<button type="button" class="btn btn-primary btn-sm" data-wz-foot="save">${escHtml(wt("btnSave"))}</button><button type="button" class="btn btn-success btn-sm" data-wz-foot="apply">${escHtml(wt("btnApply", { n: wiz.a.target + 1 }))}</button>`
+      : `<button type="button" class="btn btn-primary btn-sm" data-wz-foot="next">${escHtml(wt("next"))}</button>`;
+  }
+  function openWizard() {
+    if (!state.doc) return;
+    if (!wiz.a) wiz.a = wizDefaults(state.selectedSlot);
+    wiz.a.target = clamp(state.selectedSlot, 0, 3);
+    wiz.step = 0;
+    wiz.err = "";
+    wiz.done = false;
+    wizardModal.classList.remove("hidden");
+    renderWizard();
+  }
+  function closeWizard() { wiz.done = false; wizardModal.classList.add("hidden"); }
+  function wizMeasure() {
+    wizardModal.classList.add("hidden");
+    toolsState.tab = "dz";
+    toolsState.wizardReturn = {
+      onApply: ({ rsRec, lsRec }) => { wiz.a.dzRs = rsRec; wiz.a.dzLs = lsRec; wiz.a.dzMeasured = true; wiz.err = ""; },
+      onClose: () => { wizardModal.classList.remove("hidden"); renderWizard(); }
+    };
+    openToolsModal();
+  }
+  function wizSave() {
+    const a = wiz.a;
+    const name = a.name.trim();
+    if (!name) { wiz.err = wt("needName"); renderWizard(); return; }
+    const d = state.doc;
+    const next = buildWizardSlot(a, d.slots[a.target], d.variant);
+    const data = JSON.parse(JSON.stringify(next));
+    const keepRadial = a.weapons >= 2 && a.swapMethod === "radial";
+    for (const k of PRESET_KEEP_KEYS) {
+      if (keepRadial && (k === "radialAngles" || k === "radialMruIgn")) continue;
+      delete data[k];
+    }
+    const id = `user_${Date.now()}`;
+    const list = loadUserPresets();
+    list.push({
+      id, isUser: true, wizard: true, name, scope: "settings", variant: d.variant, data,
+      noteEs: wizardNote(a, "es", d.variant), noteEn: wizardNote(a, "en", d.variant), answers: JSON.parse(JSON.stringify(a))
+    });
+    saveUserPresets(list);
+    closeWizard();
+    openPresetModal();
+    rebuildPresetDropdown(id);
+    presetTargetSlot.value = String(a.target);
+    presetKeepName.checked = a.rename;
+    renderPresetModalPreview();
+    setSaveFeedback("ok", wt("savedMsg", { name }));
+  }
+  function wizOpenPolarDraw() {
+    const a = wiz.a;
+    closeWizard();
+    if (!state.doc) return;
+    const slot = state.doc.slots[state.selectedSlot];
+    const cwIdx = slot.cwAssign[a && a.weapons >= 2 ? 1 : 0] ?? 0;
+    toolsState.polarCwIdx = cwIdx;
+    toolsState.tab = "polar";
+    openToolsModal();
+    polarViewSel.value = "wall";
+    polarInteractSel.value = "draw";
+    polarInteractSel.dispatchEvent(new Event("change"));
+  }
+  function wizApply() {
+    const a = wiz.a;
+    const d = state.doc;
+    const next = buildWizardSlot(a, d.slots[a.target], d.variant);
+    if (a.rename && a.name.trim()) next.slotName = sanitizeOmniName(a.name);
+    d.slots[a.target] = next;
+    state.selectedSlot = a.target;
+    setSaveFeedback("ok", wt("appliedMsg", { n: a.target + 1 }));
+    renderAll();
+    wiz.done = true;
+    renderWizard();
+  }
+
+  document.getElementById("wizOpenBtn").addEventListener("click", () => { closePresetModal(); openWizard(); });
+  document.getElementById("wizCloseBtn").addEventListener("click", closeWizard);
+  wizardModal.addEventListener("click", (e) => { if (e.target === wizardModal) closeWizard(); });
+  wizBackBtn.addEventListener("click", () => { wiz.err = ""; wiz.step = Math.max(0, wiz.step - 1); renderWizard(); });
+  wizFoot.addEventListener("click", (e) => {
+    const actBtn = e.target.closest("[data-wz-action]");
+    if (actBtn && actBtn.dataset.wzAction === "openPolarDraw") { wizOpenPolarDraw(); return; }
+    const b = e.target.closest("[data-wz-foot]");
+    if (!b) return;
+    const act = b.dataset.wzFoot;
+    if (act === "next") {
+      const id = wizSteps()[wiz.step];
+      const err = wizValidate(id);
+      if (err) { wiz.err = err; renderWizard(); return; }
+      wiz.err = "";
+      wiz.step++;
+      renderWizard();
+      wizBody.scrollIntoView({ block: "nearest" });
+    } else if (act === "save") wizSave();
+    else if (act === "apply") wizApply();
+    else if (act === "finish") closeWizard();
+  });
+  wizBody.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-wz-set]");
+    if (chip) { wzSet(chip.dataset.wzSet, JSON.parse(chip.dataset.wzVal)); wiz.err = ""; renderWizard(); return; }
+    const del = e.target.closest("[data-wz-del]");
+    if (del) { wiz.a.radial.picks.splice(Number(del.dataset.wzDel), 1); renderWizard(); return; }
+    const act = e.target.closest("[data-wz-action]");
+    if (act && act.dataset.wzAction === "measure") { wizMeasure(); return; }
+    if (act && act.dataset.wzAction === "openPolarDraw") { wizOpenPolarDraw(); return; }
+    if (e.target.id === "wizWheel") {
+      const sec = wizWheelHit(e);
+      if (sec === null) return;
+      wizTogglePick(sec);
+      wiz.err = "";
+      renderWizard();
+    }
+  });
+  wizBody.addEventListener("change", (e) => {
+    const el = e.target.closest("[data-wz]");
+    if (!el || el.dataset.wzText) return;
+    let v;
+    if (el.dataset.wzBool) v = el.checked;
+    else if (el.dataset.wzNum) {
+      const [lo, hi] = el.dataset.wzNum.split(",").map(Number);
+      if (el.value.trim() === "") { renderWizard(); return; }
+      v = clamp(Math.round(Number(el.value) || 0), lo, hi);
+    } else v = Number(el.value);
+    wzSet(el.dataset.wz, v);
+    renderWizard();
+  });
+  wizBody.addEventListener("input", (e) => {
+    const el = e.target.closest("[data-wz-text]");
+    if (el) wiz.a[el.dataset.wz] = el.value;
   });
 
   // --- Importar 1 slot desde otro respaldo ---
@@ -8884,6 +10791,8 @@
       if (importState.srcDoc) renderImportPreview();
       else impEls.preview.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);margin:6px 0 12px;">${tr("impInitialHint")}</div>`;
     }
+    if (!wizardModal.classList.contains("hidden") && state.doc) renderWizard();
+    if (!toolsModal.classList.contains("hidden") && toolsState.polarApply.stage !== "idle") renderPolarApplyFlow();
   });
 
   els.pickFilesBtn.addEventListener("click", () => els.fileInput.click());
@@ -8896,41 +10805,45 @@
     if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
   });
 
-  els.newFpsBtn.addEventListener("click", () => {
+  function startNewTemplate(variant, launchWizard = false) {
     state.pvarBuf = null;
     state.bvarBuf = null;
     state.pendPvar = null;
     state.pendBvar = null;
     state.loadError = "";
     state.outName = "";
-    state.pvarName = "OmniTool_FPS_Estable_v6_5_gpc.pvar";
-    state.bvarName = "OmniTool_FPS_Estable_v6_5_gpc.bvar";
-    state.doc = createDefaultDocument("fps");
+    state.pvarName = variant === "pvepvp" ? "OmniTool_PVEPVP_Estable_v6_5_gpc.pvar" : "OmniTool_FPS_Estable_v6_5_gpc.pvar";
+    state.bvarName = variant === "pvepvp" ? "OmniTool_PVEPVP_Estable_v6_5_gpc.bvar" : "OmniTool_FPS_Estable_v6_5_gpc.bvar";
+    state.doc = createDefaultDocument(variant);
     clearUndoHistory();
     state.selectedSlot = 0;
     state.saveFeedback = null;
+    wiz.a = null;
+    wiz.done = false;
     updateFileStatusPills();
     renderAll();
-  });
+    if (launchWizard) openWizard();
+  }
 
-  els.newPveBtn.addEventListener("click", () => {
-    state.pvarBuf = null;
-    state.bvarBuf = null;
-    state.pendPvar = null;
-    state.pendBvar = null;
-    state.loadError = "";
-    state.outName = "";
-    state.pvarName = "OmniTool_PVEPVP_Estable_v6_5_gpc.pvar";
-    state.bvarName = "OmniTool_PVEPVP_Estable_v6_5_gpc.bvar";
-    state.doc = createDefaultDocument("pvepvp");
-    clearUndoHistory();
-    state.selectedSlot = 0;
-    state.saveFeedback = null;
-    updateFileStatusPills();
-    renderAll();
+  els.newFpsBtn.addEventListener("click", () => startNewTemplate("fps", false));
+  els.newPveBtn.addEventListener("click", () => startNewTemplate("pvepvp", false));
+  els.emptyState.addEventListener("click", (e) => {
+    if (e.target.closest("#emptyWizFpsBtn")) startNewTemplate("fps", true);
+    else if (e.target.closest("#emptyWizPveBtn")) startNewTemplate("pvepvp", true);
   });
+  if (els.modeToggleBtn) {
+    els.modeToggleBtn.addEventListener("click", () => {
+      state.simpleMode = !state.simpleMode;
+      try { localStorage.setItem("omnitool_editor_simple_mode", state.simpleMode ? "1" : "0"); } catch (_) {}
+      if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]);
+      updateModeToggleUi();
+    });
+  }
 
-  els.btnPlatform.addEventListener("change", () => { if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]); });
+  els.btnPlatform.addEventListener("change", () => {
+    if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]);
+    if (!wizardModal.classList.contains("hidden") && state.doc) renderWizard();
+  });
   els.searchInput.addEventListener("input", () => { if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]); });
   els.onlyModified.addEventListener("change", () => { if (state.doc) renderSlotEditor(state.doc.slots[state.selectedSlot]); });
   els.expandAllBtn.addEventListener("click", () => { for (const d of els.cardsContainer.querySelectorAll("details.card")) d.open = true; });
@@ -8978,6 +10891,7 @@
 
     if (e.key === "Escape") {
       if (!toolsModal.classList.contains("hidden")) { closeToolsModal(); e.preventDefault(); }
+      else if (!wizardModal.classList.contains("hidden")) { closeWizard(); e.preventDefault(); }
       else if (!presetModal.classList.contains("hidden")) { closePresetModal(); e.preventDefault(); }
       else if (!impEls.modal.classList.contains("hidden")) { closeImportModal(); e.preventDefault(); }
       else if (!document.getElementById("conflictModal").classList.contains("hidden")) { closeConflictModal(); e.preventDefault(); }
