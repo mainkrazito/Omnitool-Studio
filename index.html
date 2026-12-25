@@ -1603,6 +1603,20 @@
   </div>
 </div>
 
+<div id="pendingBvarModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-head">
+      <div class="modal-title-row"><h3 id="pendingBvarModalTitle">Falta el archivo 2 de 2 (.BVAR)</h3></div>
+      <button id="pendingBvarModalCloseBtn" class="btn btn-sm" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div id="pendingBvarModalBody" style="font-size:13px;line-height:1.5;color:var(--text-muted);margin:10px 0 16px;white-space:pre-line;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button id="pendingBvarModalCancelBtn" class="btn btn-sm" type="button">Cancelar</button>
+      <button id="pendingBvarModalDlBtn" class="btn btn-success" type="button" style="font-weight:700;padding:8px 16px;">Descargar .bvar</button>
+    </div>
+  </div>
+</div>
+
 <script id="omnitool-engine">
 (() => {
   "use strict";
@@ -3483,6 +3497,14 @@
       folderPicked: "Carpeta seleccionada: {folder}",
       folderWriteFailed: "No se pudo escribir en la carpeta \"{folder}\" (permiso denegado o carpeta protegida). Se limpiará la carpeta seleccionada y se usará guardado alternativo.",
       downloadedMultiFiles: "Descargado en Descargas: {files}. Si el navegador pide permiso para descargar varios archivos, acéptalo (o abre la herramienta por HTTPS).",
+      pendingBvarTitle: "Paso 2 de 2: guarda {bName} en la misma carpeta donde guardaste {pName}",
+      pendingBvarBtn: "Descargar {bName}",
+      pendingBvarCancel: "Cancelar",
+      pendingBvarReady: "Paso 1 listo ({pName}). Ahora pulsa \"Descargar {bName}\" para guardarlo en la misma carpeta sin descargas múltiples.",
+      pendingBvarDone: "Listo: {pName} + {bName} guardados.",
+      pendingBvarModalTitle: "Falta el archivo 2 de 2 (.BVAR)",
+      pendingBvarModalBody: "Ya se inició la descarga de {pName}.\n\nPara que funcione en Zen Studio necesitas los dos archivos juntos. Pulsa el botón de abajo y guarda {bName} en la misma carpeta donde guardaste {pName}.",
+      folderFallbackReason: "El navegador bloqueó el acceso directo a carpeta ({err}). ",
       folderUnsupported: "El navegador bloqueó el selector de carpetas (en archivos file:// locales suele requerir HTTPS/localhost). Se usará descarga normal; puedes activar \"Preguntar dónde guardar cada archivo\" en tu navegador.",
       folderWriteFallback: "No se pudo escribir directo en carpeta; se usó descarga normal: {files}",
       activeBadge: "ACTIVO",
@@ -3778,6 +3800,14 @@
       folderPicked: "Selected folder: {folder}",
       folderWriteFailed: "Could not write to folder \"{folder}\" (permission denied or protected folder). Clearing the selected folder and using fallback save.",
       downloadedMultiFiles: "Downloaded to browser downloads: {files}. If the browser asks to allow multiple downloads, allow it (or open this tool over HTTPS).",
+      pendingBvarTitle: "Step 2 of 2: save {bName} in the same folder where you saved {pName}",
+      pendingBvarBtn: "Download {bName}",
+      pendingBvarCancel: "Cancel",
+      pendingBvarReady: "Step 1 ready ({pName}). Now click \"Download {bName}\" to save it in the same folder without multiple downloads.",
+      pendingBvarDone: "Done: {pName} + {bName} saved.",
+      pendingBvarModalTitle: "Missing file 2 of 2 (.BVAR)",
+      pendingBvarModalBody: "Download of {pName} has started.\n\nZen Studio needs both files together. Click the button below and save {bName} in the same folder where you saved {pName}.",
+      folderFallbackReason: "Browser blocked direct folder access ({err}). ",
       folderUnsupported: "Folder picker was blocked by the browser (local file:// pages often require HTTPS/localhost). Standard download will be used; you can enable \"Ask where to save each file\" in browser settings.",
       folderWriteFallback: "Could not write directly to folder; used standard download: {files}",
       activeBadge: "ACTIVE",
@@ -4048,6 +4078,7 @@
     writtenFiles: new Set(),
     saveDirHandle: null,
     lastSaveHandles: {},
+    pendingBvarDownload: null,
     saveFeedback: null,
     expTechOpen: false,
     showZenHint: false,
@@ -4654,11 +4685,13 @@
     document.getElementById("expFileName").addEventListener("input", (e) => { state.outName = e.target.value.trim(); });
     const getOutBase = () => (document.getElementById("expFileName").value.trim() || `OmniTool_${d.variant}`).replace(/\.(pvar|bvar)$/i, "");
     document.getElementById("dlPvarBtn").addEventListener("click", async () => {
+      closePendingBvarModal(false);
       const enc = refreshExportCheck();
       if (!confirmExportHealth(enc)) return;
       await saveSingleFile(`${getOutBase()}.pvar`, enc.pvarBytes, true, ".pvar", "Cronus Zen PVAR");
     });
     document.getElementById("dlBvarBtn").addEventListener("click", async () => {
+      closePendingBvarModal(false);
       const enc = refreshExportCheck();
       if (!confirmExportHealth(enc)) return;
       await saveSingleFile(`${getOutBase()}.bvar`, enc.bvarBytes, true, ".bvar", "Cronus Zen BVAR");
@@ -6132,6 +6165,7 @@
       state.loadError = "";
       clearUndoHistory();
       state.selectedSlot = state.doc.activeSlot - 1;
+      closePendingBvarModal(false);
       state.saveFeedback = null;
       wiz.a = null;
       wiz.done = false;
@@ -6329,10 +6363,53 @@
     return "download";
   }
 
+  const pendingBvarModal = document.getElementById("pendingBvarModal");
+  const pendingBvarModalTitle = document.getElementById("pendingBvarModalTitle");
+  const pendingBvarModalBody = document.getElementById("pendingBvarModalBody");
+  const pendingBvarModalDlBtn = document.getElementById("pendingBvarModalDlBtn");
+  const pendingBvarModalCancelBtn = document.getElementById("pendingBvarModalCancelBtn");
+  const pendingBvarModalCloseBtn = document.getElementById("pendingBvarModalCloseBtn");
+
+  function openPendingBvarModal(pName, bName, bvarBytes, reason = "") {
+    state.pendingBvarDownload = { pName, bName, bvarBytes };
+    pendingBvarModalTitle.textContent = tr("pendingBvarModalTitle");
+    pendingBvarModalBody.textContent = (reason ? `${reason}\n\n` : "") + tr("pendingBvarModalBody", { pName, bName });
+    pendingBvarModalDlBtn.textContent = tr("pendingBvarBtn", { bName });
+    pendingBvarModalCancelBtn.textContent = tr("pendingBvarCancel");
+    pendingBvarModal.classList.remove("hidden");
+    try { pendingBvarModalDlBtn.focus(); } catch (_) {}
+  }
+
+  function closePendingBvarModal(refresh = true) {
+    state.pendingBvarDownload = null;
+    pendingBvarModal.classList.add("hidden");
+    if (refresh && state.doc) {
+      state.saveFeedback = null;
+      renderExportPanel();
+      refreshExportCheck();
+    }
+  }
+
+  pendingBvarModalDlBtn.addEventListener("click", () => {
+    const pb = state.pendingBvarDownload;
+    if (!pb) return;
+    state.pendingBvarDownload = null;
+    pendingBvarModal.classList.add("hidden");
+    downloadBytes(pb.bName, pb.bvarBytes);
+    state.saveFeedback = { tone: "ok", text: tr("pendingBvarDone", { pName: pb.pName, bName: pb.bName }) };
+    renderExportPanel();
+    refreshExportCheck();
+    showZenImportHint();
+  });
+  pendingBvarModalCancelBtn.addEventListener("click", () => closePendingBvarModal(true));
+  pendingBvarModalCloseBtn.addEventListener("click", () => closePendingBvarModal(true));
+
   async function saveBothBinaries(baseName, pvarBytes, bvarBytes) {
     const pName = `${baseName}.pvar`;
     const bName = `${baseName}.bvar`;
     const id = getSavePickerId();
+    closePendingBvarModal(false);
+    let fallbackReason = "";
     if (!state.saveDirHandle && typeof window.showDirectoryPicker === "function") {
       try {
         state.saveDirHandle = await openDirPickerWithRemember();
@@ -6340,6 +6417,7 @@
         renderExportPanel();
       } catch (err) {
         if (err && err.name === "AbortError") return;
+        fallbackReason = tr("folderFallbackReason", { err: err?.name || "error" });
       }
     }
     if (state.saveDirHandle) {
@@ -6351,8 +6429,9 @@
         setSaveFeedback("ok", tr("savedInFolder", { folder: dir.name, files: `${pName} + ${bName}` }));
         showZenImportHint();
         return;
-      } catch (_) {
+      } catch (err) {
         clearFailedSaveDir(dir.name);
+        fallbackReason = tr("folderFallbackReason", { err: err?.name || "error" });
       }
     }
     if (typeof window.showSaveFilePicker === "function") {
@@ -6364,21 +6443,20 @@
           setSaveFeedback("ok", tr("savedInFolder", { folder: "OK", files: `${pName} + ${bName}` }));
           showZenImportHint();
         } else if (r2 === "download") {
-          setSaveFeedback("warn", tr("downloadedMultiFiles", { files: bName }));
+          setSaveFeedback("warn", tr("pendingBvarDone", { pName, bName }));
           showZenImportHint();
         }
         return;
       }
-      // r1 already triggered downloadBytes(pName); only trigger bName now
-      setTimeout(() => downloadBytes(bName, bvarBytes), 180);
-      setSaveFeedback("info", tr("downloadedMultiFiles", { files: `${pName} + ${bName}` }));
-      showZenImportHint();
+      // r1 already triggered downloadBytes(pName): show Step 2 modal before downloading bName
+      // so browsers don't trigger "multiple downloads" or open both Save As dialogs simultaneously.
+      openPendingBvarModal(pName, bName, bvarBytes, fallbackReason.trim());
+      setSaveFeedback("warn", fallbackReason + tr("pendingBvarReady", { pName, bName }));
       return;
     }
     downloadBytes(pName, pvarBytes);
-    setTimeout(() => downloadBytes(bName, bvarBytes), 180);
-    setSaveFeedback("info", tr("downloadedMultiFiles", { files: `${pName} + ${bName}` }));
-    showZenImportHint();
+    openPendingBvarModal(pName, bName, bvarBytes);
+    setSaveFeedback("info", tr("pendingBvarReady", { pName, bName }));
   }
 
   // --- Herramientas Fase 1: Lector de Deadzone (Gamepad API) + Gráfica de Curva (exact test7 math) ---
@@ -11232,6 +11310,7 @@
       else if (!presetModal.classList.contains("hidden")) { closePresetModal(); e.preventDefault(); }
       else if (!impEls.modal.classList.contains("hidden")) { closeImportModal(); e.preventDefault(); }
       else if (!document.getElementById("conflictModal").classList.contains("hidden")) { closeConflictModal(); e.preventDefault(); }
+      else if (!pendingBvarModal.classList.contains("hidden")) { closePendingBvarModal(true); e.preventDefault(); }
       return;
     }
 
